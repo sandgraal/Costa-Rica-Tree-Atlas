@@ -33,14 +33,15 @@ export function AccordionItem({
           ▼
         </span>
       </button>
-      {isOpen && (
-        <div
-          id={panelId}
-          className="px-4 py-4 bg-card border-t border-border mdx-accordion-content"
-        >
-          {children}
-        </div>
-      )}
+      {/* Always rendered, so the text is in the page for search engines, readers
+          without JavaScript and offline copies; `hidden` keeps it folded. */}
+      <div
+        id={panelId}
+        hidden={!isOpen}
+        className="px-4 py-4 bg-card border-t border-border mdx-accordion-content"
+      >
+        {children}
+      </div>
     </div>
   );
 }

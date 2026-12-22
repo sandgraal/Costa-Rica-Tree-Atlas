@@ -1,6 +1,6 @@
 # tests/ — Agent Guide
 
-Vitest test suite (58 files: 49 here, the rest colocated in `src/`). Read the root [CLAUDE.md](../CLAUDE.md) first.
+Vitest test suite (59 files: 50 here, the rest colocated in `src/`). Read the root [CLAUDE.md](../CLAUDE.md) first.
 
 ## What each test family guards
 
@@ -13,6 +13,7 @@ Vitest test suite (58 files: 49 here, the rest colocated in `src/`). Read the ro
 | `layout-namespace-audit.test.ts`           | Every `CLIENT_NAMESPACES` entry is actually used                                                                                                                                                                                       |
 | `legacy-mdx-components-i18n.test.tsx`      | Older MDX components still render correctly in both locales                                                                                                                                                                            |
 | `mdx-components.test.tsx`                  | MDX component registry behavior                                                                                                                                                                                                        |
+| `mdx-expressions.test.tsx`                 | Tables and numbers passed as `{...}` in MDX are rendered; folded accordion text is in the page                                                                                                                                         |
 | `tree-mdx-component-registry.test.ts`      | `h1` → `h2` remap, registry integrity                                                                                                                                                                                                  |
 | `mobile-collapsible-section.test.tsx`      | Mobile UX collapsible behavior                                                                                                                                                                                                         |
 | `route-regression.test.ts`                 | **THE BIG ONE.** 42 regression guards: no nested `<main>`, no hardcoded ARIA labels, no locale ternaries outside helpers, metadata `alternates`, message-key parity, ES fallback-to-EN guards, console.log baseline, MDX heading remap |

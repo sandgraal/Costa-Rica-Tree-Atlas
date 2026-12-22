@@ -27,6 +27,7 @@
  */
 
 import { compileMDX } from "next-mdx-remote/rsc";
+import { MDX_JS_OPTIONS } from "@/lib/mdx-options";
 import { getTranslations } from "next-intl/server";
 import { mdxServerComponents } from "@/components/mdx/server-components";
 import { AccordionItem } from "@/components/mdx/client/AccordionItem";
@@ -258,6 +259,7 @@ export async function ServerMDXContent({
       source,
       components: allComponents,
       options: {
+        ...MDX_JS_OPTIONS,
         mdxOptions: {
           development: isDevelopment,
         },
