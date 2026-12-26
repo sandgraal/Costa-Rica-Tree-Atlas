@@ -1,5 +1,6 @@
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
+import { CircuitBreaker } from "@/lib/ratelimit/circuit-breaker";
 import { RATE_LIMITS } from "@/lib/ratelimit/config";
 
 /**
@@ -165,10 +166,22 @@ export const authRateLimit = redis
       ),
       prefix: "auth_attempts",
       ephemeralCache: undefined, // Disable to ensure atomicity across serverless instances
+      // Upstash's own timeout ALLOWS the request when Redis is slow. Disable it
+      // so a slow Redis reaches the in-memory limit below instead.
+      timeout: 0,
     })
   : null;
 
-// Fallback in-memory rate limiting for local dev
+/**
+ * Bounds how long a login waits on Redis. The first failure opens the circuit
+ * for a minute: Upstash retries for ~4s per call, so probing on every attempt
+ * would stall each login for the length of an outage.
+ */
+const REDIS_TIMEOUT_MS = 2000;
+const authCircuitBreaker = new CircuitBreaker(1, 60_000, 3, REDIS_TIMEOUT_MS);
+
+// In-memory limits, used when Redis is unconfigured or unreachable. These are
+// per server instance, so weaker than the shared limit, but never unlimited.
 const localAttempts = new Map<string, { count: number; resetAt: number }>();
 
 /**
@@ -184,33 +197,13 @@ export function __resetAuthRateLimitForTests(): void {
   localAttempts.clear();
 }
 
-/**
- * Check if the authentication attempt is within rate limits
- * Uses Upstash Redis in production, falls back to in-memory storage in development
- *
- * @param request - Anything exposing request headers (used to derive IP address)
- * @returns Object with success status, remaining attempts, and reset timestamp
- *
- * Rate limit: 5 attempts per 15 minutes per IP address
- */
-export async function checkAuthRateLimit(request: HeaderSource): Promise<{
+interface AuthRateLimitResult {
   success: boolean;
   remaining: number;
   reset: number;
-}> {
-  const clientIP = getTrustedClientIP(request);
-  const identifier = `admin:${clientIP}`;
+}
 
-  if (authRateLimit) {
-    const result = await authRateLimit.limit(identifier);
-    return {
-      success: result.success,
-      remaining: result.remaining,
-      reset: result.reset,
-    };
-  }
-
-  // Fallback for local development
+function checkInMemoryRateLimit(identifier: string): AuthRateLimitResult {
   const now = Date.now();
   const record = localAttempts.get(identifier);
   const windowMs = 15 * 60 * 1000; // 15 minutes in milliseconds
@@ -235,4 +228,34 @@ export async function checkAuthRateLimit(request: HeaderSource): Promise<{
     remaining: maxAttempts - record.count,
     reset: record.resetAt,
   };
+}
+
+/**
+ * Check if the authentication attempt is within rate limits
+ *
+ * Uses Upstash Redis when configured. If Redis is unconfigured or unreachable,
+ * applies the same limit in memory: an outage must neither lock admins out nor
+ * remove brute-force protection.
+ *
+ * @param request - Anything exposing request headers (used to derive IP address)
+ * @returns Object with success status, remaining attempts, and reset timestamp
+ *
+ * Rate limit: 5 attempts per 15 minutes per IP address
+ */
+export async function checkAuthRateLimit(
+  request: HeaderSource
+): Promise<AuthRateLimitResult> {
+  const clientIP = getTrustedClientIP(request);
+  const identifier = `admin:${clientIP}`;
+  const limiter = authRateLimit;
+
+  if (!limiter) return checkInMemoryRateLimit(identifier);
+
+  return authCircuitBreaker.execute<AuthRateLimitResult>(
+    async () => {
+      const { success, remaining, reset } = await limiter.limit(identifier);
+      return { success, remaining, reset };
+    },
+    () => checkInMemoryRateLimit(identifier)
+  );
 }
