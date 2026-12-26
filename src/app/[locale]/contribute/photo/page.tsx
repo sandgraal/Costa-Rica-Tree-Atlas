@@ -7,6 +7,7 @@ import {
 import { allTrees } from "contentlayer/generated";
 import type { Metadata } from "next";
 import type { AbstractIntlMessages } from "next-intl";
+import { AuthSessionProvider } from "@/components/providers/AuthSessionProvider";
 import PhotoUploadClient from "./PhotoUploadClient";
 
 export const dynamic = "force-dynamic";
@@ -60,7 +61,9 @@ export default async function ContributePhotoPage({ params }: Props) {
 
   return (
     <NextIntlClientProvider messages={clientMessages}>
-      <PhotoUploadClient trees={trees} />
+      <AuthSessionProvider>
+        <PhotoUploadClient trees={trees} />
+      </AuthSessionProvider>
     </NextIntlClientProvider>
   );
 }
