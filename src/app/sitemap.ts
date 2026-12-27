@@ -116,6 +116,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     }),
+    ...bilingualPages("/living-forest", {
+      changeFrequency: "monthly",
+      priority: 0.7,
+    }),
     ...bilingualPages("/wizard", { changeFrequency: "monthly", priority: 0.6 }),
     ...bilingualPages("/quiz", { changeFrequency: "monthly", priority: 0.5 }),
     ...bilingualPages("/diagnose", {

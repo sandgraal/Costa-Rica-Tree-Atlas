@@ -204,6 +204,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     "admin",
     "mdx",
     "cite",
+    "livingForest",
   ] as const;
 
   type ClientNamespace = (typeof CLIENT_NAMESPACES)[number];

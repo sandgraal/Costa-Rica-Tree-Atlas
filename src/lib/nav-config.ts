@@ -18,6 +18,7 @@ export const ROUTES = {
   contributePhoto: "/contribute/photo",
   about: "/about",
   wizard: "/wizard",
+  livingForest: "/living-forest",
   useCases: "/use-cases",
   favorites: "/favorites",
   apiDocs: "/api-docs",
@@ -77,6 +78,7 @@ export const NAV_GROUP_ITEMS = [
   {
     tKey: "tools",
     links: [
+      { href: ROUTES.livingForest, tKey: "livingForest" },
       { href: ROUTES.wizard, tKey: "wizard" },
       { href: ROUTES.useCases, tKey: "useCases" },
       { href: ROUTES.favorites, tKey: "favorites" },
