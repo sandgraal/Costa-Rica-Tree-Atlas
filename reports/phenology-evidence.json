@@ -12,9 +12,9 @@
     },
     "fruiting": {
       "records": 664,
-      "insideShare": 0.33,
-      "expectedShare": 0.32,
-      "z": 0.5
+      "insideShare": 0.505,
+      "expectedShare": 0.4,
+      "z": 5.8
     }
   },
   "tally": {
@@ -29,12 +29,11 @@
     },
     "fruiting": {
       "too-few-records": 126,
-      "unclear": 25,
+      "unclear": 22,
       "untestable": 14,
-      "supported": 8,
+      "supported": 13,
       "no-claim": 1,
-      "taxon-not-found": 4,
-      "contradicted": 2
+      "taxon-not-found": 4
     }
   },
   "species": {
@@ -368,8 +367,8 @@
       "fruiting": {
         "verdict": "unclear",
         "records": 11,
-        "insideShare": 0.27,
-        "expectedShare": 0.37
+        "insideShare": 0.64,
+        "expectedShare": 0.56
       }
     },
     "caimito": {
@@ -468,8 +467,8 @@
       "fruiting": {
         "verdict": "unclear",
         "records": 9,
-        "insideShare": 0,
-        "expectedShare": 0.06
+        "insideShare": 1,
+        "expectedShare": 0.89
       }
     },
     "caoba": {
@@ -556,8 +555,8 @@
       "fruiting": {
         "verdict": "unclear",
         "records": 8,
-        "insideShare": 0.38,
-        "expectedShare": 0.5
+        "insideShare": 0.5,
+        "expectedShare": 0.66
       }
     },
     "carboncillo": {
@@ -1300,10 +1299,10 @@
         "expectedShare": 0.37
       },
       "fruiting": {
-        "verdict": "contradicted",
+        "verdict": "supported",
         "records": 18,
-        "insideShare": 0.06,
-        "expectedShare": 0.24
+        "insideShare": 0.67,
+        "expectedShare": 0.41
       }
     },
     "guacimo-colorado": {
@@ -1384,10 +1383,10 @@
         "records": 4
       },
       "fruiting": {
-        "verdict": "unclear",
+        "verdict": "supported",
         "records": 26,
-        "insideShare": 0.46,
-        "expectedShare": 0.33
+        "insideShare": 0.81,
+        "expectedShare": 0.54
       }
     },
     "guapinol": {
@@ -1504,10 +1503,10 @@
         "expectedShare": 0.15
       },
       "fruiting": {
-        "verdict": "unclear",
+        "verdict": "supported",
         "records": 36,
-        "insideShare": 0.39,
-        "expectedShare": 0.35
+        "insideShare": 0.97,
+        "expectedShare": 0.68
       }
     },
     "higueron": {
@@ -1786,10 +1785,10 @@
         "records": 5
       },
       "fruiting": {
-        "verdict": "unclear",
+        "verdict": "supported",
         "records": 10,
-        "insideShare": 0.1,
-        "expectedShare": 0.29
+        "insideShare": 1,
+        "expectedShare": 0.57
       }
     },
     "llama-del-bosque": {
@@ -2268,8 +2267,8 @@
       "fruiting": {
         "verdict": "unclear",
         "records": 12,
-        "insideShare": 0.42,
-        "expectedShare": 0.35
+        "insideShare": 0.33,
+        "expectedShare": 0.32
       }
     },
     "orey": {
@@ -2444,10 +2443,10 @@
         "records": 7
       },
       "fruiting": {
-        "verdict": "contradicted",
+        "verdict": "supported",
         "records": 37,
-        "insideShare": 0.14,
-        "expectedShare": 0.29
+        "insideShare": 0.78,
+        "expectedShare": 0.61
       }
     },
     "pejibaye": {
@@ -2700,8 +2699,8 @@
       "fruiting": {
         "verdict": "unclear",
         "records": 8,
-        "insideShare": 0,
-        "expectedShare": 0.11
+        "insideShare": 0.5,
+        "expectedShare": 0.36
       }
     },
     "roble-de-sabana": {
@@ -2720,8 +2719,8 @@
       "fruiting": {
         "verdict": "unclear",
         "records": 8,
-        "insideShare": 0.13,
-        "expectedShare": 0.06
+        "insideShare": 0.88,
+        "expectedShare": 0.62
       }
     },
     "roble-encino": {
