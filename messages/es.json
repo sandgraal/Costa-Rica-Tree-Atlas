@@ -2572,7 +2572,7 @@
     "questionLearn": "Cómo reconocerlo",
     "questionRecord": "Ver las fotos en iNaturalist",
     "limitsTitle": "Lo que esto no le puede decir",
-    "limitSeasons": "Los meses de fructificación del atlas necesitan revisión. De {records} fotos con fecha de árboles nativos con frutos, el {inside} % cae en los meses que da el atlas; por puro azar sería el {expected} %. Por eso los meses con fotos se muestran aparte, y los árboles que el atlas da con frutos todo el año cuentan solo en los meses en que se han fotografiado. Fotos contadas el {date}.",
+    "limitSeasons": "Los meses de fructificación del atlas necesitan revisión. De {records} fotos con fecha de árboles nativos con frutos, el {inside} % cae en los meses que da el atlas; por puro azar sería el {expected} %. Por eso los meses con fotos se muestran aparte, y los árboles que el atlas da con frutos todo el año cuentan solo en los meses en que se han fotografiado. Fotos contadas el {date}. Algunos meses se corrigieron teniendo a la vista estas fotos, así que esta comparación no es una prueba independiente.",
     "limitPhotos": "Una foto marcada con frutos puede mostrar frutos verdes o vainas viejas. Un mes sin fotos puede significar solamente que nadie miró.",
     "limitEnough": "Tres especies con frutos no garantizan alimento suficiente. Siembre varios de cada una: hay árboles que no producen todos los años y otros que necesitan pareja cerca para dar frutos.",
     "limitClimate": "El cálculo del clima usa solo la temperatura, a 6 °C por cada 1.000 m. También importan la lluvia, el suelo y el viento.",
