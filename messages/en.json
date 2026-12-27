@@ -2572,7 +2572,7 @@
     "questionLearn": "How to recognize it",
     "questionRecord": "See the photos on iNaturalist",
     "limitsTitle": "What this cannot tell you",
-    "limitSeasons": "The atlas’s fruiting months need review. Out of {records} dated photos of native trees in fruit, {inside}% fall in the months the atlas gives; chance alone would give {expected}%. That is why photographed months are shown separately, and why trees listed as fruiting all year count only in the months they were photographed. Photos counted on {date}.",
+    "limitSeasons": "The atlas’s fruiting months need review. Out of {records} dated photos of native trees in fruit, {inside}% fall in the months the atlas gives; chance alone would give {expected}%. That is why photographed months are shown separately, and why trees listed as fruiting all year count only in the months they were photographed. Photos counted on {date}. Some months were corrected with these photos in view, so this comparison is not an independent test.",
     "limitPhotos": "A photo marked as fruit may show unripe fruit or old pods. A month without photos may only mean nobody looked.",
     "limitEnough": "Three species in fruit do not guarantee enough food. Plant several of each: some trees skip years, and some need a partner nearby to bear fruit.",
     "limitClimate": "The climate estimate uses temperature alone, at 6 °C per 1,000 m. Rain, soil and wind matter too.",
