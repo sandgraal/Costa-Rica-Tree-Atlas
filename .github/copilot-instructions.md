@@ -154,6 +154,7 @@ const trees = allTrees.filter((t) => t.locale === locale);
 - `npm run lint` - ESLint check
 - `npm run format` - Prettier formatting
 - `npm run images:audit` - Check tree images
+- `npm run content:phenology-audit` - Compare claimed flowering/fruiting months with dated iNaturalist records; writes `reports/phenology-evidence.json`, never edits content (`-- --help` for flags)
 
 ## DO NOT
 

@@ -1,0 +1,3014 @@
+{
+  "source": "iNaturalist API v1, Costa Rica (place 6924)",
+  "fetchedAt": "2026-12-27",
+  "minRecords": 8,
+  "alpha": 0.05,
+  "overall": {
+    "flowering": {
+      "records": 779,
+      "insideShare": 0.519,
+      "expectedShare": 0.416,
+      "z": 6.1
+    },
+    "fruiting": {
+      "records": 664,
+      "insideShare": 0.33,
+      "expectedShare": 0.32,
+      "z": 0.5
+    }
+  },
+  "tally": {
+    "flowering": {
+      "too-few-records": 128,
+      "supported": 15,
+      "contradicted": 1,
+      "untestable": 12,
+      "unclear": 19,
+      "no-claim": 1,
+      "taxon-not-found": 4
+    },
+    "fruiting": {
+      "too-few-records": 126,
+      "unclear": 25,
+      "untestable": 14,
+      "supported": 8,
+      "no-claim": 1,
+      "taxon-not-found": 4,
+      "contradicted": 2
+    }
+  },
+  "species": {
+    "acacia-mangium": {
+      "scientificName": "Acacia mangium",
+      "taxonId": 199319,
+      "iNaturalistName": "Acacia mangium",
+      "effort": [3, 1, 3, 3, 3, 0, 1, 0, 3, 2, 1, 1],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "aceituno": {
+      "scientificName": "Simarouba amara",
+      "taxonId": 291679,
+      "iNaturalistName": "Simarouba amara",
+      "effort": [10, 9, 16, 15, 6, 12, 11, 6, 4, 4, 6, 6],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 3
+      }
+    },
+    "achotillo": {
+      "scientificName": "Brosimum costaricanum",
+      "taxonId": 281551,
+      "iNaturalistName": "Brosimum costaricanum",
+      "effort": [2, 1, 1, 3, 2, 1, 3, 0, 0, 1, 3, 2],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "aguacate": {
+      "scientificName": "Persea americana",
+      "taxonId": 62831,
+      "iNaturalistName": "Persea americana",
+      "effort": [57, 28, 37, 39, 47, 15, 44, 38, 23, 39, 30, 34],
+      "flowers": [0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0],
+      "fruits": [0, 0, 2, 2, 2, 0, 3, 2, 0, 0, 1, 2],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 3
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 14,
+        "insideShare": 0.36,
+        "expectedShare": 0.28
+      }
+    },
+    "aguacatillo": {
+      "scientificName": "Persea caerulea",
+      "taxonId": 131868,
+      "iNaturalistName": "Persea caerulea",
+      "effort": [8, 11, 11, 12, 9, 10, 20, 10, 3, 18, 7, 7],
+      "flowers": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 1, 0, 0, 1, 2, 1, 0, 1, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 6
+      }
+    },
+    "ajo": {
+      "scientificName": "Caryocar costaricense",
+      "taxonId": 190315,
+      "iNaturalistName": "Caryocar costaricense",
+      "effort": [26, 31, 7, 12, 6, 9, 8, 3, 5, 2, 3, 6],
+      "flowers": [2, 7, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 3, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "supported",
+        "records": 10,
+        "insideShare": 0.8,
+        "expectedShare": 0.42
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 4
+      }
+    },
+    "alcornoque": {
+      "scientificName": "Licania arborea",
+      "taxonId": 1392729,
+      "iNaturalistName": "Microdesmia arborea",
+      "effort": [6, 3, 6, 5, 7, 0, 3, 2, 1, 1, 4, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "almendro": {
+      "scientificName": "Dipteryx panamensis",
+      "taxonId": 490687,
+      "iNaturalistName": "Dipteryx oleifera",
+      "effort": [5, 10, 15, 4, 6, 14, 29, 6, 5, 8, 4, 6],
+      "flowers": [0, 1, 0, 1, 2, 8, 12, 2, 0, 0, 0, 0],
+      "fruits": [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      "flowering": {
+        "verdict": "contradicted",
+        "records": 26,
+        "insideShare": 0.08,
+        "expectedShare": 0.26
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 4
+      }
+    },
+    "amarillon": {
+      "scientificName": "Terminalia amazonia",
+      "taxonId": 210070,
+      "iNaturalistName": "Terminalia amazonia",
+      "effort": [2, 2, 7, 1, 3, 4, 4, 3, 3, 3, 1, 7],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "anona": {
+      "scientificName": "Annona reticulata",
+      "taxonId": 284506,
+      "iNaturalistName": "Annona reticulata",
+      "effort": [1, 1, 0, 2, 0, 2, 4, 1, 0, 1, 1, 2],
+      "flowers": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "anona-colorada": {
+      "scientificName": "Annona purpurea",
+      "taxonId": 284505,
+      "iNaturalistName": "Annona purpurea",
+      "effort": [5, 1, 1, 1, 2, 7, 32, 12, 4, 7, 2, 3],
+      "flowers": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 1, 0, 0, 0, 3, 0, 0, 1, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 5
+      }
+    },
+    "araza": {
+      "scientificName": "Eugenia stipitata",
+      "taxonId": 327819,
+      "iNaturalistName": "Eugenia stipitata",
+      "effort": [5, 3, 6, 9, 7, 8, 9, 8, 5, 4, 5, 6],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0],
+      "flowering": {
+        "verdict": "untestable",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "untestable",
+        "records": 4
+      }
+    },
+    "arrayan": {
+      "scientificName": "Weinmannia pinnata",
+      "taxonId": 284923,
+      "iNaturalistName": "Weinmannia pinnata",
+      "effort": [4, 3, 1, 0, 1, 3, 1, 0, 1, 1, 4, 1],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "balsa": {
+      "scientificName": "Ochroma pyramidale",
+      "taxonId": 62810,
+      "iNaturalistName": "Ochroma pyramidale",
+      "effort": [110, 57, 78, 37, 30, 18, 26, 21, 18, 25, 32, 80],
+      "flowers": [8, 2, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0],
+      "fruits": [0, 0, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 13,
+        "insideShare": 0.15,
+        "expectedShare": 0.26
+      },
+      "fruiting": {
+        "verdict": "supported",
+        "records": 11,
+        "insideShare": 0.91,
+        "expectedShare": 0.46
+      }
+    },
+    "balsamo": {
+      "scientificName": "Myroxylon balsamum",
+      "taxonId": 209950,
+      "iNaturalistName": "Myroxylon balsamum",
+      "effort": [0, 0, 2, 0, 1, 0, 1, 1, 0, 0, 2, 0],
+      "flowers": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "bambu-gigante": {
+      "scientificName": "Guadua angustifolia",
+      "taxonId": 287923,
+      "iNaturalistName": "Guadua angustifolia",
+      "effort": [7, 5, 7, 5, 4, 6, 2, 5, 5, 10, 6, 6],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "no-claim",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "no-claim",
+        "records": 0
+      }
+    },
+    "botarrama": {
+      "scientificName": "Vochysia ferruginea",
+      "taxonId": 702393,
+      "iNaturalistName": "Vochysia ferruginea",
+      "effort": [6, 0, 13, 12, 16, 5, 3, 1, 3, 3, 3, 4],
+      "flowers": [1, 0, 1, 4, 1, 3, 0, 0, 0, 1, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 11,
+        "insideShare": 0.73,
+        "expectedShare": 0.48
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "burio": {
+      "scientificName": "Heliocarpus appendiculatus",
+      "taxonId": 157550,
+      "iNaturalistName": "Heliocarpus appendiculatus",
+      "effort": [6, 0, 1, 0, 2, 3, 1, 3, 1, 3, 1, 4],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "cacao": {
+      "scientificName": "Theobroma cacao",
+      "taxonId": 64340,
+      "iNaturalistName": "Theobroma cacao",
+      "effort": [131, 131, 213, 134, 150, 140, 108, 141, 70, 99, 87, 118],
+      "flowers": [1, 1, 8, 3, 7, 8, 0, 1, 1, 4, 2, 1],
+      "fruits": [3, 11, 5, 5, 16, 27, 24, 54, 14, 14, 11, 4],
+      "flowering": {
+        "verdict": "untestable",
+        "records": 37
+      },
+      "fruiting": {
+        "verdict": "untestable",
+        "records": 188
+      }
+    },
+    "cachimbo": {
+      "scientificName": "Couratari guianensis",
+      "taxonId": 190964,
+      "iNaturalistName": "Couratari guianensis",
+      "effort": [6, 3, 4, 0, 2, 3, 0, 5, 3, 0, 0, 1],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      "fruits": [4, 0, 2, 0, 1, 1, 0, 1, 2, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 11,
+        "insideShare": 0.27,
+        "expectedShare": 0.37
+      }
+    },
+    "caimito": {
+      "scientificName": "Chrysophyllum cainito",
+      "taxonId": 48876,
+      "iNaturalistName": "Chrysophyllum cainito",
+      "effort": [21, 12, 21, 9, 6, 7, 11, 5, 8, 8, 5, 13],
+      "flowers": [0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0],
+      "fruits": [1, 2, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 3
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 6
+      }
+    },
+    "camibar": {
+      "scientificName": "Copaifera aromatica",
+      "taxonId": 900211,
+      "iNaturalistName": "Copaifera aromatica",
+      "effort": [0, 1, 1, 0, 3, 1, 0, 0, 0, 0, 0, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "cana-agria": {
+      "scientificName": "Costus spicatus",
+      "taxonId": 276567,
+      "iNaturalistName": "Costus spicatus",
+      "effort": [0, 0, 0, 1, 2, 0, 1, 0, 1, 1, 0, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "cana-fistula": {
+      "scientificName": "Cassia fistula",
+      "taxonId": 68679,
+      "iNaturalistName": "Cassia fistula",
+      "effort": [11, 21, 48, 40, 21, 9, 5, 8, 6, 4, 7, 4],
+      "flowers": [0, 0, 4, 3, 1, 0, 0, 0, 1, 0, 1, 1],
+      "fruits": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 11,
+        "insideShare": 0.73,
+        "expectedShare": 0.59
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "cana-india": {
+      "scientificName": "Dracaena fragrans",
+      "taxonId": 126515,
+      "iNaturalistName": "Dracaena fragrans",
+      "effort": [59, 20, 39, 52, 28, 22, 49, 31, 25, 31, 42, 52],
+      "flowers": [1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 4
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "canelo": {
+      "scientificName": "Ocotea tenera",
+      "taxonId": 982291,
+      "iNaturalistName": "Ocotea tenera",
+      "effort": [4, 7, 1, 1, 0, 0, 0, 0, 1, 0, 1, 3],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 9,
+        "insideShare": 0,
+        "expectedShare": 0.06
+      }
+    },
+    "caoba": {
+      "scientificName": "Swietenia macrophylla",
+      "taxonId": 169442,
+      "iNaturalistName": "Swietenia macrophylla",
+      "effort": [8, 4, 4, 7, 1, 3, 2, 8, 3, 6, 11, 9],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 3
+      }
+    },
+    "caobilla": {
+      "scientificName": "Carapa guianensis",
+      "taxonId": 425018,
+      "iNaturalistName": "Carapa guianensis",
+      "effort": [5, 5, 5, 3, 1, 5, 6, 2, 6, 2, 4, 3],
+      "flowers": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "capulin": {
+      "scientificName": "Muntingia calabura",
+      "taxonId": 165586,
+      "iNaturalistName": "Muntingia calabura",
+      "effort": [35, 20, 54, 36, 27, 19, 31, 15, 8, 18, 12, 29],
+      "flowers": [4, 2, 12, 2, 4, 2, 1, 0, 1, 0, 0, 4],
+      "fruits": [3, 0, 1, 0, 3, 0, 1, 1, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "untestable",
+        "records": 32
+      },
+      "fruiting": {
+        "verdict": "untestable",
+        "records": 9
+      }
+    },
+    "carambola": {
+      "scientificName": "Averrhoa carambola",
+      "taxonId": 146977,
+      "iNaturalistName": "Averrhoa carambola",
+      "effort": [58, 21, 37, 26, 29, 27, 47, 22, 15, 24, 32, 32],
+      "flowers": [2, 1, 3, 1, 0, 1, 0, 0, 0, 0, 0, 0],
+      "fruits": [4, 1, 2, 1, 1, 0, 3, 2, 2, 1, 6, 1],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 8,
+        "insideShare": 0.25,
+        "expectedShare": 0.33
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 24,
+        "insideShare": 0.5,
+        "expectedShare": 0.43
+      }
+    },
+    "carao": {
+      "scientificName": "Cassia grandis",
+      "taxonId": 160171,
+      "iNaturalistName": "Cassia grandis",
+      "effort": [11, 31, 64, 21, 10, 6, 13, 5, 2, 12, 8, 7],
+      "flowers": [0, 3, 8, 3, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 1, 0, 3, 0, 1, 0, 0, 0, 2, 0, 0],
+      "flowering": {
+        "verdict": "supported",
+        "records": 14,
+        "insideShare": 1,
+        "expectedShare": 0.61
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 8,
+        "insideShare": 0.38,
+        "expectedShare": 0.5
+      }
+    },
+    "carboncillo": {
+      "scientificName": "Acacia pennatula",
+      "taxonId": 349260,
+      "iNaturalistName": "Vachellia pennatula",
+      "effort": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "cas": {
+      "scientificName": "Psidium friedrichsthalianum",
+      "taxonId": 278243,
+      "iNaturalistName": "Psidium friedrichsthalianum",
+      "effort": [5, 9, 18, 24, 23, 16, 33, 29, 16, 27, 23, 18],
+      "flowers": [1, 1, 0, 1, 0, 1, 3, 1, 0, 0, 0, 0],
+      "fruits": [0, 1, 0, 2, 0, 0, 3, 2, 2, 1, 0, 0],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 8,
+        "insideShare": 0.13,
+        "expectedShare": 0.27
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 11,
+        "insideShare": 0.64,
+        "expectedShare": 0.39
+      }
+    },
+    "cativo": {
+      "scientificName": "Prioria copaifera",
+      "taxonId": 494012,
+      "iNaturalistName": "Prioria copaifera",
+      "effort": [3, 2, 3, 3, 1, 3, 3, 8, 0, 1, 0, 3],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "cedro-amargo": {
+      "scientificName": "Cedrela odorata",
+      "taxonId": 62833,
+      "iNaturalistName": "Cedrela odorata",
+      "effort": [34, 17, 36, 38, 20, 17, 28, 17, 12, 35, 31, 35],
+      "flowers": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+      "fruits": [3, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 7
+      }
+    },
+    "cedro-dulce": {
+      "scientificName": "Cedrela tonduzii",
+      "taxonId": 291899,
+      "iNaturalistName": "Cedrela tonduzii",
+      "effort": [5, 3, 5, 9, 4, 0, 5, 1, 2, 5, 3, 2],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "cedro-macho": {
+      "scientificName": "Carapa guianensis",
+      "taxonId": 425018,
+      "iNaturalistName": "Carapa guianensis",
+      "effort": [5, 5, 5, 3, 1, 5, 6, 2, 6, 2, 4, 3],
+      "flowers": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "cedro-maria": {
+      "scientificName": "Calophyllum brasiliense",
+      "taxonId": 83122,
+      "iNaturalistName": "Calophyllum brasiliense",
+      "effort": [10, 2, 5, 4, 1, 5, 2, 5, 4, 4, 4, 4],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "cedro-real": {
+      "scientificName": "Cedrela fissilis",
+      "taxonId": 135399,
+      "iNaturalistName": "Cedrela fissilis",
+      "effort": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "ceiba": {
+      "scientificName": "Ceiba pentandra",
+      "taxonId": 62809,
+      "iNaturalistName": "Ceiba pentandra",
+      "effort": [97, 79, 91, 97, 88, 50, 68, 53, 34, 51, 55, 84],
+      "flowers": [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 2
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "cenizaro": {
+      "scientificName": "Samanea saman",
+      "taxonId": 281371,
+      "iNaturalistName": "Samanea saman",
+      "effort": [16, 21, 41, 49, 23, 18, 15, 18, 14, 11, 15, 18],
+      "flowers": [0, 0, 0, 3, 0, 1, 0, 0, 2, 0, 0, 1],
+      "fruits": [0, 0, 4, 3, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 7
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 7
+      }
+    },
+    "cerillo": {
+      "scientificName": "Symphonia globulifera",
+      "taxonId": 316836,
+      "iNaturalistName": "Symphonia globulifera",
+      "effort": [13, 5, 11, 10, 20, 19, 20, 19, 10, 8, 14, 13],
+      "flowers": [1, 0, 3, 0, 2, 1, 0, 0, 1, 1, 0, 1],
+      "fruits": [0, 0, 0, 0, 1, 2, 1, 1, 1, 1, 0, 1],
+      "flowering": {
+        "verdict": "untestable",
+        "records": 10
+      },
+      "fruiting": {
+        "verdict": "untestable",
+        "records": 8
+      }
+    },
+    "chancho-blanco": {
+      "scientificName": "Vochysia guatemalensis",
+      "taxonId": 154796,
+      "iNaturalistName": "Vochysia guatemalensis",
+      "effort": [10, 3, 9, 13, 8, 11, 7, 1, 3, 3, 5, 5],
+      "flowers": [0, 0, 3, 7, 3, 4, 4, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      "flowering": {
+        "verdict": "supported",
+        "records": 21,
+        "insideShare": 0.62,
+        "expectedShare": 0.38
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "chicalaba": {
+      "scientificName": "Quercus insignis",
+      "taxonId": 275486,
+      "iNaturalistName": "Quercus insignis",
+      "effort": [22, 14, 13, 11, 8, 15, 29, 29, 17, 14, 25, 33],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 1, 1, 0, 1, 2, 4, 1, 0, 1, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "supported",
+        "records": 11,
+        "insideShare": 0.55,
+        "expectedShare": 0.25
+      }
+    },
+    "chilillo": {
+      "scientificName": "Drimys granadensis",
+      "taxonId": 273902,
+      "iNaturalistName": "Drimys granadensis",
+      "effort": [3, 5, 15, 7, 3, 18, 11, 10, 5, 6, 8, 10],
+      "flowers": [0, 0, 2, 0, 3, 3, 1, 1, 2, 0, 0, 2],
+      "fruits": [0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 14,
+        "insideShare": 0.57,
+        "expectedShare": 0.43
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 3
+      }
+    },
+    "chirraca": {
+      "scientificName": "Lonchocarpus minimiflorus",
+      "taxonId": 138924,
+      "iNaturalistName": "Lonchocarpus minimiflorus",
+      "effort": [0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 2, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "ciprecillo": {
+      "scientificName": "Podocarpus costaricensis",
+      "taxonId": 135614,
+      "iNaturalistName": "Podocarpus costaricensis",
+      "effort": [0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 1],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "cipres": {
+      "scientificName": "Cupressus lusitanica",
+      "taxonId": null
+    },
+    "coco": {
+      "scientificName": "Cocos nucifera",
+      "taxonId": 48865,
+      "iNaturalistName": "Cocos nucifera",
+      "effort": [219, 168, 193, 148, 107, 112, 146, 185, 56, 81, 131, 145],
+      "flowers": [0, 0, 1, 1, 0, 1, 0, 3, 0, 0, 0, 0],
+      "fruits": [9, 7, 13, 6, 6, 6, 9, 16, 2, 10, 2, 8],
+      "flowering": {
+        "verdict": "untestable",
+        "records": 6
+      },
+      "fruiting": {
+        "verdict": "untestable",
+        "records": 94
+      }
+    },
+    "cocobolo": {
+      "scientificName": "Dalbergia retusa",
+      "taxonId": 191310,
+      "iNaturalistName": "Dalbergia retusa",
+      "effort": [0, 2, 2, 5, 5, 4, 5, 2, 0, 2, 1, 2],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "comenegro": {
+      "scientificName": "Simarouba glauca",
+      "taxonId": 884600,
+      "iNaturalistName": "Simarouba glauca",
+      "effort": [2, 2, 4, 1, 4, 3, 3, 2, 1, 1, 0, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "contra": {
+      "scientificName": "Rauvolfia tetraphylla",
+      "taxonId": 167766,
+      "iNaturalistName": "Rauvolfia tetraphylla",
+      "effort": [16, 3, 12, 5, 12, 6, 30, 11, 5, 5, 2, 19],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [2, 0, 0, 0, 1, 1, 3, 0, 0, 1, 0, 3],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 11,
+        "insideShare": 0.45,
+        "expectedShare": 0.45
+      }
+    },
+    "copal": {
+      "scientificName": "Protium costaricense",
+      "taxonId": 1100149,
+      "iNaturalistName": "Protium costaricense",
+      "effort": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "copey": {
+      "scientificName": "Clusia rosea",
+      "taxonId": 160760,
+      "iNaturalistName": "Clusia rosea",
+      "effort": [17, 25, 32, 25, 14, 17, 42, 28, 17, 22, 15, 31],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 2, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 5
+      }
+    },
+    "cornizuelo": {
+      "scientificName": "Vachellia collinsii",
+      "taxonId": 898801,
+      "iNaturalistName": "Vachellia collinsii",
+      "effort": [42, 27, 30, 17, 21, 32, 34, 38, 13, 9, 27, 30],
+      "flowers": [1, 2, 1, 1, 2, 0, 0, 1, 0, 0, 1, 1],
+      "fruits": [2, 1, 1, 0, 0, 0, 2, 0, 0, 0, 0, 1],
+      "flowering": {
+        "verdict": "supported",
+        "records": 10,
+        "insideShare": 0.6,
+        "expectedShare": 0.3
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 7
+      }
+    },
+    "corozo": {
+      "scientificName": "Elaeis oleifera",
+      "taxonId": 365230,
+      "iNaturalistName": "Elaeis oleifera",
+      "effort": [8, 6, 7, 6, 5, 6, 6, 5, 0, 7, 5, 8],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "cortez-blanco": {
+      "scientificName": "Roseodendron donnell-smithii",
+      "taxonId": 284696,
+      "iNaturalistName": "Roseodendron donnell-smithii",
+      "effort": [1, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "cortez-negro": {
+      "scientificName": "Tabebuia impetiginosa",
+      "taxonId": 281274,
+      "iNaturalistName": "Handroanthus impetiginosus",
+      "effort": [15, 9, 1, 5, 2, 1, 2, 5, 1, 1, 6, 7],
+      "flowers": [7, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 5],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 15,
+        "insideShare": 0.2,
+        "expectedShare": 0.27
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "corteza-amarilla": {
+      "scientificName": "Handroanthus ochraceus",
+      "taxonId": 551431,
+      "iNaturalistName": "Handroanthus ochraceus",
+      "effort": [30, 27, 77, 63, 36, 14, 25, 25, 5, 20, 18, 20],
+      "flowers": [17, 8, 27, 14, 3, 3, 0, 1, 0, 1, 1, 7],
+      "fruits": [1, 0, 1, 4, 1, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "supported",
+        "records": 82,
+        "insideShare": 0.5,
+        "expectedShare": 0.39
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 7
+      }
+    },
+    "coyol": {
+      "scientificName": "Acrocomia aculeata",
+      "taxonId": 244459,
+      "iNaturalistName": "Acrocomia aculeata",
+      "effort": [29, 7, 14, 15, 6, 11, 15, 12, 7, 4, 6, 17],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 3
+      }
+    },
+    "cristobal": {
+      "scientificName": "Platymiscium pinnatum",
+      "taxonId": 496974,
+      "iNaturalistName": "Platymiscium pinnatum",
+      "effort": [1, 3, 3, 1, 0, 1, 0, 1, 0, 1, 0, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "cristobalito": {
+      "scientificName": "Platymiscium parviflorum",
+      "taxonId": 518659,
+      "iNaturalistName": "Platymiscium parviflorum",
+      "effort": [1, 1, 1, 3, 1, 4, 0, 0, 2, 1, 1, 1],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "espavel": {
+      "scientificName": "Anacardium excelsum",
+      "taxonId": 154799,
+      "iNaturalistName": "Anacardium excelsum",
+      "effort": [40, 24, 40, 39, 29, 16, 31, 16, 12, 27, 24, 39],
+      "flowers": [1, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 2, 1, 2, 0, 0, 0, 0, 0, 0, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 5
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 6
+      }
+    },
+    "eucalipto": {
+      "scientificName": "Eucalyptus deglupta",
+      "taxonId": 123757,
+      "iNaturalistName": "Eucalyptus deglupta",
+      "effort": [55, 52, 70, 53, 33, 33, 56, 35, 21, 33, 31, 42],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 4
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "flamboyan": {
+      "scientificName": "Delonix regia",
+      "taxonId": 62839,
+      "iNaturalistName": "Delonix regia",
+      "effort": [15, 14, 28, 54, 83, 74, 35, 28, 7, 8, 8, 22],
+      "flowers": [0, 2, 2, 11, 16, 12, 1, 2, 0, 0, 0, 0],
+      "fruits": [1, 1, 3, 1, 1, 1, 1, 1, 0, 1, 0, 1],
+      "flowering": {
+        "verdict": "supported",
+        "records": 46,
+        "insideShare": 0.89,
+        "expectedShare": 0.64
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 12,
+        "insideShare": 0.25,
+        "expectedShare": 0.21
+      }
+    },
+    "flor-de-itabo": {
+      "scientificName": "Yucca guatemalensis",
+      "taxonId": 201452,
+      "iNaturalistName": "Yucca gigantea",
+      "effort": [16, 10, 21, 21, 11, 10, 51, 28, 4, 36, 29, 10],
+      "flowers": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 2
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "fruta-de-pan": {
+      "scientificName": "Artocarpus altilis",
+      "taxonId": 70027,
+      "iNaturalistName": "Artocarpus altilis",
+      "effort": [61, 38, 52, 30, 28, 25, 43, 46, 16, 25, 45, 44],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 2, 0, 0, 1, 0, 0, 1, 0, 2, 2, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 9,
+        "insideShare": 0.33,
+        "expectedShare": 0.34
+      }
+    },
+    "fruta-dorada": {
+      "scientificName": "Virola koschnyi",
+      "taxonId": 501574,
+      "iNaturalistName": "Virola koschnyi",
+      "effort": [6, 4, 6, 2, 2, 2, 6, 6, 1, 4, 1, 3],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 3
+      }
+    },
+    "gallinazo": {
+      "scientificName": "Schizolobium parahyba",
+      "taxonId": 52443,
+      "iNaturalistName": "Schizolobium parahyba",
+      "effort": [32, 13, 17, 9, 8, 8, 12, 6, 3, 9, 20, 30],
+      "flowers": [3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      "fruits": [2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 5
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 4
+      }
+    },
+    "gavilan": {
+      "scientificName": "Pentaclethra macroloba",
+      "taxonId": 125930,
+      "iNaturalistName": "Pentaclethra macroloba",
+      "effort": [52, 37, 71, 31, 20, 36, 39, 19, 19, 26, 42, 56],
+      "flowers": [0, 0, 1, 2, 2, 0, 0, 0, 1, 1, 3, 0],
+      "fruits": [2, 1, 2, 0, 1, 0, 1, 0, 1, 0, 2, 4],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 10,
+        "insideShare": 0.1,
+        "expectedShare": 0.24
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 14,
+        "insideShare": 0.07,
+        "expectedShare": 0.19
+      }
+    },
+    "granadillo": {
+      "scientificName": "Dalbergia tucurensis",
+      "taxonId": 133651,
+      "iNaturalistName": "Dalbergia tucurensis",
+      "effort": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "guaba": {
+      "scientificName": "Inga edulis",
+      "taxonId": 209926,
+      "iNaturalistName": "Inga edulis",
+      "effort": [24, 9, 18, 16, 9, 6, 32, 18, 5, 7, 16, 23],
+      "flowers": [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 2
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 4
+      }
+    },
+    "guaba-bejuco": {
+      "scientificName": "Inga vera",
+      "taxonId": 209925,
+      "iNaturalistName": "Inga vera",
+      "effort": [12, 19, 17, 16, 11, 7, 14, 5, 6, 7, 8, 15],
+      "flowers": [0, 1, 1, 3, 0, 1, 1, 1, 0, 1, 0, 0],
+      "fruits": [0, 0, 1, 1, 0, 2, 2, 2, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 9,
+        "insideShare": 0.56,
+        "expectedShare": 0.46
+      },
+      "fruiting": {
+        "verdict": "supported",
+        "records": 8,
+        "insideShare": 0.75,
+        "expectedShare": 0.27
+      }
+    },
+    "guaba-machete": {
+      "scientificName": "Inga spectabilis",
+      "taxonId": 287653,
+      "iNaturalistName": "Inga spectabilis",
+      "effort": [15, 7, 15, 12, 15, 10, 14, 6, 5, 9, 7, 15],
+      "flowers": [0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+      "fruits": [1, 0, 0, 2, 1, 1, 1, 0, 0, 0, 1, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 2
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 8,
+        "insideShare": 0.63,
+        "expectedShare": 0.44
+      }
+    },
+    "guachipelin": {
+      "scientificName": "Diphysa americana",
+      "taxonId": 289866,
+      "iNaturalistName": "Diphysa americana",
+      "effort": [11, 5, 8, 6, 7, 10, 11, 6, 9, 20, 12, 24],
+      "flowers": [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 5
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "guacimo": {
+      "scientificName": "Guazuma ulmifolia",
+      "taxonId": 154538,
+      "iNaturalistName": "Guazuma ulmifolia",
+      "effort": [43, 32, 43, 32, 21, 17, 15, 16, 13, 19, 12, 27],
+      "flowers": [1, 0, 2, 0, 2, 0, 0, 0, 0, 2, 0, 2],
+      "fruits": [5, 1, 6, 0, 1, 0, 0, 0, 0, 1, 0, 4],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 9,
+        "insideShare": 0.22,
+        "expectedShare": 0.37
+      },
+      "fruiting": {
+        "verdict": "contradicted",
+        "records": 18,
+        "insideShare": 0.06,
+        "expectedShare": 0.24
+      }
+    },
+    "guacimo-colorado": {
+      "scientificName": "Luehea seemannii",
+      "taxonId": 283093,
+      "iNaturalistName": "Luehea seemannii",
+      "effort": [24, 14, 11, 9, 1, 6, 9, 5, 6, 5, 3, 11],
+      "flowers": [0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+      "fruits": [0, 0, 2, 1, 0, 0, 0, 2, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 3
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 5
+      }
+    },
+    "guacimo-molenillo": {
+      "scientificName": "Luehea candida",
+      "taxonId": 283092,
+      "iNaturalistName": "Luehea candida",
+      "effort": [4, 4, 3, 2, 0, 15, 22, 11, 1, 2, 4, 7],
+      "flowers": [0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0],
+      "fruits": [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 3
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "guanabana": {
+      "scientificName": "Annona muricata",
+      "taxonId": 284503,
+      "iNaturalistName": "Annona muricata",
+      "effort": [67, 50, 66, 32, 32, 38, 49, 19, 16, 25, 34, 38],
+      "flowers": [0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 3, 2, 1, 1, 1, 1, 0, 0, 2, 0, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 2
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 12,
+        "insideShare": 0.33,
+        "expectedShare": 0.32
+      }
+    },
+    "guanabana-cimarrona": {
+      "scientificName": "Annona montana",
+      "taxonId": 430650,
+      "iNaturalistName": "Annona montana",
+      "effort": [1, 1, 0, 1, 0, 1, 1, 2, 3, 2, 1, 1],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "guanacaste": {
+      "scientificName": "Enterolobium cyclocarpum",
+      "taxonId": 52440,
+      "iNaturalistName": "Enterolobium cyclocarpum",
+      "effort": [35, 41, 90, 82, 58, 26, 44, 24, 14, 22, 31, 35],
+      "flowers": [0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      "fruits": [2, 1, 9, 9, 2, 2, 0, 0, 0, 0, 0, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 4
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 26,
+        "insideShare": 0.46,
+        "expectedShare": 0.33
+      }
+    },
+    "guapinol": {
+      "scientificName": "Hymenaea courbaril",
+      "taxonId": 139075,
+      "iNaturalistName": "Hymenaea courbaril",
+      "effort": [7, 6, 7, 15, 5, 10, 18, 11, 3, 8, 11, 11],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [2, 0, 0, 2, 0, 0, 0, 1, 0, 0, 1, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 6
+      }
+    },
+    "guarumbo-hembra": {
+      "scientificName": "Cecropia peltata",
+      "taxonId": 284772,
+      "iNaturalistName": "Cecropia peltata",
+      "effort": [95, 49, 62, 54, 55, 90, 97, 74, 46, 54, 56, 97],
+      "flowers": [2, 0, 1, 0, 0, 2, 0, 0, 1, 1, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 7
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "guarumo": {
+      "scientificName": "Cecropia obtusifolia",
+      "taxonId": 160255,
+      "iNaturalistName": "Cecropia obtusifolia",
+      "effort": [119, 107, 148, 74, 72, 74, 101, 97, 36, 92, 89, 120],
+      "flowers": [0, 0, 1, 0, 1, 0, 2, 0, 1, 0, 2, 2],
+      "fruits": [0, 2, 0, 2, 2, 0, 0, 1, 0, 0, 1, 0],
+      "flowering": {
+        "verdict": "untestable",
+        "records": 9
+      },
+      "fruiting": {
+        "verdict": "untestable",
+        "records": 8
+      }
+    },
+    "guayaba-chilena": {
+      "scientificName": "Acca sellowiana",
+      "taxonId": 1341071,
+      "iNaturalistName": "Feijoa sellowiana",
+      "effort": [2, 2, 2, 0, 2, 1, 1, 0, 0, 0, 0, 0],
+      "flowers": [0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 2
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "guayabo": {
+      "scientificName": "Psidium guajava",
+      "taxonId": 62859,
+      "iNaturalistName": "Psidium guajava",
+      "effort": [47, 37, 51, 60, 52, 31, 83, 58, 18, 72, 35, 34],
+      "flowers": [0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0],
+      "fruits": [1, 1, 3, 1, 1, 2, 2, 5, 3, 5, 0, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 4
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 25,
+        "insideShare": 0.36,
+        "expectedShare": 0.3
+      }
+    },
+    "guayacan-real": {
+      "scientificName": "Guaiacum sanctum",
+      "taxonId": 193076,
+      "iNaturalistName": "Guaiacum sanctum",
+      "effort": [6, 9, 11, 16, 8, 9, 15, 9, 13, 9, 9, 10],
+      "flowers": [0, 0, 2, 3, 0, 0, 1, 1, 1, 1, 0, 1],
+      "fruits": [1, 0, 1, 2, 0, 0, 0, 0, 0, 1, 0, 0],
+      "flowering": {
+        "verdict": "supported",
+        "records": 10,
+        "insideShare": 0.5,
+        "expectedShare": 0.22
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 5
+      }
+    },
+    "guitite": {
+      "scientificName": "Acnistus arborescens",
+      "taxonId": 1422719,
+      "iNaturalistName": "Iochroma arborescens",
+      "effort": [21, 16, 34, 101, 59, 54, 121, 52, 19, 63, 40, 20],
+      "flowers": [0, 1, 0, 4, 2, 3, 2, 2, 2, 0, 1, 1],
+      "fruits": [0, 0, 1, 6, 7, 7, 11, 3, 1, 0, 0, 0],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 18,
+        "insideShare": 0.11,
+        "expectedShare": 0.15
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 36,
+        "insideShare": 0.39,
+        "expectedShare": 0.35
+      }
+    },
+    "higueron": {
+      "scientificName": "Ficus insipida",
+      "taxonId": 273850,
+      "iNaturalistName": "Ficus insipida",
+      "effort": [33, 22, 36, 19, 22, 7, 22, 11, 4, 13, 11, 29],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1],
+      "flowering": {
+        "verdict": "untestable",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "untestable",
+        "records": 6
+      }
+    },
+    "hoja-santa": {
+      "scientificName": "Piper auritum",
+      "taxonId": 154826,
+      "iNaturalistName": "Piper auritum",
+      "effort": [49, 35, 40, 30, 27, 29, 45, 50, 19, 45, 51, 65],
+      "flowers": [0, 1, 0, 0, 0, 2, 0, 0, 0, 4, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "untestable",
+        "records": 7
+      },
+      "fruiting": {
+        "verdict": "untestable",
+        "records": 1
+      }
+    },
+    "hule": {
+      "scientificName": "Castilla elastica",
+      "taxonId": 202573,
+      "iNaturalistName": "Castilla elastica",
+      "effort": [10, 9, 29, 6, 7, 20, 27, 13, 6, 4, 10, 14],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+      "fruits": [0, 1, 2, 0, 0, 4, 2, 1, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 10,
+        "insideShare": 0.6,
+        "expectedShare": 0.39
+      }
+    },
+    "icaco": {
+      "scientificName": "Chrysobalanus icaco",
+      "taxonId": 160544,
+      "iNaturalistName": "Chrysobalanus icaco",
+      "effort": [10, 9, 14, 24, 16, 14, 13, 9, 4, 7, 9, 13],
+      "flowers": [0, 2, 0, 2, 1, 0, 0, 1, 0, 0, 0, 0],
+      "fruits": [0, 3, 0, 3, 2, 0, 0, 0, 1, 1, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 6
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 10,
+        "insideShare": 0.1,
+        "expectedShare": 0.28
+      }
+    },
+    "indio-desnudo": {
+      "scientificName": "Bursera simaruba",
+      "taxonId": 130734,
+      "iNaturalistName": "Bursera simaruba",
+      "effort": [76, 54, 87, 48, 43, 46, 64, 81, 28, 35, 46, 68],
+      "flowers": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 3
+      }
+    },
+    "ira-rosa": {
+      "scientificName": "Brownea macrophylla",
+      "taxonId": 430744,
+      "iNaturalistName": "Brownea macrophylla",
+      "effort": [13, 11, 14, 10, 0, 7, 8, 1, 0, 3, 3, 4],
+      "flowers": [1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 3
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "jaboncillo": {
+      "scientificName": "Sapindus saponaria",
+      "taxonId": 952228,
+      "iNaturalistName": "Sapindus saponaria",
+      "effort": [2, 2, 1, 3, 0, 2, 6, 1, 1, 2, 0, 3],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "jacaranda": {
+      "scientificName": "Jacaranda mimosifolia",
+      "taxonId": 77541,
+      "iNaturalistName": "Jacaranda mimosifolia",
+      "effort": [9, 10, 45, 24, 15, 6, 10, 9, 3, 14, 10, 3],
+      "flowers": [1, 1, 9, 1, 1, 0, 0, 0, 0, 0, 1, 0],
+      "fruits": [1, 3, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      "flowering": {
+        "verdict": "supported",
+        "records": 14,
+        "insideShare": 0.79,
+        "expectedShare": 0.5
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 7
+      }
+    },
+    "javillo": {
+      "scientificName": "Hura crepitans",
+      "taxonId": 163862,
+      "iNaturalistName": "Hura crepitans",
+      "effort": [44, 40, 38, 27, 20, 20, 32, 73, 15, 22, 19, 34],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 1, 2, 0, 0, 0, 0, 0, 0, 1, 1, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 6
+      }
+    },
+    "jicaro": {
+      "scientificName": "Crescentia alata",
+      "taxonId": 147260,
+      "iNaturalistName": "Crescentia alata",
+      "effort": [14, 14, 8, 14, 8, 11, 14, 43, 7, 12, 13, 17],
+      "flowers": [0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0],
+      "fruits": [1, 0, 2, 0, 1, 1, 0, 2, 0, 1, 0, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 3
+      },
+      "fruiting": {
+        "verdict": "untestable",
+        "records": 9
+      }
+    },
+    "jobo": {
+      "scientificName": "Spondias mombin",
+      "taxonId": 85098,
+      "iNaturalistName": "Spondias mombin",
+      "effort": [9, 5, 6, 10, 10, 7, 19, 29, 19, 18, 16, 16],
+      "flowers": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 0, 0, 0, 0, 1, 1, 0, 0, 2, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 5
+      }
+    },
+    "jocote": {
+      "scientificName": "Spondias purpurea",
+      "taxonId": 169286,
+      "iNaturalistName": "Spondias purpurea",
+      "effort": [18, 11, 27, 23, 31, 13, 29, 17, 4, 23, 6, 13],
+      "flowers": [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 2, 2, 2, 1, 0, 2, 1, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 2
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 10,
+        "insideShare": 0.5,
+        "expectedShare": 0.38
+      }
+    },
+    "laurel": {
+      "scientificName": "Cordia alliodora",
+      "taxonId": 209896,
+      "iNaturalistName": "Cordia alliodora",
+      "effort": [17, 24, 19, 11, 5, 7, 10, 2, 3, 7, 13, 8],
+      "flowers": [2, 3, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 6
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "laurel-negro": {
+      "scientificName": "Cordia megalantha",
+      "taxonId": 276319,
+      "iNaturalistName": "Cordia megalantha",
+      "effort": [0, 1, 1, 0, 0, 0, 0, 3, 0, 0, 0, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "lechoso": {
+      "scientificName": "Brosimum utile",
+      "taxonId": 438076,
+      "iNaturalistName": "Brosimum utile",
+      "effort": [13, 5, 5, 8, 4, 3, 7, 2, 1, 0, 6, 8],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "lechoso-montanero": {
+      "scientificName": "Brosimum lactescens",
+      "taxonId": 278193,
+      "iNaturalistName": "Brosimum lactescens",
+      "effort": [1, 2, 2, 2, 0, 0, 1, 3, 3, 0, 0, 1],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "lengua-de-vaca": {
+      "scientificName": "Miconia argentea",
+      "taxonId": 209949,
+      "iNaturalistName": "Miconia argentea",
+      "effort": [32, 15, 37, 24, 11, 14, 18, 6, 9, 22, 17, 30],
+      "flowers": [3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 4, 5, 0, 1, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 5
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 10,
+        "insideShare": 0.1,
+        "expectedShare": 0.29
+      }
+    },
+    "llama-del-bosque": {
+      "scientificName": "Spathodea campanulata",
+      "taxonId": 126566,
+      "iNaturalistName": "Spathodea campanulata",
+      "effort": [29, 18, 32, 20, 14, 15, 22, 25, 33, 50, 30, 42],
+      "flowers": [1, 1, 3, 2, 0, 3, 2, 3, 2, 1, 4, 4],
+      "fruits": [0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2],
+      "flowering": {
+        "verdict": "untestable",
+        "records": 26
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 5
+      }
+    },
+    "lorito": {
+      "scientificName": "Oreopanax xalapensis",
+      "taxonId": 209955,
+      "iNaturalistName": "Oreopanax xalapensis",
+      "effort": [23, 11, 12, 11, 8, 16, 26, 12, 4, 10, 21, 19],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+      "fruits": [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "madero-negro": {
+      "scientificName": "Gliricidia sepium",
+      "taxonId": 163327,
+      "iNaturalistName": "Gliricidia sepium",
+      "effort": [47, 63, 37, 14, 13, 8, 20, 7, 3, 16, 12, 19],
+      "flowers": [4, 11, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "supported",
+        "records": 19,
+        "insideShare": 0.89,
+        "expectedShare": 0.64
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "madrono": {
+      "scientificName": "Calycophyllum candidissimum",
+      "taxonId": 209886,
+      "iNaturalistName": "Calycophyllum candidissimum",
+      "effort": [17, 5, 9, 6, 6, 1, 16, 18, 2, 3, 9, 31],
+      "flowers": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 3
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "magnolia": {
+      "scientificName": "Magnolia poasana",
+      "taxonId": 281476,
+      "iNaturalistName": "Magnolia poasana",
+      "effort": [0, 1, 3, 1, 2, 1, 1, 1, 1, 4, 0, 3],
+      "flowers": [0, 1, 2, 1, 1, 0, 1, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 6
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 3
+      }
+    },
+    "mamon": {
+      "scientificName": "Melicoccus bijugatus",
+      "taxonId": 165239,
+      "iNaturalistName": "Melicoccus bijugatus",
+      "effort": [3, 3, 4, 2, 6, 6, 4, 3, 3, 2, 0, 3],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "mamon-chino": {
+      "scientificName": "Nephelium lappaceum",
+      "taxonId": 278605,
+      "iNaturalistName": "Nephelium lappaceum",
+      "effort": [11, 6, 10, 5, 13, 14, 30, 38, 16, 15, 19, 11],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 1, 0, 2, 1, 2, 1, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 7
+      }
+    },
+    "manchineel": {
+      "scientificName": "Hippomane mancinella",
+      "taxonId": 62849,
+      "iNaturalistName": "Hippomane mancinella",
+      "effort": [23, 23, 27, 14, 22, 24, 27, 19, 9, 16, 8, 38],
+      "flowers": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1],
+      "fruits": [2, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1],
+      "flowering": {
+        "verdict": "untestable",
+        "records": 2
+      },
+      "fruiting": {
+        "verdict": "untestable",
+        "records": 6
+      }
+    },
+    "mangle-blanco": {
+      "scientificName": "Laguncularia racemosa",
+      "taxonId": 62854,
+      "iNaturalistName": "Laguncularia racemosa",
+      "effort": [13, 20, 9, 11, 6, 17, 24, 17, 5, 14, 11, 27],
+      "flowers": [0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+      "fruits": [0, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 4
+      },
+      "fruiting": {
+        "verdict": "untestable",
+        "records": 5
+      }
+    },
+    "mangle-botoncillo": {
+      "scientificName": "Conocarpus erectus",
+      "taxonId": 62850,
+      "iNaturalistName": "Conocarpus erectus",
+      "effort": [40, 23, 20, 8, 9, 21, 19, 13, 6, 18, 43, 52],
+      "flowers": [1, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 3],
+      "fruits": [1, 2, 0, 0, 0, 2, 0, 0, 0, 2, 1, 5],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 7
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 13,
+        "insideShare": 0.15,
+        "expectedShare": 0.21
+      }
+    },
+    "mangle-negro": {
+      "scientificName": "Avicennia germinans",
+      "taxonId": 62853,
+      "iNaturalistName": "Avicennia germinans",
+      "effort": [21, 8, 13, 17, 5, 7, 11, 5, 5, 13, 7, 21],
+      "flowers": [1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 5
+      },
+      "fruiting": {
+        "verdict": "untestable",
+        "records": 0
+      }
+    },
+    "mangle-pinuela": {
+      "scientificName": "Pelliciera rhizophorae",
+      "taxonId": 441830,
+      "iNaturalistName": "Pelliciera rhizophorae",
+      "effort": [28, 27, 42, 20, 18, 30, 26, 28, 10, 9, 26, 30],
+      "flowers": [3, 2, 5, 2, 4, 1, 1, 0, 0, 0, 5, 2],
+      "fruits": [2, 0, 4, 3, 2, 6, 3, 5, 4, 2, 0, 0],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 25,
+        "insideShare": 0.56,
+        "expectedShare": 0.47
+      },
+      "fruiting": {
+        "verdict": "supported",
+        "records": 31,
+        "insideShare": 0.52,
+        "expectedShare": 0.35
+      }
+    },
+    "mangle-rojo": {
+      "scientificName": "Rhizophora mangle",
+      "taxonId": 60335,
+      "iNaturalistName": "Rhizophora mangle",
+      "effort": [69, 48, 91, 40, 23, 35, 57, 40, 15, 52, 31, 68],
+      "flowers": [1, 1, 2, 0, 0, 0, 1, 1, 0, 2, 3, 1],
+      "fruits": [2, 0, 1, 1, 0, 1, 1, 0, 2, 0, 0, 4],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 12,
+        "insideShare": 0.17,
+        "expectedShare": 0.34
+      },
+      "fruiting": {
+        "verdict": "untestable",
+        "records": 12
+      }
+    },
+    "mango": {
+      "scientificName": "Mangifera indica",
+      "taxonId": 48872,
+      "iNaturalistName": "Mangifera indica",
+      "effort": [73, 74, 94, 76, 78, 64, 83, 43, 37, 37, 34, 56],
+      "flowers": [0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      "fruits": [4, 3, 3, 3, 5, 7, 1, 0, 0, 0, 1, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 4
+      },
+      "fruiting": {
+        "verdict": "supported",
+        "records": 27,
+        "insideShare": 0.67,
+        "expectedShare": 0.42
+      }
+    },
+    "manu": {
+      "scientificName": "Minquartia guianensis",
+      "taxonId": 185878,
+      "iNaturalistName": "Minquartia guianensis",
+      "effort": [14, 2, 9, 2, 2, 5, 8, 3, 1, 3, 1, 11],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [3, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 6
+      }
+    },
+    "manzana-de-agua": {
+      "scientificName": "Syzygium malaccense",
+      "taxonId": 84370,
+      "iNaturalistName": "Syzygium malaccense",
+      "effort": [60, 43, 38, 41, 22, 16, 27, 11, 10, 17, 24, 40],
+      "flowers": [0, 2, 2, 2, 0, 1, 0, 0, 0, 0, 1, 1],
+      "fruits": [1, 1, 3, 2, 1, 3, 1, 0, 1, 0, 1, 2],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 9,
+        "insideShare": 0.44,
+        "expectedShare": 0.23
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 16,
+        "insideShare": 0.25,
+        "expectedShare": 0.15
+      }
+    },
+    "maranon": {
+      "scientificName": "Anacardium occidentale",
+      "taxonId": 122988,
+      "iNaturalistName": "Anacardium occidentale",
+      "effort": [16, 29, 66, 31, 15, 8, 5, 12, 3, 9, 1, 14],
+      "flowers": [0, 1, 4, 1, 0, 0, 0, 0, 0, 1, 0, 1],
+      "fruits": [0, 0, 7, 5, 0, 1, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 8,
+        "insideShare": 0.13,
+        "expectedShare": 0.15
+      },
+      "fruiting": {
+        "verdict": "supported",
+        "records": 13,
+        "insideShare": 0.92,
+        "expectedShare": 0.6
+      }
+    },
+    "mastate": {
+      "scientificName": "Brosimum utile",
+      "taxonId": 438076,
+      "iNaturalistName": "Brosimum utile",
+      "effort": [13, 5, 5, 8, 4, 3, 7, 2, 1, 0, 6, 8],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "matapalo": {
+      "scientificName": "Ficus spp.",
+      "taxonId": null
+    },
+    "mayo": {
+      "scientificName": "Vochysia hondurensis",
+      "taxonId": 154796,
+      "iNaturalistName": "Vochysia guatemalensis",
+      "effort": [10, 3, 9, 13, 8, 11, 7, 1, 3, 3, 5, 5],
+      "flowers": [0, 0, 3, 7, 3, 4, 4, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      "flowering": {
+        "verdict": "supported",
+        "records": 21,
+        "insideShare": 0.81,
+        "expectedShare": 0.53
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "melina": {
+      "scientificName": "Gmelina arborea",
+      "taxonId": 120358,
+      "iNaturalistName": "Gmelina arborea",
+      "effort": [15, 8, 11, 4, 10, 4, 17, 5, 1, 4, 10, 18],
+      "flowers": [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 2
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "mora": {
+      "scientificName": "Maclura tinctoria",
+      "taxonId": 209943,
+      "iNaturalistName": "Maclura tinctoria",
+      "effort": [4, 1, 1, 2, 7, 7, 22, 9, 3, 5, 2, 3],
+      "flowers": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "muneco": {
+      "scientificName": "Cordia collococca",
+      "taxonId": 276307,
+      "iNaturalistName": "Cordia collococca",
+      "effort": [3, 2, 3, 4, 3, 8, 7, 0, 4, 8, 4, 5],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "nance": {
+      "scientificName": "Byrsonima crassifolia",
+      "taxonId": 154528,
+      "iNaturalistName": "Byrsonima crassifolia",
+      "effort": [24, 26, 45, 56, 40, 27, 55, 59, 16, 14, 10, 30],
+      "flowers": [1, 3, 7, 7, 1, 0, 0, 1, 0, 0, 0, 0],
+      "fruits": [1, 1, 2, 1, 2, 3, 4, 2, 2, 0, 0, 0],
+      "flowering": {
+        "verdict": "supported",
+        "records": 20,
+        "insideShare": 0.75,
+        "expectedShare": 0.35
+      },
+      "fruiting": {
+        "verdict": "supported",
+        "records": 18,
+        "insideShare": 0.61,
+        "expectedShare": 0.39
+      }
+    },
+    "nazareno": {
+      "scientificName": "Peltogyne purpurea",
+      "taxonId": 910767,
+      "iNaturalistName": "Peltogyne purpurea",
+      "effort": [4, 2, 4, 3, 4, 3, 2, 3, 3, 1, 2, 2],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "nim": {
+      "scientificName": "Azadirachta indica",
+      "taxonId": 319135,
+      "iNaturalistName": "Azadirachta indica",
+      "effort": [2, 4, 8, 5, 6, 6, 11, 1, 0, 2, 3, 7],
+      "flowers": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "nispero": {
+      "scientificName": "Manilkara zapota",
+      "taxonId": 165144,
+      "iNaturalistName": "Manilkara zapota",
+      "effort": [6, 4, 3, 4, 2, 2, 2, 3, 2, 2, 2, 6],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 4
+      }
+    },
+    "ojoche": {
+      "scientificName": "Brosimum alicastrum",
+      "taxonId": 154828,
+      "iNaturalistName": "Brosimum alicastrum",
+      "effort": [16, 8, 17, 11, 5, 6, 16, 5, 5, 11, 9, 13],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "olla-de-mono": {
+      "scientificName": "Lecythis ampla",
+      "taxonId": 154797,
+      "iNaturalistName": "Lecythis ampla",
+      "effort": [8, 1, 14, 3, 4, 6, 8, 4, 5, 7, 2, 3],
+      "flowers": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [3, 0, 4, 0, 0, 4, 1, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 12,
+        "insideShare": 0.42,
+        "expectedShare": 0.35
+      }
+    },
+    "orey": {
+      "scientificName": "Campnosperma panamense",
+      "taxonId": 184335,
+      "iNaturalistName": "Campnosperma panamense",
+      "effort": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "palma-cacho-de-venado": {
+      "scientificName": "Oenocarpus bataua",
+      "taxonId": 365688,
+      "iNaturalistName": "Oenocarpus bataua",
+      "effort": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "palma-de-escoba": {
+      "scientificName": "Cryosophila albida",
+      "taxonId": 365074,
+      "iNaturalistName": "Cryosophila warscewiczii",
+      "effort": [3, 1, 3, 0, 0, 1, 0, 5, 3, 1, 0, 3],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "palma-suita": {
+      "scientificName": "Geonoma congesta",
+      "taxonId": 365259,
+      "iNaturalistName": "Geonoma congesta",
+      "effort": [9, 4, 13, 12, 1, 9, 4, 2, 1, 6, 1, 4],
+      "flowers": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 4
+      }
+    },
+    "palma-yolillo": {
+      "scientificName": "Raphia taedigera",
+      "taxonId": 365984,
+      "iNaturalistName": "Raphia taedigera",
+      "effort": [9, 8, 6, 21, 1, 10, 8, 26, 7, 2, 6, 8],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "palmera-real": {
+      "scientificName": "Roystonea regia",
+      "taxonId": 201453,
+      "iNaturalistName": "Roystonea regia",
+      "effort": [8, 9, 10, 6, 6, 4, 6, 7, 3, 5, 14, 6],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      "fruits": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "panama": {
+      "scientificName": "Sterculia apetala",
+      "taxonId": 210054,
+      "iNaturalistName": "Sterculia apetala",
+      "effort": [23, 11, 16, 14, 5, 7, 8, 13, 9, 7, 8, 30],
+      "flowers": [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      "fruits": [0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 2
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 4
+      }
+    },
+    "papaturro": {
+      "scientificName": "Coccoloba caracasana",
+      "taxonId": 278456,
+      "iNaturalistName": "Coccoloba caracasana",
+      "effort": [1, 3, 3, 0, 1, 3, 3, 1, 0, 4, 2, 1],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "papaya": {
+      "scientificName": "Carica papaya",
+      "taxonId": 62811,
+      "iNaturalistName": "Carica papaya",
+      "effort": [129, 73, 102, 63, 75, 74, 94, 80, 38, 52, 74, 90],
+      "flowers": [0, 0, 1, 0, 1, 3, 3, 0, 3, 1, 2, 0],
+      "fruits": [5, 4, 6, 1, 10, 3, 3, 2, 2, 3, 2, 1],
+      "flowering": {
+        "verdict": "untestable",
+        "records": 14
+      },
+      "fruiting": {
+        "verdict": "untestable",
+        "records": 42
+      }
+    },
+    "papayillo": {
+      "scientificName": "Vasconcellea cauliflora",
+      "taxonId": 699929,
+      "iNaturalistName": "Vasconcellea cauliflora",
+      "effort": [2, 1, 1, 0, 1, 0, 0, 3, 1, 1, 2, 1],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "peine-de-mico": {
+      "scientificName": "Apeiba tibourbou",
+      "taxonId": 209867,
+      "iNaturalistName": "Apeiba tibourbou",
+      "effort": [55, 45, 60, 44, 46, 35, 49, 12, 11, 12, 18, 21],
+      "flowers": [0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 3, 1],
+      "fruits": [4, 6, 9, 6, 4, 0, 2, 1, 1, 1, 1, 2],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 7
+      },
+      "fruiting": {
+        "verdict": "contradicted",
+        "records": 37,
+        "insideShare": 0.14,
+        "expectedShare": 0.29
+      }
+    },
+    "pejibaye": {
+      "scientificName": "Bactris gasipaes",
+      "taxonId": 85315,
+      "iNaturalistName": "Bactris gasipaes",
+      "effort": [33, 14, 34, 16, 13, 11, 20, 46, 8, 12, 15, 15],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 1, 2, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 6
+      }
+    },
+    "pilon": {
+      "scientificName": "Hyeronima alchorneoides",
+      "taxonId": 275140,
+      "iNaturalistName": "Hieronyma alchorneoides",
+      "effort": [10, 8, 6, 10, 3, 7, 4, 8, 3, 6, 4, 8],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "pino-caribeno": {
+      "scientificName": "Pinus caribaea",
+      "taxonId": 135809,
+      "iNaturalistName": "Pinus caribaea",
+      "effort": [14, 11, 6, 5, 1, 6, 5, 8, 5, 4, 10, 8],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "pitahaya": {
+      "scientificName": "Hylocereus costaricensis",
+      "taxonId": 1038931,
+      "iNaturalistName": "Selenicereus costaricensis",
+      "effort": [13, 9, 12, 11, 16, 19, 27, 33, 12, 10, 11, 18],
+      "flowers": [0, 0, 0, 2, 6, 1, 2, 3, 3, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 2, 3, 4, 1, 2, 0, 0],
+      "flowering": {
+        "verdict": "supported",
+        "records": 17,
+        "insideShare": 0.88,
+        "expectedShare": 0.56
+      },
+      "fruiting": {
+        "verdict": "supported",
+        "records": 12,
+        "insideShare": 1,
+        "expectedShare": 0.53
+      }
+    },
+    "pochote": {
+      "scientificName": "Pachira quinata",
+      "taxonId": 1255527,
+      "iNaturalistName": "Pochota fendleri",
+      "effort": [69, 77, 88, 40, 24, 31, 35, 30, 20, 35, 29, 51],
+      "flowers": [4, 3, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "supported",
+        "records": 12,
+        "insideShare": 0.92,
+        "expectedShare": 0.44
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "pochote-de-agua": {
+      "scientificName": "Pachira aquatica",
+      "taxonId": 154852,
+      "iNaturalistName": "Pachira aquatica",
+      "effort": [69, 55, 54, 54, 25, 22, 44, 70, 22, 32, 41, 66],
+      "flowers": [8, 2, 3, 4, 0, 1, 0, 3, 1, 2, 1, 2],
+      "fruits": [5, 2, 2, 5, 2, 1, 1, 0, 0, 2, 1, 1],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 27,
+        "insideShare": 0.3,
+        "expectedShare": 0.28
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 22,
+        "insideShare": 0.14,
+        "expectedShare": 0.3
+      }
+    },
+    "podocarpus-oleifolius": {
+      "scientificName": "Podocarpus oleifolius",
+      "taxonId": 135637,
+      "iNaturalistName": "Podocarpus oleifolius",
+      "effort": [6, 3, 6, 11, 22, 6, 5, 4, 1, 1, 5, 9],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "pomarrosa": {
+      "scientificName": "Syzygium jambos",
+      "taxonId": 84838,
+      "iNaturalistName": "Syzygium jambos",
+      "effort": [10, 13, 9, 11, 13, 7, 11, 5, 4, 13, 11, 13],
+      "flowers": [0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 3
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "poro": {
+      "scientificName": "Erythrina poeppigiana",
+      "taxonId": 327718,
+      "iNaturalistName": "Erythrina poeppigiana",
+      "effort": [58, 78, 46, 13, 8, 4, 17, 7, 4, 19, 12, 18],
+      "flowers": [9, 19, 4, 4, 0, 0, 0, 1, 0, 0, 0, 4],
+      "fruits": [0, 5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "supported",
+        "records": 41,
+        "insideShare": 0.78,
+        "expectedShare": 0.64
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 6
+      }
+    },
+    "quebracho": {
+      "scientificName": "Lysiloma divaricatum",
+      "taxonId": 287647,
+      "iNaturalistName": "Lysiloma divaricatum",
+      "effort": [6, 3, 7, 1, 1, 5, 11, 2, 0, 3, 4, 5],
+      "flowers": [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+      "fruits": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 2
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "quina": {
+      "scientificName": "Cinchona pubescens",
+      "taxonId": 160578,
+      "iNaturalistName": "Cinchona pubescens",
+      "effort": [0, 1, 2, 0, 2, 0, 1, 0, 2, 0, 1, 2],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "quizarra": {
+      "scientificName": "Nectandra salicina",
+      "taxonId": 1017148,
+      "iNaturalistName": "Damburneya salicina",
+      "effort": [0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 3
+      }
+    },
+    "rambutan": {
+      "scientificName": "Nephelium lappaceum",
+      "taxonId": 278605,
+      "iNaturalistName": "Nephelium lappaceum",
+      "effort": [11, 6, 10, 5, 13, 14, 30, 38, 16, 15, 19, 11],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 1, 0, 2, 1, 2, 1, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 7
+      }
+    },
+    "roble-corrugata": {
+      "scientificName": "Quercus corrugata",
+      "taxonId": 282389,
+      "iNaturalistName": "Quercus corrugata",
+      "effort": [5, 0, 2, 1, 2, 2, 1, 3, 1, 2, 0, 1],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 2
+      }
+    },
+    "roble-de-altura": {
+      "scientificName": "Quercus costaricensis",
+      "taxonId": 442874,
+      "iNaturalistName": "Quercus costaricensis",
+      "effort": [14, 9, 11, 11, 0, 12, 7, 3, 6, 1, 7, 13],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [2, 0, 1, 1, 0, 2, 0, 0, 0, 0, 1, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 8,
+        "insideShare": 0,
+        "expectedShare": 0.11
+      }
+    },
+    "roble-de-sabana": {
+      "scientificName": "Tabebuia rosea",
+      "taxonId": 209270,
+      "iNaturalistName": "Tabebuia rosea",
+      "effort": [35, 82, 202, 83, 38, 8, 25, 37, 15, 23, 23, 19],
+      "flowers": [9, 32, 69, 24, 4, 0, 0, 3, 3, 0, 2, 1],
+      "fruits": [0, 0, 4, 3, 0, 1, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "supported",
+        "records": 147,
+        "insideShare": 0.66,
+        "expectedShare": 0.55
+      },
+      "fruiting": {
+        "verdict": "unclear",
+        "records": 8,
+        "insideShare": 0.13,
+        "expectedShare": 0.06
+      }
+    },
+    "roble-encino": {
+      "scientificName": "Quercus spp.",
+      "taxonId": null
+    },
+    "ron-ron": {
+      "scientificName": "Astronium graveolens",
+      "taxonId": 206316,
+      "iNaturalistName": "Astronium graveolens",
+      "effort": [8, 8, 8, 3, 6, 5, 11, 5, 2, 4, 9, 6],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "sangrillo": {
+      "scientificName": "Pterocarpus officinalis",
+      "taxonId": 292108,
+      "iNaturalistName": "Pterocarpus officinalis",
+      "effort": [27, 18, 23, 15, 15, 20, 15, 21, 14, 10, 20, 18],
+      "flowers": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "sardinillo": {
+      "scientificName": "Tecoma stans",
+      "taxonId": 48363,
+      "iNaturalistName": "Tecoma stans",
+      "effort": [50, 40, 39, 40, 13, 15, 25, 25, 14, 39, 36, 61],
+      "flowers": [6, 4, 6, 6, 3, 1, 0, 2, 0, 1, 3, 4],
+      "fruits": [1, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 2],
+      "flowering": {
+        "verdict": "untestable",
+        "records": 36
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 7
+      }
+    },
+    "sigua": {
+      "scientificName": "Nectandra cissiflora",
+      "taxonId": 277946,
+      "iNaturalistName": "Nectandra cissiflora",
+      "effort": [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "sota": {
+      "scientificName": "Mora oleifera",
+      "taxonId": 440806,
+      "iNaturalistName": "Mora oleifera",
+      "effort": [1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 2],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 3
+      }
+    },
+    "sotacaballo": {
+      "scientificName": "Zygia longifolia",
+      "taxonId": 504126,
+      "iNaturalistName": "Zygia longifolia",
+      "effort": [18, 15, 16, 20, 15, 9, 47, 14, 18, 39, 33, 17],
+      "flowers": [2, 1, 0, 1, 0, 0, 0, 0, 2, 0, 4, 0],
+      "fruits": [2, 0, 3, 0, 1, 0, 1, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 10,
+        "insideShare": 0.1,
+        "expectedShare": 0.2
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 7
+      }
+    },
+    "sura": {
+      "scientificName": "Terminalia oblonga",
+      "taxonId": 284836,
+      "iNaturalistName": "Terminalia oblonga",
+      "effort": [31, 14, 28, 17, 17, 15, 20, 11, 5, 18, 24, 20],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "tamarindo": {
+      "scientificName": "Tamarindus indica",
+      "taxonId": 62844,
+      "iNaturalistName": "Tamarindus indica",
+      "effort": [10, 4, 7, 9, 4, 1, 4, 4, 3, 6, 5, 15],
+      "flowers": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 2
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 5
+      }
+    },
+    "tamarindo-dulce": {
+      "scientificName": "Tamarindus indica",
+      "taxonId": 62844,
+      "iNaturalistName": "Tamarindus indica",
+      "effort": [10, 4, 7, 9, 4, 1, 4, 4, 3, 6, 5, 15],
+      "flowers": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 2
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 5
+      }
+    },
+    "targua": {
+      "scientificName": "Croton draco",
+      "taxonId": 209901,
+      "iNaturalistName": "Croton draco",
+      "effort": [16, 5, 12, 31, 30, 11, 43, 17, 5, 22, 23, 15],
+      "flowers": [0, 1, 0, 1, 2, 1, 1, 0, 0, 1, 2, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 9,
+        "insideShare": 0.56,
+        "expectedShare": 0.5
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "teca": {
+      "scientificName": "Tectona grandis",
+      "taxonId": 62887,
+      "iNaturalistName": "Tectona grandis",
+      "effort": [28, 7, 19, 10, 11, 26, 37, 30, 21, 26, 27, 26],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "tempisque": {
+      "scientificName": "Sideroxylon capiri",
+      "taxonId": 206527,
+      "iNaturalistName": "Sideroxylon capiri",
+      "effort": [3, 4, 6, 6, 4, 4, 4, 4, 1, 2, 2, 6],
+      "flowers": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 3
+      }
+    },
+    "tirra": {
+      "scientificName": "Ulmus mexicana",
+      "taxonId": 210073,
+      "iNaturalistName": "Ulmus mexicana",
+      "effort": [4, 4, 7, 4, 2, 2, 3, 2, 1, 5, 1, 2],
+      "flowers": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "yellow-oleander": {
+      "scientificName": "Thevetia peruviana",
+      "taxonId": null
+    },
+    "yos": {
+      "scientificName": "Sapium glandulosum",
+      "taxonId": 120167,
+      "iNaturalistName": "Sapium glandulosum",
+      "effort": [4, 7, 5, 12, 9, 8, 25, 8, 7, 25, 10, 8],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 1
+      }
+    },
+    "zapatero": {
+      "scientificName": "Hieronyma oblonga",
+      "taxonId": 282230,
+      "iNaturalistName": "Hieronyma oblonga",
+      "effort": [1, 0, 2, 2, 2, 2, 1, 0, 0, 0, 1, 2],
+      "flowers": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 1
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 0
+      }
+    },
+    "zapote": {
+      "scientificName": "Pouteria sapota",
+      "taxonId": 126925,
+      "iNaturalistName": "Pouteria sapota",
+      "effort": [7, 5, 3, 5, 3, 2, 6, 3, 2, 4, 4, 10],
+      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "fruits": [0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "too-few-records",
+        "records": 0
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 3
+      }
+    },
+    "zorrillo": {
+      "scientificName": "Senna reticulata",
+      "taxonId": 290362,
+      "iNaturalistName": "Senna reticulata",
+      "effort": [88, 36, 29, 14, 10, 5, 13, 13, 8, 10, 29, 52],
+      "flowers": [3, 0, 3, 3, 0, 0, 0, 0, 0, 0, 1, 1],
+      "fruits": [1, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0],
+      "flowering": {
+        "verdict": "unclear",
+        "records": 11,
+        "insideShare": 0.27,
+        "expectedShare": 0.18
+      },
+      "fruiting": {
+        "verdict": "too-few-records",
+        "records": 5
+      }
+    }
+  }
+}

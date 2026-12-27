@@ -41,6 +41,7 @@
     "security:check": "npm run lint && npm run type-check && npm run security:audit",
     "prepare": "husky",
     "contentlayer": "contentlayer2 build",
+    "content:phenology-audit": "node scripts/audit-phenology.mjs",
     "generate:secrets": "node scripts/generate-secrets.mjs",
     "validate:env": "node -e \"require('./src/lib/env/schema.ts')\"",
     "images:audit": "node scripts/manage-tree-images.mjs audit",

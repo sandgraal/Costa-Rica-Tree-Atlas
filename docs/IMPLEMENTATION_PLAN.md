@@ -146,6 +146,7 @@ Each lane has a status, a one-sentence "why now," and concrete deliverables. Lan
 - [ ] **Live IUCN API integration** — replace GBIF's stale IUCN cache with live IUCN Red List API queries. Requires `IUCN_TOKEN` (see Inputs Needed)
 - [ ] **SINAC national status backfill** — research Decreto 25700-MINAE listings; add `sinacNationalStatus` for nationally listed species
 - [ ] **POWO/IPNI live lookup** in `scripts/backfill-canonical-ids.mjs` — extend to query POWO API for `powoId`/`ipniId`
+- [ ] **Fruiting-month review** — `npm run content:phenology-audit` compares claimed seasons with dated iNaturalist records. Flowering holds up (779 records, 52% in claimed months, 42% expected by chance). Fruiting does not (664 records, 33% against 32%). Review `fruitingSeason` species by species against literature, starting with `guacimo` and `peine-de-mico`; `/living-forest` shows photographed months separately until then. Evidence: [`reports/phenology-evidence.json`](../reports/phenology-evidence.json) (2026-12-26)
 
 ### L3 — Coverage: Deep 250 🔴 ACTIVE
 
