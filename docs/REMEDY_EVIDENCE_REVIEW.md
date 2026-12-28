@@ -46,7 +46,7 @@ PubMed, by scientific name and some synonyms: once for trials and reviews in peo
 
 The same "validated" claim was then softened in five other places on the `targua` page: its description, its opening box, the crofelemer box, the applications list and the medicinal use advisory.
 
-Still to decide: the safety fields of `targua` (`toxicityDetails` and `safetyNotes`) say that swallowing moderate amounts of the sap is safe by clinical evidence. The trial we found tested crofelemer, a purified extract of another species. Those fields were not changed.
+The safety fields of `targua` (`toxicityDetails` and `safetyNotes`) said that swallowing moderate amounts of the sap is safe by clinical evidence. The trial we found tested crofelemer, a purified extract of another species, so they now say that we found no studies in people of this sap and not to swallow it without asking a health professional. The "low" toxicity rating was not changed.
 
 ## Findings
 
