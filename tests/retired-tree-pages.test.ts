@@ -11,9 +11,6 @@ import {
 const page = (locale: string, slug: string) =>
   path.join(process.cwd(), "content/trees", locale, `${slug}.mdx`);
 
-/** Same species, two pages: still to be combined. Remove a line, never add. */
-const STILL_DOUBLED = new Set(["Carapa guianensis", "Nephelium lappaceum"]);
-
 describe("retired tree pages", () => {
   it.each(Object.entries(RETIRED_TREE_SLUGS))(
     "%s is gone and %s stands in for it",
@@ -57,9 +54,7 @@ describe("retired tree pages", () => {
         /^scientificName: "([^\s"]+ [^\s"]+)/m.exec(text)?.[1] ?? file;
       seen.set(name, [...(seen.get(name) ?? []), file]);
     }
-    const doubled = [...seen].filter(
-      ([name, files]) => files.length > 1 && !STILL_DOUBLED.has(name)
-    );
+    const doubled = [...seen].filter(([, files]) => files.length > 1);
     expect(doubled).toEqual([]);
   });
 });

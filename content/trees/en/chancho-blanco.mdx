@@ -8,6 +8,15 @@ description: "The Chancho Blanco is one of the fastest-growing native timber tre
 nativeRegion: "Central America"
 conservationStatus: "LC"
 gbifTaxonKey: 4030845
+synonyms:
+  [
+    {
+      "name": "Vochysia hondurensis",
+      "authority": "Sprague",
+      "source": "World Flora Online",
+      "kind": "synonym",
+    },
+  ]
 iucnScope: "global"
 maxHeight: "35-50 meters (115-165 feet)"
 uses:
@@ -32,18 +41,19 @@ distribution:
   - "cartago"
   - "puntarenas"
   - "san-jose"
-elevation: "0-1800m"
+elevation: "0-1500m"
 floweringSeason:
   - "march"
   - "april"
   - "may"
-fruitingSeason:
   - "june"
-  - "july"
+fruitingSeason:
   - "august"
+  - "september"
+  - "october"
 featuredImage: "/images/trees/chancho-blanco.jpg"
 publishedAt: "2024-12-20"
-updatedAt: "2026-01-10"
+updatedAt: "2026-12-28"
 # Safety Information
 toxicityLevel: "none"
 toxicParts: []
@@ -63,7 +73,7 @@ wildlifeRisks: "Safe for wildlife. Important for ecosystem restoration. Creates 
 growthRate: "fast"
 growthRateDetails: "2-3.5 m/year (6-12 ft/year) - one of fastest-growing native species; reaches 20-25 m in 10 years; harvestable timber in 12-15 years"
 matureSize: "35-50 m tall (115-165 ft), trunk diameter 60-100 cm; crown spread 15-20 m"
-hardiness: "Tropical to subtropical 0-1800m; widely adaptable across elevation range; frost-sensitive but tolerates cool highlands"
+hardiness: "Tropical to subtropical 0-1500m; widely adaptable across elevation range; frost-sensitive but tolerates cool highlands"
 soilRequirements: "Highly adaptable - tolerates poor soils, compacted soils, degraded sites; performs best in deep, fertile, well-drained soils; pH 5.0-7.0; excellent for reforestation of marginal lands"
 waterNeeds: "moderate"
 waterDetails: "Moderate to high water needs especially when young. Prefers areas with 2000-4000mm annual rainfall. Can tolerate short dry periods once established but grows best with consistent moisture. Natural habitat is humid Caribbean and Pacific slopes."
@@ -91,11 +101,11 @@ commonProblems:
 # Chancho Blanco
 
 <Callout type="success" title="The White Lightning of Reforestation">
-  **Chancho Blanco** (_Vochysia guatemalensis_), also known as **San Juan** or
-  **White Chancho**, is one of the fastest-growing native timber trees in Costa
-  Rica. With growth rates exceeding 3 meters per year, this pioneer species can
-  produce harvestable timber in just 12-15 years—making it a favorite for
-  sustainable forestry.
+  **Chancho Blanco** (_Vochysia guatemalensis_), also known as **Mayo**, **Mayo
+  Blanco** or **San Juan**, is one of the fastest-growing native timber trees in
+  Costa Rica. With growth rates exceeding 3 meters per year, this pioneer
+  species can produce harvestable timber in just 12-15 years—making it a
+  favorite for sustainable forestry.
 </Callout>
 
 <TwoColumn>
@@ -107,9 +117,14 @@ commonProblems:
     { label: "Scientific Name", value: "Vochysia guatemalensis" },
     { label: "Family", value: "Vochysiaceae" },
     { label: "Max Height", value: "35-50 m (115-165 ft)" },
-    { label: "Flowering", value: "March-May" },
+    {
+      label: "Other Names",
+      value: "Mayo, Mayo Blanco, San Juan, Palo de Agua",
+    },
+    { label: "Flowering", value: "March-June" },
+    { label: "Fruiting", value: "August-October" },
     { label: "Conservation", value: "Least Concern (IUCN)" },
-    { label: "Habitat", value: "Wet forests, all elevations" },
+    { label: "Habitat", value: "Wet forests, up to about 1,500 m" },
   ]}
 />
 
@@ -197,7 +212,11 @@ commonProblems:
 <DataTable
   headers={["Region", "Common Name", "Origin/Notes"]}
   rows={[
-    ["🇨🇷 Costa Rica", "Chancho Blanco, San Juan", "White chancho, Saint John"],
+    [
+      "🇨🇷 Costa Rica",
+      "Chancho Blanco, Mayo, Mayo Blanco, San Juan, Palo de Agua",
+      "All names for this one species",
+    ],
     ["🇬🇹 Guatemala", "San Juan, Palo de Agua", "Water tree"],
     ["🇭🇳 Honduras", "San Juan", "Saint John"],
     ["🇳🇮 Nicaragua", "Chancho", "Pig tree (bark texture)"],
@@ -211,7 +230,9 @@ commonProblems:
 
 _Vochysia_ is a Neotropical genus with about 140 species. The species epithet _guatemalensis_ refers to Guatemala, where the type specimen was collected.
 
-**Related Species**: _V. ferruginea_ (Botarrama) is the other major Costa Rican reforestation species in this genus. Chancho Blanco has larger leaves, whiter flowers, and grows at higher elevations.
+**One species, two scientific names**: this tree was also published as _Vochysia hondurensis_, the name used for "Mayo" in older books and timber lists. [World Flora Online](https://list.worldfloraonline.org/wfo-0001146152) treats it as a synonym of _V. guatemalensis_, so the atlas keeps one page for both.
+
+**Related Species**: _V. ferruginea_ (Botarrama) is the other major Costa Rican reforestation species in this genus. It has rust-colored hairs on young stems and leaf undersides; Chancho Blanco is smooth.
 
 **Growth Champion**: Among native Central American trees, Chancho Blanco has one of the highest documented growth rates, making it economically competitive with exotic species like _Gmelina_ and _Tectona_.
 
@@ -248,7 +269,7 @@ _Vochysia_ is a Neotropical genus with about 140 species. The species epithet _g
   ]}
 />
 
-**Elevation:** Sea level to ~1,800 m (higher than most fast-growing species)
+**Elevation:** Sea level to about 1,100-1,500 m, depending on the source
 
 </FeatureBox>
 
@@ -260,8 +281,8 @@ _Vochysia_ is a Neotropical genus with about 140 species. The species epithet _g
   <PropertyCard
     icon="⛰️"
     label="Elevation"
-    value="0-1,800 m"
-    description="Unusually broad range"
+    value="0-1,500 m"
+    description="Mostly lowlands"
   />
   <PropertyCard
     icon="🌡️"
@@ -371,8 +392,8 @@ Like other _Vochysia_ species, Chancho Blanco has distinctive whorled branching�
 
 <SimpleList
   items={[
-    { label: "Bark color", value: "Gray to light brown" },
-    { label: "Texture", value: "Rough, fissured" },
+    { label: "Bark color", value: "Pale, gray to light brown" },
+    { label: "Texture", value: "Smooth, slightly fissured with age" },
     { label: "Inner bark", value: "Pinkish, fibrous" },
     { label: "Distinctive", value: "Lighter colored than Botarrama" },
   ]}
@@ -384,29 +405,30 @@ Like other _Vochysia_ species, Chancho Blanco has distinctive whorled branching�
 <SimpleList
   items={[
     { label: "Arrangement", value: "Whorled (3 per node)" },
-    { label: "Size", value: "15-25 cm long" },
+    { label: "Size", value: "9-15 cm long, 3-5 cm wide" },
     { label: "Shape", value: "Elliptic to oblong" },
     { label: "Texture", value: "Leathery, glossy" },
     { label: "Color", value: "Dark green above, paler below" },
   ]}
 />
 
-Leaves are larger than those of _V. ferruginea_, helping distinguish the two species.
+Young stems are angular and smooth. Those of _V. ferruginea_ carry rust-colored hairs, which is the easiest way to tell the two species apart.
 
 </AccordionItem>
 <AccordionItem title="🌸 Flowers">
 
 <SimpleList
   items={[
-    "White to cream colored",
-    "Large terminal racemes",
+    "Bright yellow",
+    "Panicles 10-20 cm long, at branch tips and leaf axils",
     "Zygomorphic (irregular)",
     "Fragrant",
-    "Mass flowering in dry season",
+    "March to June in Costa Rica, with a smaller bloom in October-November and sometimes February",
+    "Trees first flower at 12-13 years",
   ]}
 />
 
-The white to cream flowers contrast with the golden-orange flowers of Botarrama, making species identification straightforward.
+Both species have yellow flowers, so check the young stems and leaf undersides rather than the flower color to tell this tree from Botarrama.
 
 </AccordionItem>
 <AccordionItem title="🫘 Fruit">
@@ -414,9 +436,10 @@ The white to cream flowers contrast with the golden-orange flowers of Botarrama,
 <SimpleList
   items={[
     { label: "Type", value: "Capsule" },
-    { label: "Size", value: "2-4 cm long" },
-    { label: "Shape", value: "3-winged" },
+    { label: "Size", value: "4.5-6 cm long" },
+    { label: "Shape", value: "Three deep ridges, warty surface" },
     { label: "Seeds", value: "Winged, wind-dispersed" },
+    { label: "Season in Costa Rica", value: "August to October" },
     { label: "Production", value: "Abundant annually" },
   ]}
 />
@@ -582,8 +605,9 @@ The white to cream flowers contrast with the golden-orange flowers of Botarrama,
     "Collect capsules before opening",
     "Extract winged seeds",
     "No pretreatment needed",
-    "Germination 2-3 weeks",
-    "High viability (>70%)",
+    "Germination starts after 8-9 days; 85-90% sprout in a greenhouse",
+    "Fresh seeds last 2-3 months; do not refrigerate or sun-dry them",
+    "Protect seedlings from leaf-cutting ants",
   ]}
 />
 
@@ -602,8 +626,8 @@ The white to cream flowers contrast with the golden-orange flowers of Botarrama,
 />
 
 <Callout type="info">
-  Site selection is key—Chancho Blanco performs best on well-drained acidic
-  soils with reliable rainfall. Avoid clay soils or areas with prolonged
+  Site selection is key—Chancho Blanco performs best on acidic soils with
+  reliable rainfall. It tolerates clay, but avoid places with prolonged
   waterlogging.
 </Callout>
 
@@ -638,9 +662,8 @@ Distinguishing Chancho Blanco from related trees:
   rows={[
     [
       "Vochysia ferruginea (Botarrama)",
-      "Golden flowers, rusty bark, smaller leaves",
+      "Rust-colored hairs on young stems and leaf undersides",
     ],
-    ["Vochysia hondurensis", "Different flower color, lower elevations"],
     ["Terminalia amazonia", "Alternate leaves, different flowers"],
     ["Jacaranda copaia", "Compound leaves, purple flowers"],
   ]}
@@ -735,6 +758,24 @@ Distinguishing Chancho Blanco from related trees:
     year="1998"
     title="Evaluating the role of plantations as carbon sinks"
     journal="Environmental Management 22(3): 459-470"
+  />
+  <Reference
+    authors="Escuela de Biología, Universidad de Costa Rica"
+    year="n.d."
+    title="Vochysia guatemalensis. Manual de Semillas de Árboles Tropicales"
+    url="https://npn.rngr.net/publications/manual-de-semillas-de-arboles-tropicales/parte-ii/especies-v-2"
+  />
+  <Reference
+    authors="World Agroforestry (ICRAF)"
+    year="n.d."
+    title="Vochysia guatemalensis. Agroforestree Database"
+    url="https://apps.worldagroforestry.org/treedb2/AFTPDFS/Vochysia_guatemalensis.PDF"
+  />
+  <Reference
+    authors="Redondo-Brenes, A. & Montagnini, F."
+    year="2006"
+    title="Growth, productivity, aboveground biomass, and carbon sequestration of pure and mixed native tree plantations in the Caribbean lowlands of Costa Rica"
+    journal="Forest Ecology and Management 232: 168-178"
   />
 </ReferencesSection>
 

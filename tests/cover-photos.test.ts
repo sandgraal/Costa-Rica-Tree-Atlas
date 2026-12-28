@@ -41,9 +41,6 @@ describe("cover photos", () => {
  * one. A page may name only one taxon id, the same in both languages.
  */
 describe("iNaturalist species links", () => {
-  // The two scientific names on this page are often treated as one species.
-  const TWO_NAMES = new Set(["mayo"]);
-
   const taxonIds = (locale: string, slug: string) =>
     [
       ...new Set(
@@ -56,13 +53,11 @@ describe("iNaturalist species links", () => {
     ].sort();
 
   it("use one taxon id per page, the same in both languages", () => {
-    const mixed = slugs
-      .filter((slug) => !TWO_NAMES.has(slug))
-      .filter((slug) => {
-        const en = taxonIds("en", slug);
-        const es = taxonIds("es", slug);
-        return en.length > 1 || en.join() !== es.join();
-      });
+    const mixed = slugs.filter((slug) => {
+      const en = taxonIds("en", slug);
+      const es = taxonIds("es", slug);
+      return en.length > 1 || en.join() !== es.join();
+    });
     expect(mixed).toEqual([]);
   });
 
