@@ -24,6 +24,45 @@ const STATIC_ASSETS = [
   "/es/manifest.webmanifest",
 ];
 
+// Tree covers whose file was replaced under the same name because the old photo
+// showed the wrong thing or had no known photographer. Images are served cache
+// first and never refreshed, so without this a returning visitor would keep the
+// old photo beside the new photographer's name. Add a path here when a photo is
+// replaced without changing its file name.
+const REPLACED_PHOTOS = new Set([
+  "/images/trees/achotillo/featured.jpg",
+  "/images/trees/bambu-gigante/featured.jpg",
+  "/images/trees/camibar.jpg",
+  "/images/trees/cedro-dulce/featured.jpg",
+  "/images/trees/cedro-macho.jpg",
+  "/images/trees/contra/featured.jpg",
+  "/images/trees/flamboyan.jpg",
+  "/images/trees/pochote.jpg",
+  "/images/trees/pochote-de-agua.jpg",
+  "/images/trees/quina/featured.jpg",
+  "/images/trees/sota.jpg",
+  "/images/trees/zorrillo/featured.jpg",
+]);
+
+// Removes the saved copies of those photos, both the file itself and the resized
+// copies from /_next/image, and leaves everything else available offline.
+async function dropReplacedPhotos() {
+  const cache = await caches.open(DYNAMIC_CACHE);
+  const requests = await cache.keys();
+  await Promise.all(
+    requests
+      .filter((request) => {
+        const url = new URL(request.url);
+        const source =
+          url.pathname === "/_next/image"
+            ? url.searchParams.get("url")
+            : url.pathname;
+        return REPLACED_PHOTOS.has(source);
+      })
+      .map((request) => cache.delete(request))
+  );
+}
+
 // Install event - cache static assets.
 //
 // Each asset is cached individually. `cache.addAll()` is atomic: a single 404
@@ -56,16 +95,19 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   console.log("[SW] Activating service worker...");
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys
-          .filter((key) => key !== STATIC_CACHE && key !== DYNAMIC_CACHE)
-          .map((key) => {
-            console.log("[SW] Deleting old cache:", key);
-            return caches.delete(key);
-          })
-      );
-    })
+    Promise.all([
+      caches.keys().then((keys) => {
+        return Promise.all(
+          keys
+            .filter((key) => key !== STATIC_CACHE && key !== DYNAMIC_CACHE)
+            .map((key) => {
+              console.log("[SW] Deleting old cache:", key);
+              return caches.delete(key);
+            })
+        );
+      }),
+      dropReplacedPhotos(),
+    ])
   );
   // Claim all clients immediately
   self.clients.claim();

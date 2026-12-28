@@ -15,6 +15,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import https from "node:https";
+import { formatLicenseLabel, hasOpenLicense } from "./lib/photo-licenses.mjs";
 
 const ROOT_DIR = process.cwd();
 const TREES_EN_DIR = path.join(ROOT_DIR, "content/trees/en");
@@ -29,7 +30,7 @@ const specificTree = args.find((a) => a.startsWith("--tree="))?.split("=")[1];
 // Scientific name fixes
 const SCIENTIFIC_NAME_FIXES = {
   matapalo: "Ficus aurea",
-  pochote: "Ceiba aesculifolia",
+  pochote: "Pochota fendleri", // Name iNaturalist uses for Pachira quinata
   "roble-encino": "Quercus costaricensis",
   orey: "Campnosperma panamense",
 };
@@ -88,6 +89,7 @@ async function getGalleryPhotos(taxonId, limit = 5) {
     for (const obs of crData.results || []) {
       for (const photo of obs.photos || []) {
         if (!photo?.url || seen.has(photo.id)) continue;
+        if (!hasOpenLicense(photo.license_code)) continue;
         seen.add(photo.id);
         photos.push({
           id: photo.id,
@@ -95,6 +97,7 @@ async function getGalleryPhotos(taxonId, limit = 5) {
             .replace("/square.", "/medium.")
             .replace("/small.", "/medium."),
           attribution: photo.attribution || "iNaturalist Community",
+          licenseLabel: formatLicenseLabel(photo.license_code),
           observationId: obs.id,
           votes: obs.faves_count || 0,
         });
@@ -112,6 +115,7 @@ async function getGalleryPhotos(taxonId, limit = 5) {
       for (const obs of globalData.results || []) {
         for (const photo of obs.photos || []) {
           if (!photo?.url || seen.has(photo.id)) continue;
+          if (!hasOpenLicense(photo.license_code)) continue;
           seen.add(photo.id);
           photos.push({
             id: photo.id,
@@ -119,6 +123,7 @@ async function getGalleryPhotos(taxonId, limit = 5) {
               .replace("/square.", "/medium.")
               .replace("/small.", "/medium."),
             attribution: photo.attribution || "iNaturalist Community",
+            licenseLabel: formatLicenseLabel(photo.license_code),
             observationId: obs.id,
             votes: obs.faves_count || 0,
           });
@@ -143,7 +148,7 @@ function generateGallerySection(photos, scientificName, taxonId) {
     alt="${scientificName}"
     title="Photo ${idx + 1}"
     credit="${photo.attribution}"
-    license="CC BY-NC"
+    license="${photo.licenseLabel}"
     sourceUrl="https://www.inaturalist.org/observations/${photo.observationId}"
   />`
     )
