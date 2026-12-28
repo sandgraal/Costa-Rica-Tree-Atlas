@@ -28,6 +28,7 @@ import path from "node:path";
 import https from "node:https";
 import { execSync, exec } from "node:child_process";
 import { promisify } from "node:util";
+import { formatLicenseLabel, hasOpenLicense } from "./lib/photo-licenses.mjs";
 
 const execAsync = promisify(exec);
 
@@ -109,52 +110,6 @@ const FEATURED_DETAIL_PATTERNS = [
   /semilla/,
 ];
 
-// iNaturalist license_code values that permit reuse on the site (with
-// attribution). A missing/null license_code means "all rights reserved" —
-// iNaturalist's default for photos the uploader hasn't explicitly licensed —
-// and must NEVER be treated as usable.
-const OPEN_LICENSE_CODES = new Set([
-  "cc0",
-  "pd",
-  "cc-by",
-  "cc-by-sa",
-  "cc-by-nc",
-  "cc-by-nc-sa",
-  "cc-by-nc-nd",
-]);
-
-// Human-readable labels for the license badge shown in the gallery. Only
-// consulted for codes that already passed hasOpenLicense(), so a code
-// outside OPEN_LICENSE_CODES is dropped entirely by formatLicenseLabel
-// (returns null) rather than ever reaching the fallback below. The
-// upper-cased fallback exists solely so this map staying in sync with
-// OPEN_LICENSE_CODES is a display nicety, not a correctness requirement.
-const LICENSE_LABELS = {
-  cc0: "CC0",
-  pd: "Public Domain",
-  "cc-by": "CC BY",
-  "cc-by-sa": "CC BY-SA",
-  "cc-by-nc": "CC BY-NC",
-  "cc-by-nc-sa": "CC BY-NC-SA",
-  "cc-by-nc-nd": "CC BY-NC-ND",
-};
-
-// True only for a recognized, explicitly open license_code. Anything else
-// (null, undefined, empty string, or an unrecognized code) is treated as
-// not safely reusable — fail closed, not open.
-function hasOpenLicense(licenseCode) {
-  return (
-    typeof licenseCode === "string" &&
-    OPEN_LICENSE_CODES.has(licenseCode.toLowerCase())
-  );
-}
-
-function formatLicenseLabel(licenseCode) {
-  if (!hasOpenLicense(licenseCode)) return null;
-  const key = licenseCode.toLowerCase();
-  return LICENSE_LABELS[key] || licenseCode.toUpperCase();
-}
-
 // Parse arguments
 const args = process.argv.slice(2);
 const command = args.find((a) => !a.startsWith("--")) || "audit";
@@ -167,7 +122,7 @@ const specificTree = args.find((a) => a.startsWith("--tree="))?.split("=")[1];
 // Scientific name fixes for problematic species (genus-level or incorrect names)
 const SCIENTIFIC_NAME_FIXES = {
   matapalo: "Ficus aurea",
-  pochote: "Ceiba aesculifolia", // Better match than Pachira quinata
+  pochote: "Pochota fendleri", // Name iNaturalist uses for Pachira quinata
   "roble-encino": "Quercus costaricensis", // Genus-level "Quercus spp." doesn't work
   orey: "Campnosperma panamense", // Very rare, but correct name
 };
@@ -292,12 +247,13 @@ async function checkRemoteImage(url, retries = 3) {
       const res = await fetchWithTimeout(url, {}, 30000); // Increased to 30 seconds
       const contentType = res.headers["content-type"] || "";
       res.destroy(); // Don't download the body
-      const isValid = res.statusCode === 200 && contentType.startsWith("image/");
-      
+      const isValid =
+        res.statusCode === 200 && contentType.startsWith("image/");
+
       if (isValid) {
         return true;
       }
-      
+
       // If not valid and this isn't the last attempt, wait before retrying
       if (attempt < retries - 1) {
         const delay = 1000 * Math.pow(2, attempt); // Exponential backoff: 1s, 2s, 4s
@@ -307,14 +263,18 @@ async function checkRemoteImage(url, retries = 3) {
       // On error, wait before retrying (unless last attempt)
       if (attempt < retries - 1) {
         const delay = 1000 * Math.pow(2, attempt);
-        log.verbose(`Retry ${attempt + 1}/${retries} for ${url} after error: ${err.message}`);
+        log.verbose(
+          `Retry ${attempt + 1}/${retries} for ${url} after error: ${err.message}`
+        );
         await sleep(delay);
       } else {
-        log.verbose(`All ${retries} attempts failed for ${url}: ${err.message}`);
+        log.verbose(
+          `All ${retries} attempts failed for ${url}: ${err.message}`
+        );
       }
     }
   }
-  
+
   return false;
 }
 
@@ -1151,7 +1111,11 @@ async function checkImageStatus(treeName, featuredImage) {
 }
 
 // Comprehensive validation of all tree images (featured + gallery)
-async function validateAllTreeImages(treeName, featuredImage, galleryImages = []) {
+async function validateAllTreeImages(
+  treeName,
+  featuredImage,
+  galleryImages = []
+) {
   const result = {
     treeName,
     featuredImage: {
@@ -1169,7 +1133,7 @@ async function validateAllTreeImages(treeName, featuredImage, galleryImages = []
   const featuredStatus = await checkImageStatus(treeName, featuredImage);
   result.featuredImage.valid = !featuredStatus.issue;
   result.featuredImage.issue = featuredStatus.issue;
-  
+
   if (featuredStatus.isExternal) {
     result.featuredImage.accessible = featuredStatus.isValid;
   } else if (featuredStatus.isLocal) {
@@ -1417,23 +1381,33 @@ async function auditImages() {
 
   // Quality metrics
   const totalTrees = files.length;
-  const healthPercentage = Math.round((results.valid.length / totalTrees) * 100);
+  const healthPercentage = Math.round(
+    (results.valid.length / totalTrees) * 100
+  );
   log.info("\n" + "=".repeat(50));
   log.info("📈 QUALITY METRICS");
   log.info("=".repeat(50));
   log.info(`Total trees: ${totalTrees}`);
-  log.info(`Image health: ${healthPercentage}% (${results.valid.length}/${totalTrees})`);
-  
+  log.info(
+    `Image health: ${healthPercentage}% (${results.valid.length}/${totalTrees})`
+  );
+
   // Calculate average image size
   if (results.valid.length > 0) {
     const avgSize = Math.round(
-      results.valid.reduce((sum, s) => sum + s.fileSize, 0) / results.valid.length / 1024
+      results.valid.reduce((sum, s) => sum + s.fileSize, 0) /
+        results.valid.length /
+        1024
     );
     log.info(`Average image size: ${avgSize}KB`);
   }
 
   // Pages affected by issues
-  if (results.broken.length > 0 || results.missing.length > 0 || results.placeholder.length > 0) {
+  if (
+    results.broken.length > 0 ||
+    results.missing.length > 0 ||
+    results.placeholder.length > 0
+  ) {
     log.info("\n" + "=".repeat(50));
     log.info("🚨 IMPACT ANALYSIS");
     log.info("=".repeat(50));
