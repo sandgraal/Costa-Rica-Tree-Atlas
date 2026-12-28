@@ -879,6 +879,8 @@
     "requiresProfessionalCare": "Requiere Cuidado Profesional",
     "yes": "Sí",
     "no": "No",
+    "notKnown": "No se sabe",
+    "notKnownExplained": "«No se sabe» significa que no hallamos una fuente confiable, no que el árbol sea seguro. Las notas de abajo son anteriores a esta revisión y pueden no tener fuente. Vigile a los niños y a las mascotas.",
     "unknown": "Desconocido",
     "levels": {
       "none": "Ninguno",
@@ -934,7 +936,7 @@
     "disclaimer": {
       "title": "Descargo de Responsabilidad sobre Información de Seguridad",
       "content": "La información de seguridad se proporciona únicamente con fines educativos. Las reacciones individuales pueden variar significativamente según la edad, estado de salud, cantidad de exposición y sensibilidad individual. Siempre supervise a los niños cerca de las plantas. Consulte a un profesional médico o arborista certificado para inquietudes específicas. El Atlas de Árboles de Costa Rica no se hace responsable por lesiones o daños resultantes de la interacción con los árboles descritos en esta guía.",
-      "sources": "Información compilada de fuentes toxicológicas autorizadas, literatura científica e informes de casos médicos.",
+      "sources": "Solo se han verificado las respuestas sobre niños y mascotas que enlazan una fuente. La mayoría de las demás notas de seguridad aún no se ha verificado.",
       "supervision": "Siempre supervise a los niños cerca de las plantas",
       "medical": "Consulte a un profesional médico si tiene dudas",
       "emergency": "Busque atención médica inmediata si ocurre envenenamiento"

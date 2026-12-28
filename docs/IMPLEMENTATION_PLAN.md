@@ -111,10 +111,10 @@ Bilingual documents: **360** species files across EN + ES.
 | L7          | AI-Agent Repo Hardening 🟡 STRONG FOUNDATION, MODERN POLISH NEXT           |      9 |      17 |     53% |
 | L8          | Field-Tool Foundations 🔴 NOT STARTED                                      |      0 |       6 |      0% |
 | L9          | Education Seeds 🟡 SCAFFOLD PRESENT                                        |      0 |       4 |      0% |
-| L10         | Trust & Safety 🟢 CRITICAL ITEMS DONE, A11Y NEXT                           |      7 |      15 |     47% |
+| L10         | Trust & Safety 🟢 CRITICAL ITEMS DONE, A11Y NEXT                           |      8 |      17 |     47% |
 | L11         | Performance & Search at Scale 🔴 NOT STARTED                               |      0 |       6 |      0% |
 | L12         | SEO / GEO & Discoverability 🟢 STRONG, ONE TYPE LEFT                       |      8 |      12 |     67% |
-| **Overall** |                                                                            | **45** | **107** | **42%** |
+| **Overall** |                                                                            | **46** | **109** | **42%** |
 
 <!-- AUTO-METRICS:END -->
 
@@ -269,6 +269,8 @@ Each lane has a status, a one-sentence "why now," and concrete deliverables. Lan
 - [x] **Admin MFA** — `src/app/api/auth/mfa/{setup,verify,disable}/route.ts`
 - [x] **security.txt** at `public/.well-known/security.txt`
 - [x] **Husky pre-commit + commit-msg** hooks active
+- [x] **Child-safe and pet-safe flags need a source** (2026-12-27) — review in [`docs/SAFETY_EVIDENCE_REVIEW.md`](SAFETY_EVIDENCE_REVIEW.md), enforced by `tests/safety-evidence.test.ts`.
+- [ ] **Review the remaining safety fields** — toxicity levels, skin and allergy notes, and the "no" flags that were already there still lack sources. Needs a toxicologist or veterinarian.
 - [ ] **CSP nonce strategy** — needs a decision (nonce vs hash vs disable for SSG paths). Note: comments in `middleware.ts` and `next.config.ts` claimed per-request nonces were already in use; they were not, and those comments have been corrected.
 - [ ] **Costa Rica Ley 8968 + GDPR privacy notice** — ES + EN privacy pages with explicit purpose limitation and user rights.
 - [ ] **Audit log retention policy** — documented retention window for `AdminAuditLog` table.

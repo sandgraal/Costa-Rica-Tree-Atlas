@@ -150,6 +150,8 @@ function parseFilterFromParams(params: URLSearchParams): TreeFilter {
       ) as UseCategory[];
     if (uses.length > 0) filter.useCategory = uses;
   }
+  if (params.get("childSafe") === "true") filter.childSafe = true;
+  if (params.get("petSafe") === "true") filter.petSafe = true;
   return filter;
 }
 

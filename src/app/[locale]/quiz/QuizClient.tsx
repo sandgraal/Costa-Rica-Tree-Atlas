@@ -4,6 +4,7 @@ import { useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@i18n/navigation";
 import { ProgressBar } from "@/components/ProgressBar";
+import { buildSafetyQuestions } from "@/lib/safety/quiz";
 import Image from "next/image";
 
 interface Tree {
@@ -67,31 +68,14 @@ export default function QuizClient({ trees }: QuizClientProps) {
     });
   }, [trees]);
 
-  const generateSafetyQuestions = useCallback(() => {
-    const treesWithSafety = trees.filter((t) => t.childSafe !== undefined);
-    const shuffled = [...treesWithSafety].sort(() => Math.random() - 0.5);
-    const selected = shuffled.slice(0, Math.min(10, treesWithSafety.length));
-
-    return selected.map((tree) => {
-      const safeTrees = treesWithSafety.filter((t) => t.childSafe);
-      const randomOptions = safeTrees
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 3)
-        .map((t) => t.title);
-
-      const options = [...new Set([tree.title, ...randomOptions])]
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 4);
-
-      return {
-        tree,
-        options,
-        correctAnswer:
-          safeTrees.find((t) => options.includes(t.title))?.title || options[0],
+  const generateSafetyQuestions = useCallback(
+    () =>
+      buildSafetyQuestions(trees).map((question) => ({
+        ...question,
         type: "safety" as const,
-      };
-    });
-  }, [trees]);
+      })),
+    [trees]
+  );
 
   const generateFamilyQuestions = useCallback(() => {
     const shuffled = [...trees].sort(() => Math.random() - 0.5);

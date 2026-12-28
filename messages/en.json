@@ -879,6 +879,8 @@
     "requiresProfessionalCare": "Requires Professional Care",
     "yes": "Yes",
     "no": "No",
+    "notKnown": "Not known",
+    "notKnownExplained": "“Not known” means we found no reliable source, not that the tree is safe. The notes below may predate this review and may have no source. Watch children and pets.",
     "unknown": "Unknown",
     "levels": {
       "none": "None",
@@ -934,7 +936,7 @@
     "disclaimer": {
       "title": "Safety Information Disclaimer",
       "content": "Safety information is provided for educational purposes only. Individual reactions may vary significantly based on age, health status, amount of exposure, and individual sensitivity. Always supervise children around plants. Consult a medical professional or certified arborist for specific concerns. The Costa Rica Tree Atlas is not liable for injuries or damages resulting from interaction with trees described in this guide.",
-      "sources": "Information compiled from authoritative toxicology sources, scientific literature, and medical case reports.",
+      "sources": "Only the child and pet answers that link a source have been checked against it. Most other safety notes have not been checked yet.",
       "supervision": "Always supervise children around plants",
       "medical": "Consult medical professional if unsure",
       "emergency": "Seek immediate medical attention if poisoning occurs"
