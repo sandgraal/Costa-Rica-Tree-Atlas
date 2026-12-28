@@ -30,6 +30,13 @@ jobs:
           npm run content:fact-audit -- --write=reports/fact-audit-latest.json > reports/fact-audit-latest.log 2>&1 || echo "AUDIT_FAILED=1" >> "$GITHUB_ENV"
           cat reports/fact-audit-latest.log
 
+      - name: Compare every species with public records
+        if: always()
+        run: |
+          mkdir -p reports
+          set -o pipefail
+          npm run content:records-audit -- --verbose --write=reports/species-records-latest.json | tee reports/species-records-latest.log
+
       - name: Post summary
         if: always()
         run: |
@@ -43,6 +50,9 @@ jobs:
             echo "- No log file produced — see job log." >> $GITHUB_STEP_SUMMARY
           fi
           echo "" >> $GITHUB_STEP_SUMMARY
+          grep -E "^(Species checked|Differences to look at)" reports/species-records-latest.log \
+            | sed 's/^/- /' >> $GITHUB_STEP_SUMMARY || true
+          echo "" >> $GITHUB_STEP_SUMMARY
           echo "This run includes live GBIF/IUCN drift checks (unlike the PR-time" >> $GITHUB_STEP_SUMMARY
           echo "check, which runs with \`--skip-external\` to avoid flaky network" >> $GITHUB_STEP_SUMMARY
           echo "calls blocking merges). A red run here means content has drifted" >> $GITHUB_STEP_SUMMARY
@@ -53,7 +63,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: fact-audit-report
-          path: reports/fact-audit-latest.json
+          path: |
+            reports/fact-audit-latest.json
+            reports/species-records-latest.json
           retention-days: 90
 
       - name: Fail run if new errors found

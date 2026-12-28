@@ -103,7 +103,7 @@ Bilingual documents: **356** species files across EN + ES.
 | Lane        | Title                                                                      |   Done |   Total |       % |
 | ----------- | -------------------------------------------------------------------------- | -----: | ------: | ------: |
 | L1          | Identity & Voice (Costa Rica first) 🟡 PARTIAL                             |      2 |       6 |     33% |
-| L2          | Authority Data 🟢 EFFECTIVELY DONE                                         |      5 |      10 |     50% |
+| L2          | Authority Data 🟢 EFFECTIVELY DONE                                         |      6 |      11 |     55% |
 | L3          | Depth: Prove What Is There 🔴 ACTIVE                                       |      3 |       7 |     43% |
 | L4          | Open Citizenship: Licensing, Dataset, DOI 🟢 NEARLY DONE                   |      7 |      10 |     70% |
 | L5          | Indigenous Knowledge & Language 🟡 GOVERNANCE READY, RELATIONSHIPS PENDING |      1 |       8 |     13% |
@@ -114,7 +114,7 @@ Bilingual documents: **356** species files across EN + ES.
 | L10         | Trust & Safety 🟢 CRITICAL ITEMS DONE, A11Y NEXT                           |      9 |      19 |     47% |
 | L11         | Performance & Search at Scale 🔴 NOT STARTED                               |      0 |       6 |      0% |
 | L12         | SEO / GEO & Discoverability 🟢 STRONG, ONE TYPE LEFT                       |      8 |      12 |     67% |
-| **Overall** |                                                                            | **49** | **112** | **44%** |
+| **Overall** |                                                                            | **50** | **113** | **44%** |
 
 <!-- AUTO-METRICS:END -->
 
@@ -139,6 +139,7 @@ Each lane has a status, a one-sentence "why now," and concrete deliverables. Lan
 
 - [x] Schema extension landed (`contentlayer.config.ts`) with POWO/WFO/IPNI/GBIF/IUCN/CITES/SINAC fields (2026-05-15)
 - [x] All P1-high IUCN mismatches closed (#748, 2026-05-16)
+- [x] **Every species compared with public records** (2026-12-28): the weekly online check had only ever read the first 60 species alphabetically. [`scripts/audit-species-records.mjs`](../scripts/audit-species-records.mjs) now compares all of them with GBIF, the Red List and Kew each week, and `tests/page-consistency.test.ts` fails when a page contradicts itself, its other language or a comparison guide. Still open: elevation ranges that disagree with field records on 24 species, and care fields without sources.
 - [x] Canonical external ID backfill on 175 species via [`scripts/backfill-canonical-ids.mjs`](../scripts/backfill-canonical-ids.mjs) (2026-05-16): `gbifTaxonKey`, `nameAuthority`, `iucnScope: global`, `citesAppendix: none` defaults applied; `matapalo` flagged for manual disambiguation
 - [x] CITES Appendix backfill — blind default dropped; 4 known App II species corrected (2026-05-16)
 - [x] Citation-gap remediation — citation coverage findings down to 1 across the corpus (2026-05-18)
