@@ -219,4 +219,21 @@ describe("species identifiers", () => {
     });
     expect(wrong).toEqual([]);
   });
+
+  it("links each page to its own species in GBIF", () => {
+    // On 2026-12-28, 169 links went to other species. Links to Kew's list,
+    // hosted on GBIF, use another number and must say "Kew" beside the link.
+    const wrong: string[] = [];
+    for (const slug of slugs) {
+      for (const locale of ["en", "es"] as const) {
+        const { data, content } = read(locale, slug);
+        for (const m of content.matchAll(/gbif\.org\/species\/(\d+)/g)) {
+          if (m[1] === String(data.gbifTaxonKey)) continue;
+          const near = content.slice(Math.max(0, m.index - 300), m.index + 200);
+          if (!near.includes("Kew")) wrong.push(`${locale}/${slug}: ${m[1]}`);
+        }
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
 });

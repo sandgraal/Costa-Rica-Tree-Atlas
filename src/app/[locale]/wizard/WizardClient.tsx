@@ -68,8 +68,7 @@ export default function WizardClient({ trees }: WizardClientProps) {
       if (answers.safety?.includes("pets") && !tree.petSafe) return false;
       if (
         answers.safety?.includes("non-toxic") &&
-        tree.toxicityLevel &&
-        !["none", "low"].includes(tree.toxicityLevel)
+        !["none", "low"].includes(tree.toxicityLevel ?? "")
       )
         return false;
 
