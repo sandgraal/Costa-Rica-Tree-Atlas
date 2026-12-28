@@ -16,6 +16,8 @@ Date: 2026-12-27. Scope: the 144 trees marked `childSafe: true` and the 139 mark
 - **Not known** is everything else. It does not mean dangerous, and it does not mean safe. A toxic relative is noted, but does not turn a tree into "no".
 - "Yes" never means "without risk". Any seed can choke a small child.
 
+- The page text follows the badge. Unless the badge says "yes", the safety fields may not call the tree safe for children or pets, or safe in general. They can say that no poisoning is documented. `tests/safety-text.test.ts` checks this.
+
 ## What was searched
 
 - The ASPCA lists for dogs, cats and horses, matched by genus.
