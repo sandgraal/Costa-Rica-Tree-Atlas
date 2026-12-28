@@ -58,10 +58,8 @@ export const NAV_GROUP_ITEMS = [
     links: [
       { href: ROUTES.education, tKey: "education" },
       { href: ROUTES.glossary, tKey: "glossary" },
-      // /oral-histories serves four real MDX documents but appeared in no nav,
-      // no sitemap and no inbound link anywhere in src/ — reachable only by
-      // typing the URL.
-      { href: ROUTES.oralHistories, tKey: "oralHistories" },
+      // /oral-histories is not linked while it has no entries. See
+      // docs/archive/oral-histories/README.md for what a new one needs.
       { href: ROUTES.safety, tKey: "safety" },
       { href: ROUTES.quiz, tKey: "quiz" },
       { href: ROUTES.diagnose, tKey: "diagnose" },

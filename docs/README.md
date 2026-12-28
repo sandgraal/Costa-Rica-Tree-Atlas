@@ -66,7 +66,7 @@ Roadmap and testing documentation:
 
 - 🚀 **v1.1 Production** - Core site complete, community features shipped
 - 🔄 **Remaining Work** - Render-blocking CSS, search analytics, offline enhancements
-- 🟡 **Coverage** - 180 of the 250-species Deep-250 target documented
+- 🟡 **Coverage** - 180 species documented; proving their facts comes before adding more
 
 ## 📦 Archive
 

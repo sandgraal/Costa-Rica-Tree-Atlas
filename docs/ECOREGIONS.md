@@ -1,7 +1,8 @@
-# Costa Rica Ecoregions — Coverage Map for Deep-250
+# Costa Rica Ecoregions — Coverage Map
 
 **Status:** New, 2026-07-04. Referenced by [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md)
-lane L3 ("Coverage: Deep 250"). This doc exists to make ecoregion-weighted
+lane L3. The 250-species target it was written for was dropped on
+2026-12-28; the map still helps when choosing a new species. This doc exists to make ecoregion-weighted
 curation possible — up to now, species were added opportunistically rather
 than against a coverage map.
 
@@ -23,7 +24,7 @@ Each ecoregion section has three parts:
    SINAC ASP overlays + GBIF occurrence convex hulls) — until that lands,
    this is the best available signal.
 3. **Curation priority** — what the gap actually looks like and why it
-   matters for Deep-250.
+   matters.
 
 ## The 8 ecoregions
 

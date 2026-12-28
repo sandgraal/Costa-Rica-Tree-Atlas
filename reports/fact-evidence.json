@@ -1,0 +1,247 @@
+{
+  "reviewedAt": "2026-12-27",
+  "scope": "Facts with proof behind them. Anything not listed here is shown as not verified. Fruiting months come from docs/FRUITING_MONTH_REVIEW.md.",
+  "sources": {
+    "kuru-4431": {
+      "title": "Kurú: Guazuma ulmifolia (CR)",
+      "url": "https://revistas.tec.ac.cr/index.php/kuru/article/view/4431"
+    },
+    "kuru-367": {
+      "title": "Kurú: Acnistus arborescens (CR)",
+      "url": "https://revistas.tec.ac.cr/index.php/kuru/article/view/367"
+    },
+    "kuru-5294": {
+      "title": "Kurú: Enterolobium cyclocarpum (CR)",
+      "url": "https://revistas.tec.ac.cr/index.php/kuru/article/view/5294"
+    },
+    "kuru-1593": {
+      "title": "Kurú: Cedrela odorata (CR)",
+      "url": "https://revistas.tec.ac.cr/index.php/kuru/article/view/1593"
+    },
+    "kuru-1781": {
+      "title": "Kurú: Samanea saman (CR)",
+      "url": "https://revistas.tec.ac.cr/index.php/kuru/article/view/1781"
+    },
+    "kuru-492": {
+      "title": "Kurú: Tecoma stans (CR)",
+      "url": "https://revistas.tec.ac.cr/index.php/kuru/article/view/492"
+    },
+    "gonzalez-1991": {
+      "title": "González 1991, La Selva (CR)",
+      "url": "https://tropicalstudies.org/rbt/attachments/volumes/vol39-1/08_Gonzalez_Semillas_arboreas.pdf"
+    },
+    "croat-301": {
+      "title": "Croat 1978, Flora of Barro Colorado Island (Panamá)",
+      "url": "https://web.archive.org/web/20240710120835/https://repository.si.edu/bitstream/handle/10088/11699/croat_301-600.pdf"
+    },
+    "croat-601": {
+      "title": "Croat 1978, Flora of Barro Colorado Island (Panamá)",
+      "url": "https://web.archive.org/web/20220305103308/https://repository.si.edu/bitstream/handle/10088/11699/croat_601-end.pdf"
+    },
+    "elti": {
+      "title": "ELTI, 120 especies nativas (Panamá)",
+      "url": "https://elti.yale.edu/sites/default/files/rsource_files/guia_propagacion_120_sps.pdf"
+    },
+    "wheelwright": {
+      "title": "Wheelwright, Ocotea tenera, Monteverde (CR)",
+      "url": "https://www.bowdoin.edu/profiles/faculty/nwheelwr/pdf/fruit-size.pdf"
+    },
+    "flores-1986": {
+      "title": "Flores et al. 1986, Cassia grandis (CR)",
+      "url": "https://tropicalstudies.org/rbt/attachments/volumes/vol34-2/21_Flores_Cassia_grandis.pdf"
+    },
+    "flores-1985": {
+      "title": "Flores 1985, Gliricidia sepium (CR)",
+      "url": "https://tropicalstudies.org/rbt/attachments/volumes/vol33-2/09_Flores_Gliricidia_sepium.pdf"
+    },
+    "solis-2009": {
+      "title": "Solís et al. 2009, Caryocar costaricense (CR)",
+      "url": "https://tropicalstudies.org/rbt/attachments/volumes/vol57-3/25-Solis-Tree%20Caryocar%20costaricense.pdf"
+    },
+    "ttsm-lecythis": {
+      "title": "USDA Tropical Tree Seed Manual: Lecythis ampla",
+      "url": "https://rngr.net/publications/ttsm/species/PDF.2004-03-15.0943/at_download/file"
+    },
+    "ttsm-cariniana": {
+      "title": "USDA Tropical Tree Seed Manual: Couratari guianensis",
+      "url": "https://rngr.net/publications/ttsm/species/PDF.2004-01-12.0824/at_download/file"
+    },
+    "ttsm-quercus": {
+      "title": "USDA Tropical Tree Seed Manual: Quercus costaricensis",
+      "url": "https://rngr.net/publications/ttsm/species/PDF.2004-03-16.0742/at_download/file"
+    },
+    "ttsm-tabebuia": {
+      "title": "USDA Tropical Tree Seed Manual: Tabebuia rosea",
+      "url": "https://rngr.net/publications/ttsm/species/PDF.2004-03-16.4640/at_download/file"
+    },
+    "ttsm-samanea": {
+      "title": "USDA Tropical Tree Seed Manual: Samanea saman",
+      "url": "https://rngr.net/publications/ttsm/species/PDF.2004-03-16.2148/at_download/file"
+    },
+    "ttsm-anacardium": {
+      "title": "USDA Tropical Tree Seed Manual: Anacardium excelsum",
+      "url": "https://rngr.net/publications/ttsm/species/Anacardium%20excelsum.pdf/at_download/file"
+    },
+    "ttsm-luehea": {
+      "title": "USDA Tropical Tree Seed Manual: Luehea seemannii",
+      "url": "https://rngr.net/publications/ttsm/species/PDF.2004-03-15.1645/at_download/file"
+    },
+    "fn-20302666": {
+      "title": "Flora de Nicaragua: Miconia argentea",
+      "url": "https://web.archive.org/web/2014/http://www.tropicos.org/Name/20302666?projectid=7"
+    },
+    "fn-13006414": {
+      "title": "Flora de Nicaragua: Schizolobium parahyba",
+      "url": "https://web.archive.org/web/2014/http://www.tropicos.org/Name/13006414?projectid=7"
+    }
+  },
+  "species": {
+    "guacimo": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["january", "february", "march"],
+        "sources": ["kuru-4431"]
+      }
+    },
+    "peine-de-mico": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["january", "february", "march", "april", "may"],
+        "sources": ["croat-301", "elti"]
+      }
+    },
+    "guitite": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["april", "may", "june", "july", "august", "september"],
+        "sources": ["kuru-367"]
+      }
+    },
+    "guanacaste": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["february", "march", "april", "may"],
+        "sources": ["kuru-5294"]
+      }
+    },
+    "olla-de-mono": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["march", "april", "may"],
+        "sources": ["gonzalez-1991", "ttsm-lecythis"]
+      }
+    },
+    "cachimbo": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["january", "february", "march", "april", "may"],
+        "sources": ["ttsm-cariniana"]
+      }
+    },
+    "lengua-de-vaca": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["january", "february", "march", "april", "may", "june"],
+        "sources": ["croat-601", "fn-20302666"]
+      }
+    },
+    "canelo": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["december", "january", "february", "march", "april", "may"],
+        "sources": ["wheelwright"]
+      }
+    },
+    "carao": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["february", "march", "april", "may"],
+        "sources": ["flores-1986"]
+      }
+    },
+    "roble-de-altura": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["november", "december", "january"],
+        "sources": ["ttsm-quercus"]
+      }
+    },
+    "roble-de-sabana": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["february", "march", "april"],
+        "sources": ["ttsm-tabebuia"]
+      }
+    },
+    "cedro-amargo": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["february", "march", "april"],
+        "sources": ["kuru-1593", "gonzalez-1991"]
+      }
+    },
+    "cenizaro": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["march", "april", "may"],
+        "sources": ["ttsm-samanea", "kuru-1781"]
+      }
+    },
+    "sardinillo": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["february", "march", "april"],
+        "sources": ["kuru-492"]
+      }
+    },
+    "espavel": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["march", "april", "may"],
+        "sources": ["croat-301", "ttsm-anacardium"]
+      }
+    },
+    "manu": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["january", "february", "march"],
+        "sources": ["gonzalez-1991"]
+      }
+    },
+    "ajo": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["march", "april", "may"],
+        "sources": ["solis-2009"]
+      }
+    },
+    "aceituno": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["april", "may"],
+        "sources": ["gonzalez-1991"]
+      }
+    },
+    "madero-negro": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["march", "april", "may", "june", "july"],
+        "sources": ["flores-1985"]
+      }
+    },
+    "guacimo-colorado": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["march", "april", "may"],
+        "sources": ["croat-301", "ttsm-luehea"]
+      }
+    },
+    "gallinazo": {
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["march", "april", "may"],
+        "sources": ["fn-13006414", "elti"]
+      }
+    }
+  }
+}
