@@ -111,10 +111,10 @@ Bilingual documents: **360** species files across EN + ES.
 | L7          | AI-Agent Repo Hardening 🟡 STRONG FOUNDATION, MODERN POLISH NEXT           |      9 |      17 |     53% |
 | L8          | Field-Tool Foundations 🔴 NOT STARTED                                      |      1 |       6 |     17% |
 | L9          | Education Seeds 🟡 SCAFFOLD PRESENT                                        |      0 |       4 |      0% |
-| L10         | Trust & Safety 🟢 CRITICAL ITEMS DONE, A11Y NEXT                           |      8 |      17 |     47% |
+| L10         | Trust & Safety 🟢 CRITICAL ITEMS DONE, A11Y NEXT                           |      9 |      19 |     47% |
 | L11         | Performance & Search at Scale 🔴 NOT STARTED                               |      0 |       6 |      0% |
 | L12         | SEO / GEO & Discoverability 🟢 STRONG, ONE TYPE LEFT                       |      8 |      12 |     67% |
-| **Overall** |                                                                            | **48** | **110** | **44%** |
+| **Overall** |                                                                            | **49** | **112** | **44%** |
 
 <!-- AUTO-METRICS:END -->
 
@@ -272,6 +272,8 @@ Each lane has a status, a one-sentence "why now," and concrete deliverables. Lan
 - [x] **security.txt** at `public/.well-known/security.txt`
 - [x] **Husky pre-commit + commit-msg** hooks active
 - [x] **Child-safe and pet-safe flags need a source** (2026-12-27) — review in [`docs/SAFETY_EVIDENCE_REVIEW.md`](SAFETY_EVIDENCE_REVIEW.md), enforced by `tests/safety-evidence.test.ts`.
+- [x] **Home remedies say what studies found** (2026-12-28) — review in [`docs/REMEDY_EVIDENCE_REVIEW.md`](REMEDY_EVIDENCE_REVIEW.md), enforced by `tests/remedy-evidence.test.ts`.
+- [ ] **Expert check of the remedy review** — a doctor, pharmacist or toxicologist should read the "Risk" and "Studied in people" rows.
 - [ ] **Review the remaining safety fields** — toxicity levels, skin and allergy notes, and the "no" flags that were already there still lack sources. Needs a toxicologist or veterinarian.
 - [ ] **CSP nonce strategy** — needs a decision (nonce vs hash vs disable for SSG paths). Note: comments in `middleware.ts` and `next.config.ts` claimed per-request nonces were already in use; they were not, and those comments have been corrected.
 - [ ] **Costa Rica Ley 8968 + GDPR privacy notice** — ES + EN privacy pages with explicit purpose limitation and user rights.

@@ -34,6 +34,7 @@ Implementation and infrastructure documentation:
 - **[IMAGE_OPTIMIZATION.md](./IMAGE_OPTIMIZATION.md)** - Sharp-based optimization: 129 trees, 109 optimized, automated workflows
 - **[IMAGE_REVIEW_SYSTEM.md](./IMAGE_REVIEW_SYSTEM.md)** - 3-layer human-in-the-loop image quality control system (Priority 0.2)
 - **[SECURITY_SETUP.md](./SECURITY_SETUP.md)** - Security workflows, admin setup, MFA (⚠️ auth needs fixes - Priority 0.1)
+- **[REMEDY_EVIDENCE_REVIEW.md](./REMEDY_EVIDENCE_REVIEW.md)** - What studies say about the home remedies on 46 species pages
 - **[SAFETY_SYSTEM.md](./SAFETY_SYSTEM.md)** - 13 safety fields, 100% coverage, component verification pending (Priority 0.3)
 - **[PERFORMANCE_OPTIMIZATION.md](./PERFORMANCE_OPTIMIZATION.md)** - Lighthouse optimization: 99/100 desktop, 90/100 mobile (complete)
 
