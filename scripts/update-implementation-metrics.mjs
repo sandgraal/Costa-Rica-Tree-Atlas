@@ -139,7 +139,8 @@ const overall = totalTasks ? Math.round((totalDone / totalTasks) * 100) : 0;
 // ---------------------------------------------------------------------------
 
 // Targets come from the v1.0 Definition of Done at the top of the plan.
-const TARGETS = { species: 250, comparisons: 20, glossary: 150 };
+// Species has none on purpose: see lane L3.
+const TARGETS = { comparisons: 20, glossary: 150 };
 
 const pct = (n, target) => `${Math.round((n / target) * 100)}%`;
 
@@ -155,7 +156,7 @@ const dashboard = [
   "",
   "| Corpus | Count | Target | Progress |",
   "| --- | ---: | ---: | ---: |",
-  `| Species (per locale) | ${content.species} | ${TARGETS.species} | ${pct(content.species, TARGETS.species)} |`,
+  `| Species (per locale) | ${content.species} | — | — |`,
   `| Comparison guides | ${content.comparisons} | ${TARGETS.comparisons} | ${pct(content.comparisons, TARGETS.comparisons)} |`,
   `| Glossary terms | ${content.glossary} | ${TARGETS.glossary} | ${pct(content.glossary, TARGETS.glossary)} |`,
   `| Oral histories | ${content.oralHistories} | — | — |`,

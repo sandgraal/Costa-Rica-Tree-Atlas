@@ -24,10 +24,12 @@ import { ContributeCTA } from "@/components/ContributeCTA";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MobileCollapsibleSection } from "@/components/MobileCollapsibleSection";
 import { TableOfContents } from "@/components/TableOfContents";
+import { HowWeKnow } from "@/components/HowWeKnow";
 import { IndigenousNames } from "@/components/IndigenousNames";
 import { getAlternateLocale, getOpenGraphLocale } from "@/lib/i18n";
 import { resolveImageSource } from "@/lib/image/image-resolver";
 import { validateJsonLd, sanitizeJsonLd } from "@/lib/validation/json-ld";
+import { getFactFinding } from "@/lib/facts/status";
 import { getConservationLabel } from "@/lib/i18n/translations";
 import { citationMetaTags, datasetJsonLd } from "@/lib/citation";
 import { CitePage } from "@/components/CitePage";
@@ -487,6 +489,7 @@ export default async function TreePage({ params }: Props) {
                     </div>
                   )}
                 </div>
+                <HowWeKnow slug={tree.slug} facts={tree} />
               </section>
 
               {/* Indigenous Names */}
@@ -549,6 +552,20 @@ export default async function TreePage({ params }: Props) {
                 <SeasonalInfo
                   floweringSeason={tree.floweringSeason}
                   fruitingSeason={tree.fruitingSeason}
+                  floweringUnverified={
+                    getFactFinding(
+                      tree.slug,
+                      "floweringSeason",
+                      tree.floweringSeason
+                    ).status === "unverified"
+                  }
+                  fruitingUnverified={
+                    getFactFinding(
+                      tree.slug,
+                      "fruitingSeason",
+                      tree.fruitingSeason
+                    ).status === "unverified"
+                  }
                   locale={locale}
                 />
               </section>

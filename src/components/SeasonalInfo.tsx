@@ -4,12 +4,17 @@ import { useTranslations } from "next-intl";
 import {
   getMonthLabel as getSharedMonthLabel,
   normalizeLocale,
+  normalizeSeasonMonthValue,
+  seasonIncludesMonth,
 } from "@/lib/i18n";
 import type { Month } from "@/types/tree";
 
 interface SeasonalInfoProps {
   floweringSeason?: string[];
   fruitingSeason?: string[];
+  /** Marks a season that nobody has checked yet. */
+  floweringUnverified?: boolean;
+  fruitingUnverified?: boolean;
   locale: string;
 }
 
@@ -28,26 +33,9 @@ const MONTHS_ORDER: Month[] = [
   "december",
 ];
 
-type MonthToken = Month | "all-year";
-
-function normalizeMonthToken(raw: string): MonthToken | null {
-  // Normalize known non-canonical tokens from content
-  const value = raw === "todo-el-ano" ? "all-year" : raw;
-
-  if (value === "all-year") {
-    return "all-year";
-  }
-
-  if ((MONTHS_ORDER as string[]).includes(value)) {
-    return value as Month;
-  }
-
-  return null;
-}
-
 function getLabel(locale: string, month: string): string {
   const safeLocale = normalizeLocale(locale);
-  const normalized = normalizeMonthToken(month);
+  const normalized = normalizeSeasonMonthValue(month);
 
   if (!normalized) {
     return month;
@@ -60,6 +48,8 @@ function getLabel(locale: string, month: string): string {
 export function SeasonalInfo({
   floweringSeason,
   fruitingSeason,
+  floweringUnverified = false,
+  fruitingUnverified = false,
   locale,
 }: SeasonalInfoProps) {
   const t = useTranslations("seasonal");
@@ -73,13 +63,15 @@ export function SeasonalInfo({
 
   const formatSeason = (months: string[]): string => {
     // Handle "all year" seasons, including non-canonical tokens
-    if (months.some((month) => normalizeMonthToken(month) === "all-year")) {
+    if (
+      months.some((month) => normalizeSeasonMonthValue(month) === "all-year")
+    ) {
       return getLabel(locale, "all-year");
     }
 
     // Sort months by calendar order
     const getCalendarIndex = (month: string): number => {
-      const normalized = normalizeMonthToken(month);
+      const normalized = normalizeSeasonMonthValue(month);
 
       if (!normalized || normalized === "all-year") {
         return Number.POSITIVE_INFINITY;
@@ -98,7 +90,7 @@ export function SeasonalInfo({
     let previousMonth: Month | undefined;
 
     for (const rawMonth of sorted) {
-      const normalized = normalizeMonthToken(rawMonth);
+      const normalized = normalizeSeasonMonthValue(rawMonth);
 
       // Skip unknown tokens and "all-year" here; they are handled separately
       if (!normalized || normalized === "all-year") {
@@ -156,6 +148,11 @@ export function SeasonalInfo({
             <div>
               <p className="text-sm font-medium text-foreground">
                 {t("flowering")}
+                {floweringUnverified && (
+                  <span className="ml-2 text-xs font-normal text-muted-foreground">
+                    ({t("unverified")})
+                  </span>
+                )}
               </p>
               <p className="text-sm text-muted-foreground">
                 {formatSeason(floweringSeason!)}
@@ -173,6 +170,11 @@ export function SeasonalInfo({
             <div>
               <p className="text-sm font-medium text-foreground">
                 {t("fruiting")}
+                {fruitingUnverified && (
+                  <span className="ml-2 text-xs font-normal text-muted-foreground">
+                    ({t("unverified")})
+                  </span>
+                )}
               </p>
               <p className="text-sm text-muted-foreground">
                 {formatSeason(fruitingSeason!)}
@@ -186,14 +188,8 @@ export function SeasonalInfo({
       <div className="mt-4 pt-4 border-t border-border">
         <div className="flex gap-0.5">
           {MONTHS_ORDER.map((month) => {
-            const isFlowering =
-              hasFlowering &&
-              (floweringSeason?.includes(month) ||
-                floweringSeason?.includes("all-year"));
-            const isFruiting =
-              hasFruiting &&
-              (fruitingSeason?.includes(month) ||
-                fruitingSeason?.includes("all-year"));
+            const isFlowering = seasonIncludesMonth(floweringSeason, month);
+            const isFruiting = seasonIncludesMonth(fruitingSeason, month);
 
             return (
               <div key={month} className="flex-1 text-center">

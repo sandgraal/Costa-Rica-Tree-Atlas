@@ -11,15 +11,16 @@ description: |
 
 # Add a new tree species
 
-The atlas's coverage target is Deep-250 (see
+There is no species-count target (see
 [../../docs/IMPLEMENTATION_PLAN.md](../../docs/IMPLEMENTATION_PLAN.md) lane
-L3). Each new species lands at **Tier 1 (Encyclopedic)** depth: ≥600 EN /
+L3). Add a species only when its key facts have a source or a named witness,
+and record them in `reports/fact-evidence.json`. Each new species lands at **Tier 1 (Encyclopedic)** depth: ≥600 EN /
 ≥500 ES lines, ≥5 gallery images, ≥3 citations per high-risk section.
 
 ## Prerequisites
 
 1. Confirm the slug is not taken: `ls content/trees/en/ | grep <slug>`
-2. Confirm the species is in scope for Deep-250 (one of 8 ecoregions, not
+2. Confirm the species is in scope (one of 8 ecoregions, not
    redundant with existing coverage).
 3. Look up canonical IDs:
    - POWO: `https://powo.science.kew.org/results?q=<scientificName>`
@@ -153,7 +154,6 @@ feat(content): add <slug> (<Scientific name>) — <ecoregion>
 - IUCN: <code> (<assessment year>)
 
 Closes #<issue if applicable>
-Advances L3 Deep-250 (now N/250).
 ```
 
 ## Indigenous content

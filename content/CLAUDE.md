@@ -33,11 +33,17 @@ first for the project-level rules.
 5. **High-risk sections need citations.** Conservation, Uses, Medicinal,
    Cultural, Safety. Use the `<Reference>` MDX component. The factual audit
    (`npm run content:fact-audit`) flags missing citations.
-6. **Indigenous content is gated.** Do NOT autonomously add, edit, or
+6. **Key facts show their proof.** Native region, height, elevation, uses and
+   season months read "not verified" unless
+   [../reports/fact-evidence.json](../reports/fact-evidence.json) has an entry
+   with a source, or with the name of the person who saw it and the date.
+   Never invent either. If you change a fact, update its entry's `value`, or the
+   label falls back to "not verified".
+7. **Indigenous content is gated.** Do NOT autonomously add, edit, or
    reword indigenous names, ceremonial uses, or oral histories. If you
    spot an issue, open a GitHub issue with `needs-indigenous-review` and
    stop. This includes typo fixes.
-7. **Image attribution is mandatory.** Every `<ImageCard>` carries `credit`
+8. **Image attribution is mandatory.** Every `<ImageCard>` carries `credit`
    and `license`. Stripping these for layout is a license violation.
 
 ## Canonical taxonomic IDs
