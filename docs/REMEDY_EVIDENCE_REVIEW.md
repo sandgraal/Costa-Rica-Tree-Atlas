@@ -44,7 +44,9 @@ PubMed, by scientific name and some synonyms: once for trials and reviews in peo
 - `copey`: the fruit resin, a traditional purgative, now says that we found no study in people, that the ASPCA lists the fruit as toxic to pets, and not to take it.
 - `papaturro`: the amount of bark to boil had no source and was removed.
 
-Still to decide: `targua` repeats the "validated" claim in its description, its opening box, the crofelemer box, the applications list and the medicinal use advisory. Those were not changed.
+The same "validated" claim was then softened in five other places on the `targua` page: its description, its opening box, the crofelemer box, the applications list and the medicinal use advisory.
+
+Still to decide: the safety fields of `targua` (`toxicityDetails` and `safetyNotes`) say that swallowing moderate amounts of the sap is safe by clinical evidence. The trial we found tested crofelemer, a purified extract of another species. Those fields were not changed.
 
 ## Findings
 
