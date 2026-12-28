@@ -29,6 +29,11 @@ import https from "node:https";
 import { execSync, exec } from "node:child_process";
 import { promisify } from "node:util";
 import { formatLicenseLabel, hasOpenLicense } from "./lib/photo-licenses.mjs";
+import {
+  localeFromPath,
+  photoCaption,
+  readPhotoCaptions,
+} from "./lib/photo-captions.mjs";
 
 const execAsync = promisify(exec);
 
@@ -995,11 +1000,16 @@ async function updateMdxGallery(filePath, treeName, newImages, scientificName) {
     }
 
     // Generate new ImageCard components
+    const locale = localeFromPath(filePath);
+    const existingCaptions = readPhotoCaptions(content);
     const imageCards = licensedImages
       .map((img, idx) => {
-        const title = img.category
-          ? `${img.category.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase())}`
-          : `${scientificName} Photo ${idx + 1}`;
+        const title = photoCaption({
+          id: img.id,
+          index: idx,
+          locale,
+          existing: existingCaptions,
+        });
 
         return `  <ImageCard
     src="${img.url}"
