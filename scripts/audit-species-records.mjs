@@ -186,7 +186,7 @@ async function checkSpecies(slug) {
   row.gbifKey = key;
   if (match.matchType !== "EXACT")
     flag("name_spelling", name, match.scientificName);
-  const names = [name, ...(data.synonyms ?? [])];
+  const names = [name, ...(data.synonyms ?? []).map((s) => s.name ?? s)];
   if (match.synonym) {
     const accepted = await getJson(`${API}/species/${key}`);
     flag("name_is_synonym", name, accepted?.scientificName);
