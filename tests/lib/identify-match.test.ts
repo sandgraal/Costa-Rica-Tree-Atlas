@@ -17,8 +17,10 @@ describe("matchAtlasTree", () => {
     }
   });
 
-  it("returns both pages when a species has two", () => {
-    expect(slugs("Carapa guianensis")).toEqual(["caobilla", "cedro-macho"]);
+  it("finds a combined page by either scientific name", () => {
+    expect(slugs("Carapa guianensis")).toEqual(["caobilla"]);
+    expect(slugs("Vochysia guatemalensis")).toEqual(["chancho-blanco"]);
+    expect(slugs("Vochysia hondurensis")).toEqual(["chancho-blanco"]);
   });
 
   it("accepts listed synonyms and varieties", () => {
