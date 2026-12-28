@@ -1,7 +1,7 @@
 # Missing Species — Expansion List
 
 **Last Updated:** 2026-07-04
-**Current Species Count:** 180 documented. No target: the 250-species goal
+**Current Species Count:** 178 documented. No target: the 250-species goal
 was dropped on 2026-12-28 (see [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md)
 lane L3). This list is a source of ideas, not a queue.
 **This rebuild:** ~68 unique, individually-verified candidates across the 8
@@ -258,7 +258,7 @@ superseded by the ecoregion-mapped list above.
 
 #### Previous Additions (Since 2026-01-12)
 
-The following 12 species from the original missing list were successfully documented: all 5 mangrove species (mangle rojo, negro, blanco, piñuela, botoncillo), 3 native forest trees (cachimbo, mastate, ira rosa), 2 cloud forest species (arrayán, lorito), 3 dry forest species (cornizuelo, madroño, quebracho), and 1 conservation priority species (nazareno).
+The following 12 species from the original missing list were successfully documented: all 5 mangrove species (mangle rojo, negro, blanco, piñuela, botoncillo), 3 native forest trees (cachimbo, mastate (now part of lechoso), ira rosa), 2 cloud forest species (arrayán, lorito), 3 dry forest species (cornizuelo, madroño, quebracho), and 1 conservation priority species (nazareno).
 
 ### Confirmed duplicates removed (historical verification pass, 2026-01-19)
 

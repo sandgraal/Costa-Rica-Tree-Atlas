@@ -14,6 +14,7 @@ import type {
   UseCategory,
 } from "@/types/tree";
 import { isProvince, isRegion } from "@/lib/geo";
+import { followRetiredSlugs } from "@/lib/trees/retired-slugs";
 
 // ============================================================================
 // Constants
@@ -263,6 +264,8 @@ export const useStore = create<StoreState>()(
           if (!Array.isArray(state.recentlyViewed)) {
             state.recentlyViewed = [];
           }
+          state.favorites = followRetiredSlugs(state.favorites);
+          state.recentlyViewed = followRetiredSlugs(state.recentlyViewed);
           // Validate theme
           if (!["light", "dark", "system"].includes(state.theme)) {
             state.theme = "system";
