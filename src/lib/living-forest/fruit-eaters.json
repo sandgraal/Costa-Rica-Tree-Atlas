@@ -1,13 +1,6 @@
 {
   "aguacatillo": {
-    "birds": "The Resplendent Quetzal can eat up to **50 Aguacatillo fruits per day** during the breeding season."
-  },
-  "ajo": {
-    "mammals": "Nutritious seeds feed agoutis, peccaries, and other wildlife"
-  },
-  "alcornoque": {
-    "birds": "Its abundant fruits attract tapirs, peccaries, agoutis, and large birds",
-    "mammals": "Its abundant fruits attract tapirs, peccaries, agoutis, and large birds"
+    "birds": "The Resplendent Quetzal eats the fruit of Aguacatillo and other wild avocado relatives."
   },
   "almendro": {
     "birds": "**Toucans**: Feed on fruits and nest in cavities",
@@ -16,12 +9,6 @@
   },
   "anona": {
     "birds": "**Birds**: Eat pulp, spread seeds"
-  },
-  "anona-colorada": {
-    "birds": "**Food source**: Fruits feed monkeys, bats, birds, coatis, agoutis",
-    "monkeys": "**Food source**: Fruits feed monkeys, bats, birds, coatis, agoutis",
-    "bats": "Fruit-eating bats",
-    "mammals": "**Food source**: Fruits feed monkeys, bats, birds, coatis, agoutis"
   },
   "balsa": {
     "birds": "**Parrots**: Eat unripe seeds",
@@ -53,7 +40,7 @@
     "mammals": "**Rodents**: Consume fallen seeds"
   },
   "canelo": {
-    "birds": "the Resplendent Quetzal, which swallows the fruit whole and later regurgitates the seed"
+    "birds": "resplendent quetzals are the main dispersers of its seeds"
   },
   "caoba": {
     "birds": "**Parrots**: Consume and destroy many seeds",
@@ -230,8 +217,9 @@
     "mammals": "**Wildlife Food Source**: The edible fruits provide important nutrition for frugivorous bats, monkeys, birds (especially toucans and trogons), and other forest mammals"
   },
   "lengua-de-vaca": {
-    "birds": "Its abundant small berries ripen over an extended season and attract dozens of bird species",
-    "bats": "**Seed rain catalyst**: Attracts fruit-eating birds and bats that deposit seeds of other forest species beneath the canopy"
+    "birds": "many birds and mammals, including squirrel monkeys and several tanagers",
+    "monkeys": "many birds and mammals, including squirrel monkeys and several tanagers",
+    "mammals": "many birds and mammals, including squirrel monkeys and several tanagers"
   },
   "lorito": {
     "birds": "Berries are important food source for montane birds"
@@ -285,9 +273,6 @@
   "papaturro": {
     "bats": "**Bats**: Consume ripe fruit",
     "mammals": "**Coatis and raccoons**: Eat fallen fruit"
-  },
-  "papayillo": {
-    "birds": "**Birds**: Mountain thrushes, tanagers, and other fruit-eating birds feed on ripe fruit; the quetzal has been observed feeding on ripe Papayillo fruit"
   },
   "peine-de-mico": {
     "birds": "Scarlet Macaws feed on seeds here",

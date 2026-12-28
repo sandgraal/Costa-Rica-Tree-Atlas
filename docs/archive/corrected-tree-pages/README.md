@@ -14,3 +14,13 @@ The statements about Bribri and Cabécar use name no source. They need human rev
 
 If a record of this palm in Costa Rica turns up, the page can come back: restore both files, its photo and its credits,
 and remove the slug from `REMOVED_TREE_SLUGS` in `src/lib/trees/retired-slugs.ts`.
+
+## Six pages rewritten on 2026-12-28
+
+`canelo`, `papayillo`, `lengua-de-vaca`, `ajo`, `alcornoque` and `anona-colorada` stay on the site, but most of their
+text had no source, and outside sources contradicted key parts of it (size, range, flowers or fruit). For example, `ajo`
+was described as a Caribbean tree with white flowers; it grows on the Pacific side and its flowers are yellow. The live
+pages are now short and sourced. The files here are the old versions.
+
+The same rule applies: do not copy facts from them without a source. Indigenous passages and word origins in these files
+name no checkable source and need human review before anyone changes or reuses them.
