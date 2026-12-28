@@ -92,6 +92,11 @@
     }
   },
   "achotillo": {
+    "attribution": "(c) Pablo Alejandro Montero Herrera, some rights reserved (CC BY-NC)",
+    "source": "https://www.inaturalist.org/observations/336585589",
+    "downloadedAt": "2026-12-28T19:45:00.000Z",
+    "license": "CC BY-NC",
+    "photoId": 611683100,
     "gallery": {
       "photos": [
         {
@@ -483,6 +488,11 @@
     "photoId": 591305596
   },
   "bambu-gigante": {
+    "attribution": "(c) Jenaro Campos Zamora, some rights reserved (CC BY-NC)",
+    "source": "https://www.inaturalist.org/observations/323680918",
+    "downloadedAt": "2026-12-28T19:45:00.000Z",
+    "license": "CC BY-NC",
+    "photoId": 585719338,
     "gallery": {
       "photos": [
         {
@@ -712,6 +722,11 @@
     "photoId": 245466970
   },
   "camibar": {
+    "attribution": "(c) Bayardo Alberto González Ñamendy, some rights reserved (CC BY-NC)",
+    "source": "https://www.inaturalist.org/observations/178319845",
+    "downloadedAt": "2026-12-28T19:45:00.000Z",
+    "license": "CC BY-NC",
+    "photoId": 310276055,
     "gallery": {
       "photos": [
         {
@@ -1028,6 +1043,11 @@
     "photoId": 109882292
   },
   "cedro-dulce": {
+    "attribution": "(c) Diego Lobo Montoya, some rights reserved (CC BY-NC)",
+    "source": "https://www.inaturalist.org/observations/158259461",
+    "downloadedAt": "2026-12-28T19:45:00.000Z",
+    "license": "CC BY-NC",
+    "photoId": 273534294,
     "gallery": {
       "photos": [
         {
@@ -1070,9 +1090,11 @@
     }
   },
   "cedro-macho": {
-    "attribution": "(c) Kim Falck, some rights reserved (CC BY-NC)",
-    "downloadedAt": "2026-02-22T04:40:00.000Z",
-    "source": "https://www.inaturalist.org/taxa/127793-Carapa-guianensis",
+    "attribution": "(c) Lena Struwe, some rights reserved (CC BY-SA)",
+    "source": "https://www.inaturalist.org/observations/9819015",
+    "downloadedAt": "2026-12-28T19:45:00.000Z",
+    "license": "CC BY-SA",
+    "photoId": 13439560,
     "gallery": {
       "photos": [
         {
@@ -1533,6 +1555,11 @@
     "photoId": 136212458
   },
   "contra": {
+    "attribution": "(c) Eduardo Quintero 🌵, some rights reserved (CC BY-NC)",
+    "source": "https://www.inaturalist.org/observations/36350271",
+    "downloadedAt": "2026-12-28T19:45:00.000Z",
+    "license": "CC BY-NC",
+    "photoId": 57451442,
     "gallery": {
       "photos": [
         {
@@ -1992,6 +2019,11 @@
     }
   },
   "flamboyan": {
+    "attribution": "(c) Fernando Useros López, some rights reserved (CC BY-NC)",
+    "source": "https://www.inaturalist.org/observations/42243354",
+    "downloadedAt": "2026-12-28T19:45:00.000Z",
+    "license": "CC BY-NC",
+    "photoId": 67062018,
     "gallery": {
       "photos": [
         {
@@ -2145,7 +2177,7 @@
     "photoId": 291360742
   },
   "granadillo": {
-    "attribution": "(c) Carlos Domínguez-Rodríguez, some rights reserved (CC BY-NC)",
+    "attribution": "(c) Carlos Domínguez-Rodríguez, some rights reserved (CC BY)",
     "source": "https://www.inaturalist.org/observations/50577293",
     "downloadedAt": "2026-02-12T21:49:08.075Z",
     "votes": 0,
@@ -4071,7 +4103,6 @@
   },
   "orey": {
     "attribution": "Royal Botanic Gardens, Kew",
-    "source": "https://www.inaturalist.org/observations/undefined",
     "downloadedAt": "2025-12-21T22:29:16.739Z"
   },
   "palma-cacho-de-venado": {
@@ -4159,7 +4190,7 @@
     }
   },
   "palma-suita": {
-    "attribution": "(c) salzgurke, some rights reserved (CC BY-NC)",
+    "attribution": "(c) Adam, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "source": "https://www.inaturalist.org/observations/260039032",
     "downloadedAt": "2026-07-05T15:21:46.550Z",
@@ -4663,9 +4694,11 @@
     }
   },
   "pochote-de-agua": {
-    "attribution": "(c) randomtruth, some rights reserved (CC BY-NC-SA)",
-    "downloadedAt": "2026-02-22T04:40:00.000Z",
-    "source": "https://www.inaturalist.org/taxa/62755-Pachira-aquatica",
+    "attribution": "(c) larsonek, some rights reserved (CC BY-NC)",
+    "source": "https://www.inaturalist.org/observations/99941222",
+    "downloadedAt": "2026-12-28T19:45:00.000Z",
+    "license": "CC BY-NC",
+    "photoId": 166718926,
     "gallery": {
       "photos": [
         {
@@ -4845,6 +4878,11 @@
     }
   },
   "quina": {
+    "attribution": "(c) Federico A. Chinchilla Romero, some rights reserved (CC BY-NC)",
+    "source": "https://www.inaturalist.org/observations/261315145",
+    "downloadedAt": "2026-12-28T19:45:00.000Z",
+    "license": "CC BY-NC",
+    "photoId": 469443217,
     "gallery": {
       "photos": [
         {
@@ -5004,12 +5042,11 @@
     }
   },
   "roble-encino": {
-    "downloaded": "2025-12-20",
+    "attribution": "(c) Eduardo Chacón Madrigal, some rights reserved (CC BY)",
+    "source": "https://www.inaturalist.org/observations/67114800",
+    "downloadedAt": "2025-12-20T00:00:00.000Z",
     "license": "CC BY",
     "photoId": 108352659,
-    "photographer": "Eduardo Chacón Madrigal",
-    "source": "iNaturalist",
-    "taxonId": 442874,
     "gallery": {
       "photos": [
         {
@@ -5152,9 +5189,11 @@
     }
   },
   "sota": {
-    "attribution": "(c) sozukk, some rights reserved (CC BY-NC)",
-    "downloadedAt": "2026-02-22T04:40:00.000Z",
-    "source": "https://www.inaturalist.org/taxa/504424-Mora-oleifera",
+    "attribution": "(c) zulmary, some rights reserved (CC BY-NC)",
+    "source": "https://www.inaturalist.org/observations/268015493",
+    "downloadedAt": "2026-12-28T19:45:00.000Z",
+    "license": "CC BY-NC",
+    "photoId": 481713272,
     "gallery": {
       "photos": [
         {
@@ -5367,6 +5406,11 @@
     }
   },
   "zorrillo": {
+    "attribution": "(c) datafoya2314, some rights reserved (CC BY-NC)",
+    "source": "https://www.inaturalist.org/observations/194827954",
+    "downloadedAt": "2026-12-28T19:45:00.000Z",
+    "license": "CC BY-NC",
+    "photoId": 342576217,
     "gallery": {
       "photos": [
         {
