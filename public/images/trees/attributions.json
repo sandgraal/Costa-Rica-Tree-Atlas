@@ -3758,53 +3758,6 @@
       "updatedAt": "2026-07-05T14:43:15.023Z"
     }
   },
-  "mastate": {
-    "attribution": "(c) Ashley M Bradford, some rights reserved (CC BY-NC)",
-    "source": "https://www.inaturalist.org/observations/12492575",
-    "downloadedAt": "2026-01-14T21:50:51.397Z",
-    "votes": 1,
-    "photoId": 18032327,
-    "gallery": {
-      "photos": [
-        {
-          "id": 18032327,
-          "attribution": "(c) Ashley M Bradford, some rights reserved (CC BY-NC)",
-          "license": "CC BY-NC",
-          "observationId": 12492575,
-          "category": "whole_tree"
-        },
-        {
-          "id": 18032314,
-          "attribution": "(c) Ashley M Bradford, some rights reserved (CC BY-NC)",
-          "license": "CC BY-NC",
-          "observationId": 12492575,
-          "category": "leaves"
-        },
-        {
-          "id": 13032988,
-          "attribution": "no rights reserved",
-          "license": "CC0",
-          "observationId": 9551920,
-          "category": "whole_tree"
-        },
-        {
-          "id": 18032304,
-          "attribution": "(c) Ashley M Bradford, some rights reserved (CC BY-NC)",
-          "license": "CC BY-NC",
-          "observationId": 12492575,
-          "category": "leaves"
-        },
-        {
-          "id": 463856227,
-          "attribution": "(c) Siddarth Machado, some rights reserved (CC BY)",
-          "license": "CC BY",
-          "observationId": 258523097,
-          "category": "whole_tree"
-        }
-      ],
-      "updatedAt": "2026-07-05T14:43:17.450Z"
-    }
-  },
   "matapalo": {
     "attribution": "(c) Eva Hedström, some rights reserved (CC BY-NC)",
     "downloadedAt": "2025-12-20T18:40:54.631Z",
@@ -5243,14 +5196,6 @@
     "license": "CC BY-NC",
     "source": "https://www.inaturalist.org/observations/155754702",
     "downloadedAt": "2026-07-05T15:22:12.603Z",
-    "votes": 0,
-    "photoId": 269270087
-  },
-  "tamarindo-dulce": {
-    "attribution": "(c) Riley Jauniaux, some rights reserved (CC BY-NC)",
-    "license": "CC BY-NC",
-    "source": "https://www.inaturalist.org/observations/155754702",
-    "downloadedAt": "2026-07-05T15:22:16.066Z",
     "votes": 0,
     "photoId": 269270087
   },

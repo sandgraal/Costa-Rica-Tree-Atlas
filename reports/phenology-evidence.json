@@ -19,7 +19,7 @@
   },
   "tally": {
     "flowering": {
-      "too-few-records": 128,
+      "too-few-records": 126,
       "supported": 15,
       "contradicted": 1,
       "untestable": 12,
@@ -28,7 +28,7 @@
       "taxon-not-found": 4
     },
     "fruiting": {
-      "too-few-records": 126,
+      "too-few-records": 124,
       "unclear": 22,
       "untestable": 14,
       "supported": 13,
@@ -2083,22 +2083,6 @@
         "expectedShare": 0.6
       }
     },
-    "mastate": {
-      "scientificName": "Brosimum utile",
-      "taxonId": 438076,
-      "iNaturalistName": "Brosimum utile",
-      "effort": [13, 5, 5, 8, 4, 3, 7, 2, 1, 0, 6, 8],
-      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
-      "flowering": {
-        "verdict": "too-few-records",
-        "records": 0
-      },
-      "fruiting": {
-        "verdict": "too-few-records",
-        "records": 1
-      }
-    },
     "matapalo": {
       "scientificName": "Ficus spp.",
       "taxonId": null
@@ -2842,22 +2826,6 @@
       }
     },
     "tamarindo": {
-      "scientificName": "Tamarindus indica",
-      "taxonId": 62844,
-      "iNaturalistName": "Tamarindus indica",
-      "effort": [10, 4, 7, 9, 4, 1, 4, 4, 3, 6, 5, 15],
-      "flowers": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
-      "fruits": [0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1],
-      "flowering": {
-        "verdict": "too-few-records",
-        "records": 2
-      },
-      "fruiting": {
-        "verdict": "too-few-records",
-        "records": 5
-      }
-    },
-    "tamarindo-dulce": {
       "scientificName": "Tamarindus indica",
       "taxonId": 62844,
       "iNaturalistName": "Tamarindus indica",

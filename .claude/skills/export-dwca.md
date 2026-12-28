@@ -80,7 +80,7 @@ dist/dwca/
   description.tsv       ← EN + ES short descriptions linked by taxonID
 ```
 
-For the current corpus (180 species):
+For the current corpus (178 species):
 
 - `taxon.tsv` — 180 rows
 - `vernacularname.tsv` — ~200 rows (some ES titles equal EN; deduped)
@@ -137,7 +137,7 @@ field-cardinality, and EML schema compliance.
 npm run content:export-dwca
 ls -1 dist/dwca/                         # 5 files
 head -2 dist/dwca/taxon.tsv              # spot-check header + row 1
-wc -l dist/dwca/taxon.tsv                # 181 (header + 180 species)
+wc -l dist/dwca/taxon.tsv                # 179 (header + 178 species)
 xmllint --noout dist/dwca/meta.xml       # XML well-formed (requires libxml2)
 xmllint --noout dist/dwca/eml.xml
 ```

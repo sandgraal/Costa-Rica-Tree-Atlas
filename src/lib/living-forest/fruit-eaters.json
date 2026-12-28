@@ -220,6 +220,12 @@
   "laurel": {
     "birds": "**Seeds**: Eaten by birds"
   },
+  "lechoso": {
+    "birds": "Toucans — Eat and disperse fruit",
+    "monkeys": "Spider monkeys — Major fruit consumers",
+    "bats": "Bats — Nocturnal fruit dispersers",
+    "mammals": "Agoutis — Cache fallen fruit"
+  },
   "lechoso-montanero": {
     "birds": "**Food source**: Fruits eaten by monkeys, bats, toucans, trogons, and other frugivores",
     "monkeys": "**Food source**: Fruits eaten by monkeys, bats, toucans, trogons, and other frugivores",
@@ -238,11 +244,6 @@
   },
   "manu": {
     "birds": "Primarily by large frugivorous birds — toucans, guans, bellbirds"
-  },
-  "mastate": {
-    "monkeys": "During fruiting season (May-Sept), watch for monkeys feeding in crown",
-    "bats": "**Bats**: Fruit bats disperse seeds at night",
-    "mammals": "**Other Mammals**: Kinkajous, coatis, peccaries feed on fallen fruits"
   },
   "matapalo": {
     "birds": "Yet despite this seemingly sinister behavior, strangler figs are among the **most important trees in tropical ecosystems**—their figs feed hundreds of species of birds,",
