@@ -4,17 +4,22 @@ import { rateLimit } from "@/lib/ratelimit";
 import { validateOrigin } from "@/lib/security/csrf";
 import { captureApiError } from "@/lib/error-tracking";
 import { normalizeLocale } from "@/lib/i18n";
+import { matchAtlasTree, type AtlasTree } from "@/lib/identify/match-atlas";
+import {
+  MAX_UPLOAD_BYTES,
+  UPLOAD_TYPES,
+  type IdentifyResponse,
+} from "@/lib/identify/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Flip to true once PLANTNET_API_KEY is set in .env.local and Vercel env vars.
+// On once PLANTNET_API_KEY is set. The page reads the same variable.
 const FEATURE_ENABLED = !!process.env.PLANTNET_API_KEY;
 
 const PLANTNET_API_URL = "https://my-api.plantnet.org/v2/identify/all";
 const MAX_RESULTS = 3;
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
-const VALID_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const UPSTREAM_TIMEOUT_MS = 20_000;
 
 interface PlantNetSpecies {
   scientificNameWithoutAuthor: string;
@@ -30,49 +35,6 @@ interface PlantNetResult {
 
 interface PlantNetResponse {
   results?: PlantNetResult[];
-  remainingIdentificationRequests?: number;
-}
-
-export interface IdentifyCandidate {
-  scientificName: string;
-  commonName: string | null;
-  family: string;
-  score: number;
-  // Matched atlas tree, if we have it
-  atlasSlug: string | null;
-  atlasTitle: string | null;
-  atlasUrl: string | null;
-}
-
-interface AtlasTree {
-  locale: string;
-  scientificName: string;
-  slug: string;
-  title: string;
-  url: string;
-}
-
-// Match a Pl@ntNet scientific name against the atlas tree DB.
-// Tries exact match first, then genus-level match as fallback.
-function matchAtlasTree(scientificNameRaw: string, locale: string) {
-  const name = scientificNameRaw.toLowerCase().trim();
-  const genus = name.split(" ")[0];
-  const trees = (allTrees as AtlasTree[]).filter((t) => t.locale === locale);
-
-  const exact = trees.find((t) => t.scientificName.toLowerCase() === name);
-  if (exact) return { slug: exact.slug, title: exact.title, url: exact.url };
-
-  const genusMatch = trees.find((t) =>
-    t.scientificName.toLowerCase().startsWith(genus + " ")
-  );
-  if (genusMatch)
-    return {
-      slug: genusMatch.slug,
-      title: genusMatch.title,
-      url: genusMatch.url,
-    };
-
-  return null;
 }
 
 export async function POST(request: NextRequest) {
@@ -118,17 +80,17 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Missing image file" }, { status: 400 });
   }
 
-  if (file.size > MAX_FILE_SIZE) {
+  if (file.size > MAX_UPLOAD_BYTES) {
     return NextResponse.json(
-      { error: "File too large. Maximum size is 10MB." },
+      { error: "File too large. Maximum size is 4MB." },
       { status: 400 }
     );
   }
 
-  if (!VALID_TYPES.includes(file.type)) {
+  if (!UPLOAD_TYPES.includes(file.type)) {
     return NextResponse.json(
       {
-        error: "Invalid file type. Please upload a JPEG, PNG, or WebP image.",
+        error: "Invalid file type. Please upload a JPEG or PNG image.",
       },
       { status: 400 }
     );
@@ -145,7 +107,27 @@ export async function POST(request: NextRequest) {
 
   let data: PlantNetResponse;
   try {
-    const res = await fetch(plantNetUrl, { method: "POST", body: upstream });
+    const res = await fetch(plantNetUrl, {
+      method: "POST",
+      body: upstream,
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
+
+    // Pl@ntNet answers 404 when it sees no plant in the photo. That is a
+    // result, not a failure.
+    if (res.status === 404) {
+      return NextResponse.json({ candidates: [] } satisfies IdentifyResponse);
+    }
+
+    if (res.status === 429) {
+      return NextResponse.json(
+        {
+          error: "The daily identification quota has been used up.",
+          code: "QUOTA_EXCEEDED",
+        },
+        { status: 503 }
+      );
+    }
 
     if (!res.ok) {
       const errorText = await res.text().catch(() => "Unknown error");
@@ -176,32 +158,22 @@ export async function POST(request: NextRequest) {
       {
         error: "Failed to connect to plant identification service.",
         code: "PLANTNET_NETWORK_ERROR",
-        details: message,
       },
       { status: 502 }
     );
   }
 
-  const candidates: IdentifyCandidate[] = (data.results ?? [])
-    .slice(0, MAX_RESULTS)
-    .map((r) => {
-      const atlas = matchAtlasTree(
-        r.species.scientificNameWithoutAuthor,
-        locale
-      );
-      return {
-        scientificName: r.species.scientificName,
-        commonName: r.species.commonNames?.[0] ?? null,
-        family: r.species.family.scientificNameWithoutAuthor,
-        score: Math.round(r.score * 100),
-        atlasSlug: atlas?.slug ?? null,
-        atlasTitle: atlas?.title ?? null,
-        atlasUrl: atlas?.url ?? null,
-      };
-    });
+  const candidates = (data.results ?? []).slice(0, MAX_RESULTS).map((r) => ({
+    scientificName: r.species.scientificName,
+    commonName: r.species.commonNames?.[0] ?? null,
+    family: r.species.family.scientificNameWithoutAuthor,
+    score: Math.round(r.score * 100),
+    atlas: matchAtlasTree(
+      r.species.scientificNameWithoutAuthor,
+      allTrees as AtlasTree[],
+      locale
+    ),
+  }));
 
-  return NextResponse.json({
-    candidates,
-    remainingRequests: data.remainingIdentificationRequests ?? null,
-  });
+  return NextResponse.json({ candidates } satisfies IdentifyResponse);
 }
