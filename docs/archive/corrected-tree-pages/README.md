@@ -7,6 +7,8 @@ south, and GBIF held no Costa Rican record on that date. The related palm record
 
 **Do not copy facts from these files without a source.**
 
+A corrected version, published briefly before the page came down, is in git history (PR 957).
+
 The statements about Bribri and Cabécar use name no source. They need human review under
 [the governance policy](../../INDIGENOUS_KNOWLEDGE_GOVERNANCE.md) before anyone publishes them again.
 
