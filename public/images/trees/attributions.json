@@ -109,7 +109,8 @@
           "id": 201619324,
           "attribution": "(c) Diego Lobo Montoya, some rights reserved (CC BY-NC)",
           "observationId": 119280616,
-          "category": "leaves"
+          "category": "leaves",
+          "license": "CC BY-NC"
         },
         {
           "id": 473805953,
@@ -937,13 +938,15 @@
           "id": 133896032,
           "attribution": "(c) María Eugenia Mendiola González, some rights reserved (CC BY-NC-SA)",
           "observationId": 81658988,
-          "category": "whole_tree"
+          "category": "whole_tree",
+          "license": "CC BY-NC-SA"
         },
         {
           "id": 153983682,
           "attribution": "(c) Sune Holt, some rights reserved (CC BY-NC)",
           "observationId": 92952462,
-          "category": "leaves"
+          "category": "leaves",
+          "license": "CC BY-NC"
         }
       ],
       "updatedAt": "2026-01-07T05:52:57.831Z"
@@ -1667,25 +1670,29 @@
           "id": 13803655,
           "attribution": "(c) Dan Johnson, some rights reserved (CC BY-NC)",
           "observationId": 10034484,
-          "category": "leaves"
+          "category": "leaves",
+          "license": "CC BY-NC"
         },
         {
           "id": 13803658,
           "attribution": "(c) Dan Johnson, some rights reserved (CC BY-NC)",
           "observationId": 10034484,
-          "category": "whole_tree"
+          "category": "whole_tree",
+          "license": "CC BY-NC"
         },
         {
           "id": 259355523,
           "attribution": "(c) laragartler, some rights reserved (CC BY-NC)",
           "observationId": 150412670,
-          "category": "leaves"
+          "category": "leaves",
+          "license": "CC BY-NC"
         },
         {
           "id": 259355528,
           "attribution": "(c) laragartler, some rights reserved (CC BY-NC)",
           "observationId": 150412670,
-          "category": "whole_tree"
+          "category": "whole_tree",
+          "license": "CC BY-NC"
         }
       ],
       "updatedAt": "2026-02-26T23:10:13.752Z"
@@ -1703,7 +1710,8 @@
           "id": 82234661,
           "attribution": "(c) Eduardo Chacón Madrigal, some rights reserved (CC BY)",
           "observationId": 51748310,
-          "category": "whole_tree"
+          "category": "whole_tree",
+          "license": "CC BY"
         },
         {
           "id": 127475521,
@@ -1988,8 +1996,8 @@
         },
         {
           "id": 459595326,
-          "attribution": "(c) David Rankin, some rights reserved (CC BY-NC)",
-          "license": "CC BY-NC",
+          "attribution": "(c) David Rankin, some rights reserved (CC BY)",
+          "license": "CC BY",
           "observationId": 256346927,
           "category": "leaves"
         },
@@ -2009,8 +2017,8 @@
         },
         {
           "id": 459595312,
-          "attribution": "(c) David Rankin, some rights reserved (CC BY-NC)",
-          "license": "CC BY-NC",
+          "attribution": "(c) David Rankin, some rights reserved (CC BY)",
+          "license": "CC BY",
           "observationId": 256346927,
           "category": "leaves"
         }
@@ -2549,13 +2557,15 @@
           "id": 181880993,
           "attribution": "(c) Carlos Venegas-Elizondo, some rights reserved (CC BY-NC)",
           "observationId": 108074516,
-          "category": "whole_tree"
+          "category": "whole_tree",
+          "license": "CC BY-NC"
         },
         {
           "id": 7062936,
           "attribution": "(c) Andy Jones, some rights reserved (CC BY-NC)",
           "observationId": 5701063,
-          "category": "leaves"
+          "category": "leaves",
+          "license": "CC BY-NC"
         },
         {
           "id": 309650436,
@@ -2783,8 +2793,8 @@
         },
         {
           "id": 168335512,
-          "attribution": "(c) avocat, some rights reserved (CC BY-NC)",
-          "license": "CC BY-NC",
+          "attribution": "(c) avocat, some rights reserved (CC BY)",
+          "license": "CC BY",
           "observationId": 100834400,
           "category": "whole_tree"
         },
@@ -3186,7 +3196,8 @@
           "id": 32640717,
           "attribution": "(c) Marvin López M., some rights reserved (CC BY-NC)",
           "observationId": 21118920,
-          "category": "leaves"
+          "category": "leaves",
+          "license": "CC BY-NC"
         },
         {
           "id": 461316354,
@@ -3350,7 +3361,7 @@
         },
         {
           "id": 230465849,
-          "attribution": "(c) Maryse Neukomm, some rights reserved (CC BY-NC)",
+          "attribution": "(c) Maryse, some rights reserved (CC BY-NC)",
           "license": "CC BY-NC",
           "observationId": 135147522,
           "category": "whole_tree"
@@ -3826,9 +3837,10 @@
         },
         {
           "id": 6479671,
-          "attribution": "(c) Kevin Keegan, some rights reserved (CC0)",
+          "attribution": "no rights reserved",
           "observationId": 5239360,
-          "category": "whole_tree"
+          "category": "whole_tree",
+          "license": "CC0"
         }
       ],
       "updatedAt": "2026-01-07T05:54:38.990Z"
@@ -4121,15 +4133,17 @@
         },
         {
           "id": 329441215,
-          "attribution": "(c) verneau, some rights reserved (CC BY-NC-ND)",
+          "attribution": "(c) Norbert VERNEAU, some rights reserved (CC BY-NC-ND)",
           "observationId": 188259106,
-          "category": "leaves"
+          "category": "leaves",
+          "license": "CC BY-NC-ND"
         },
         {
           "id": 514114594,
           "attribution": "(c) Lissette Bustos, some rights reserved (CC BY-NC)",
           "observationId": 286004450,
-          "category": "whole_tree"
+          "category": "whole_tree",
+          "license": "CC BY-NC"
         },
         {
           "id": 548712539,
@@ -4141,7 +4155,8 @@
           "id": 332500905,
           "attribution": "(c) Maël Lemaitre, some rights reserved (CC BY-NC)",
           "observationId": 189756566,
-          "category": "whole_tree"
+          "category": "whole_tree",
+          "license": "CC BY-NC"
         }
       ],
       "updatedAt": "2026-02-26T23:11:55.311Z"
@@ -4442,7 +4457,8 @@
           "id": 81041279,
           "attribution": "(c) Jacob Martin, some rights reserved (CC BY-NC)",
           "observationId": 51020328,
-          "category": "leaves"
+          "category": "leaves",
+          "license": "CC BY-NC"
         },
         {
           "id": 51654337,
@@ -4618,7 +4634,8 @@
           "id": 343618751,
           "attribution": "(c) grinnin, some rights reserved (CC BY-NC)",
           "observationId": 195337609,
-          "category": "whole_tree"
+          "category": "whole_tree",
+          "license": "CC BY-NC"
         },
         {
           "id": 343618976,
@@ -4649,47 +4666,11 @@
     }
   },
   "pochote": {
-    "attribution": "(c) NINA WENÓLI, some rights reserved (CC BY-NC)",
+    "attribution": "(c) veroalpizar, some rights reserved (CC BY-NC)",
     "downloadedAt": "2025-12-20T18:40:54.631Z",
-    "source": "https://www.inaturalist.org/observations/82201367",
+    "source": "https://www.inaturalist.org/observations/67775142",
     "gallery": {
-      "photos": [
-        {
-          "id": 29725105,
-          "attribution": "(c) Rich Hoyer, some rights reserved (CC BY-NC-SA)",
-          "license": "CC BY-NC-SA",
-          "observationId": 19332872,
-          "category": "whole_tree"
-        },
-        {
-          "id": 29725108,
-          "attribution": "(c) Rich Hoyer, some rights reserved (CC BY-NC-SA)",
-          "license": "CC BY-NC-SA",
-          "observationId": 19332872,
-          "category": "leaves"
-        },
-        {
-          "id": 112567266,
-          "attribution": "(c) Efraín Octavio Aguilar Pérez, some rights reserved (CC BY-NC)",
-          "license": "CC BY-NC",
-          "observationId": 69397699,
-          "category": "whole_tree"
-        },
-        {
-          "id": 29725098,
-          "attribution": "(c) Rich Hoyer, some rights reserved (CC BY-NC-SA)",
-          "license": "CC BY-NC-SA",
-          "observationId": 19332872,
-          "category": "leaves"
-        },
-        {
-          "id": 33114105,
-          "attribution": "(c) Carlos Domínguez-Rodríguez, some rights reserved (CC BY-NC)",
-          "license": "CC BY-NC",
-          "observationId": 21405409,
-          "category": "whole_tree"
-        }
-      ],
+      "photos": [],
       "updatedAt": "2026-07-05T14:44:09.590Z"
     }
   },
@@ -4942,13 +4923,15 @@
           "id": 44210822,
           "attribution": "(c) Riley Fortier, some rights reserved (CC BY-NC)",
           "observationId": 28364233,
-          "category": "leaves"
+          "category": "leaves",
+          "license": "CC BY-NC"
         },
         {
           "id": 83862619,
           "attribution": "(c) Jean Carlo Barrantes Rodríguez, some rights reserved (CC BY-NC)",
           "observationId": 52743267,
-          "category": "whole_tree"
+          "category": "whole_tree",
+          "license": "CC BY-NC"
         }
       ],
       "updatedAt": "2026-02-26T23:12:23.777Z"
@@ -5059,25 +5042,29 @@
           "id": 182196436,
           "attribution": "(c) Trevor Van Loon, some rights reserved (CC BY)",
           "observationId": 108238025,
-          "category": "leaves"
+          "category": "leaves",
+          "license": "CC BY"
         },
         {
           "id": 43681901,
           "attribution": "(c) Sam Kieschnick, some rights reserved (CC BY)",
           "observationId": 28039269,
-          "category": "habitat"
+          "category": "habitat",
+          "license": "CC BY"
         },
         {
           "id": 182196441,
           "attribution": "(c) Trevor Van Loon, some rights reserved (CC BY)",
           "observationId": 108238025,
-          "category": "whole_tree"
+          "category": "whole_tree",
+          "license": "CC BY"
         },
         {
           "id": 182196426,
           "attribution": "(c) Trevor Van Loon, some rights reserved (CC BY)",
           "observationId": 108238025,
-          "category": "leaves"
+          "category": "leaves",
+          "license": "CC BY"
         }
       ],
       "updatedAt": "2026-01-07T05:55:15.740Z"
@@ -5508,27 +5495,31 @@
       "photos": [
         {
           "id": 636764296,
-          "attribution": "(c) wild_aliss, some rights reserved (CC BY)",
+          "attribution": "(c) Vargas Alisson, some rights reserved (CC BY)",
           "observationId": 349094563,
-          "category": "leaves"
+          "category": "leaves",
+          "license": "CC BY"
         },
         {
           "id": 623442533,
-          "attribution": "(c) aandmg, some rights reserved (CC BY-NC)",
+          "attribution": "(c) Michelle Goerdel, some rights reserved (CC BY-NC)",
           "observationId": 342361795,
-          "category": "leaves"
+          "category": "leaves",
+          "license": "CC BY-NC"
         },
         {
           "id": 481871351,
-          "attribution": "(c) Joey Santore, some rights reserved (CC BY-NC)",
+          "attribution": "(c) Joey Santore, some rights reserved (CC BY)",
           "observationId": 268100718,
-          "category": "fruit"
+          "category": "fruit",
+          "license": "CC BY"
         },
         {
           "id": 623442728,
-          "attribution": "(c) aandmg, some rights reserved (CC BY-NC)",
+          "attribution": "(c) Michelle Goerdel, some rights reserved (CC BY-NC)",
           "observationId": 342361795,
-          "category": "fruit"
+          "category": "fruit",
+          "license": "CC BY-NC"
         },
         {
           "id": 688269813,
@@ -5626,9 +5617,10 @@
         },
         {
           "id": 90386367,
-          "attribution": "(c) Jake Rehage, no rights reserved (CC0)",
+          "attribution": "no rights reserved",
           "observationId": 56707380,
-          "category": "flowers"
+          "category": "flowers",
+          "license": "CC0"
         }
       ],
       "updatedAt": "2026-07-04T21:38:00.000Z"
@@ -5654,15 +5646,17 @@
         },
         {
           "id": 534677572,
-          "attribution": "(c) Joey Santore, some rights reserved (CC BY-NC)",
+          "attribution": "(c) Joey Santore, some rights reserved (CC BY)",
           "observationId": 296912848,
-          "category": "leaves"
+          "category": "leaves",
+          "license": "CC BY"
         },
         {
           "id": 534677780,
-          "attribution": "(c) Joey Santore, some rights reserved (CC BY-NC)",
+          "attribution": "(c) Joey Santore, some rights reserved (CC BY)",
           "observationId": 296912848,
-          "category": "fruit"
+          "category": "fruit",
+          "license": "CC BY"
         },
         {
           "id": 632279929,
