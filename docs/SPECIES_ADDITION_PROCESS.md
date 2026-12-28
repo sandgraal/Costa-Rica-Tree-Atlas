@@ -5,7 +5,7 @@
 
 ## Quick Reference
 
-- **Current Species Count:** 180 documented (360 bilingual documents)
+- **Current Species Count:** 178 documented (356 bilingual documents)
 - **Last Major Update:** 2026-02-12 (5 species added: Zorrillo, Contra, Achotillo, Guarumbo Hembra, Bambu Gigante)
 - **Previous Major Update:** 2026-02-12 (2 species added: Quina, Cedro Dulce)
 - **Previous Major Update:** 2026-02-10 (1 species added: Granadillo)

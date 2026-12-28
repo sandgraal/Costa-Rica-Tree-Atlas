@@ -14,7 +14,7 @@ A bilingual (English/Spanish) web application documenting the magnificent trees 
 ### Bilingual Content
 
 - Full English and Spanish support with locale-based routing
-- **180 tree species** with comprehensive bilingual profiles (360 documents)
+- **178 tree species** with comprehensive bilingual profiles (356 documents)
 - MDX content system for rich tree profiles with React components
 
 ### Education Tools

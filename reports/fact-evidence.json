@@ -93,6 +93,14 @@
     "fn-13006414": {
       "title": "Flora de Nicaragua: Schizolobium parahyba",
       "url": "https://web.archive.org/web/2014/http://www.tropicos.org/Name/13006414?projectid=7"
+    },
+    "osa-brosimum": {
+      "title": "Osa Arboretum: Brosimum utile (CR)",
+      "url": "https://osa-arboretum.org/plant/brosimum-utile/"
+    },
+    "crtrees-brosimum": {
+      "title": "Costa Rican Trees: Brosimum utile (CR)",
+      "url": "https://crtrees.org/species-accounts/brosimum-utile/"
     }
   },
   "species": {
@@ -241,6 +249,18 @@
         "status": "sourced",
         "value": ["march", "april", "may"],
         "sources": ["fn-13006414", "elti"]
+      }
+    },
+    "lechoso": {
+      "floweringSeason": {
+        "status": "sourced",
+        "value": ["november", "december"],
+        "sources": ["osa-brosimum", "crtrees-brosimum"]
+      },
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["december", "january", "february"],
+        "sources": ["osa-brosimum", "crtrees-brosimum"]
       }
     }
   }

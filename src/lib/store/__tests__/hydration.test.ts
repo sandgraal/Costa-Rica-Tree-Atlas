@@ -53,6 +53,16 @@ describe("store rehydration (real store)", () => {
     expect(persisted.state).not.toHaveProperty("_hydrated");
   });
 
+  it("moves saved trees to the page that replaced theirs", async () => {
+    seedStorage({
+      favorites: ["mastate", "lechoso"],
+      recentlyViewed: ["tamarindo-dulce"],
+    });
+    const useStore = await loadStore();
+    expect(useStore.getState().favorites).toEqual(["lechoso"]);
+    expect(useStore.getState().recentlyViewed).toEqual(["tamarindo"]);
+  });
+
   it("repairs a non-array favorites list", async () => {
     seedStorage({ favorites: "not-an-array", recentlyViewed: [] });
     const useStore = await loadStore();

@@ -1176,16 +1176,6 @@
         "sources": []
       }
     },
-    "mastate": {
-      "child": {
-        "verdict": "unknown",
-        "sources": []
-      },
-      "pet": {
-        "verdict": "unknown",
-        "sources": []
-      }
-    },
     "matapalo": {
       "child": {
         "verdict": "unknown",
@@ -1584,20 +1574,6 @@
       "child": {
         "verdict": "unknown",
         "sources": []
-      },
-      "pet": {
-        "verdict": "unknown",
-        "sources": []
-      }
-    },
-    "tamarindo-dulce": {
-      "child": {
-        "verdict": "no",
-        "sources": ["borkar-2024", "morton-tamarind"],
-        "note": {
-          "es": "Peligro de asfixia: cirujanos reportan cinco niños que aspiraron una semilla de tamarindo. Todos se recuperaron, pero dos necesitaron una abertura temporal en la tráquea.",
-          "en": "Choking hazard: surgeons report five children who inhaled a tamarind seed. All recovered, but two needed a temporary opening in the windpipe."
-        }
       },
       "pet": {
         "verdict": "unknown",
