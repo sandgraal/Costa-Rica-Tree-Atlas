@@ -113,6 +113,10 @@
     "morton-rambutan": {
       "title": "Morton 1987, Fruits of Warm Climates (Nephelium lappaceum)",
       "url": "https://web.archive.org/web/2015/https://hort.purdue.edu/newcrop/morton/rambutan.html"
+    },
+    "borkar-2024": {
+      "title": "Borkar et al. 2024, J. Indian Assoc. Pediatr. Surg. (Tamarindus indica)",
+      "url": "https://doi.org/10.4103/jiaps.jiaps_220_23"
     }
   },
   "species": {
@@ -1588,11 +1592,11 @@
     },
     "tamarindo-dulce": {
       "child": {
-        "verdict": "yes",
-        "sources": ["morton-tamarind"],
+        "verdict": "no",
+        "sources": ["borkar-2024", "morton-tamarind"],
         "note": {
-          "es": "La fuente describe que los niños comen la fruta madura. Vigile a los más pequeños: cualquier semilla puede atragantar.",
-          "en": "The source describes children eating the ripe fruit. Watch the smallest ones: any seed can choke."
+          "es": "Peligro de asfixia: cirujanos reportan cinco niños que aspiraron una semilla de tamarindo. Todos se recuperaron, pero dos necesitaron una abertura temporal en la tráquea.",
+          "en": "Choking hazard: surgeons report five children who inhaled a tamarind seed. All recovered, but two needed a temporary opening in the windpipe."
         }
       },
       "pet": {
@@ -1602,11 +1606,11 @@
     },
     "tamarindo": {
       "child": {
-        "verdict": "yes",
-        "sources": ["morton-tamarind"],
+        "verdict": "no",
+        "sources": ["borkar-2024", "morton-tamarind"],
         "note": {
-          "es": "La fuente describe que los niños comen la fruta madura. Vigile a los más pequeños: cualquier semilla puede atragantar.",
-          "en": "The source describes children eating the ripe fruit. Watch the smallest ones: any seed can choke."
+          "es": "Peligro de asfixia: cirujanos reportan cinco niños que aspiraron una semilla de tamarindo. Todos se recuperaron, pero dos necesitaron una abertura temporal en la tráquea.",
+          "en": "Choking hazard: surgeons report five children who inhaled a tamarind seed. All recovered, but two needed a temporary opening in the windpipe."
         }
       },
       "pet": {
