@@ -37,9 +37,12 @@ PubMed, by scientific name and some synonyms: once for trials and reviews in peo
 
 ## Wording left for a person to decide
 
-The text about Indigenous uses was not touched. `docs/INDIGENOUS_KNOWLEDGE_GOVERNANCE.md` asks for human review first. These lines need a decision:
+The text about Indigenous uses was not touched. `docs/INDIGENOUS_KNOWLEDGE_GOVERNANCE.md` asks for human review first.
 
-- `sardinillo`: "Scientific research has validated these uses" goes further than the one trial found, which tested a mixture.
+Decided by the maintainer on 2026-12-28: in `sardinillo`, "Scientific research has validated these uses" was replaced with what the one trial found, which tested a mixture. The sentence before it, about traditional use, is unchanged.
+
+These lines still need a decision:
+
 - `targua`: "uses that modern pharmacology has increasingly validated" rests mostly on another species.
 - `copey`: the fruit resin is described as a purgative. The ASPCA lists the fruit as toxic to pets, and we found no study in people.
 - `papaturro`: gives an amount of bark to boil, with no source.
