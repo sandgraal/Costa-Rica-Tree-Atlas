@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 /* eslint-disable security/detect-object-injection -- oral-history theme lookups use curated theme ids from content schema. */
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import * as contentlayerGenerated from "contentlayer/generated";
@@ -76,6 +77,9 @@ export default async function OralHistoriesPage({
       return a.title.localeCompare(b.title, locale);
     });
 
+  // An empty collection is a missing page, not a promise of stories to come.
+  if (entries.length === 0) notFound();
+
   const trees: Tree[] = allTrees.filter((tr: Tree) => tr.locale === locale);
 
   return (
@@ -96,93 +100,87 @@ export default async function OralHistoriesPage({
         <p className="text-lg text-muted-foreground">{t("subtitle")}</p>
       </header>
 
-      {entries.length === 0 ? (
-        <div className="text-center py-16">
-          <p className="text-muted-foreground text-lg">{t("noEntries")}</p>
-        </div>
-      ) : (
-        <div className="space-y-8">
-          {entries.map((entry: OralHistory) => {
-            const relatedTreeData = (entry.relatedTrees ?? [])
-              .map((slug: string) => trees.find((tr: Tree) => tr.slug === slug))
-              .filter((tr: Tree | undefined): tr is Tree => tr !== undefined);
+      <div className="space-y-8">
+        {entries.map((entry: OralHistory) => {
+          const relatedTreeData = (entry.relatedTrees ?? [])
+            .map((slug: string) => trees.find((tr: Tree) => tr.slug === slug))
+            .filter((tr: Tree | undefined): tr is Tree => tr !== undefined);
 
-            return (
-              <article
-                key={entry.slug}
-                className="bg-card border border-border rounded-xl p-6 hover:shadow-md transition-shadow"
-              >
-                <div className="flex flex-col gap-4">
-                  <div>
-                    <Link
-                      href={`/oral-histories/${entry.slug}`}
-                      className="text-xl font-semibold text-primary-dark dark:text-primary-light hover:underline"
-                    >
-                      {entry.title}
-                    </Link>
-                    <p className="text-muted-foreground mt-2">
-                      {entry.description}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                    <span>
-                      <strong>{t("narrator")}:</strong> {entry.narrator}
-                    </span>
-                    <span>
-                      <strong>{t("community")}:</strong> {entry.community}
-                    </span>
-                    {entry.region && (
-                      <span>
-                        <strong>{t("region")}:</strong> {entry.region}
-                      </span>
-                    )}
-                  </div>
-
-                  {entry.themes && entry.themes.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
-                      {entry.themes.map((theme: string) => (
-                        <span
-                          key={theme}
-                          className="px-2 py-1 bg-accent/10 text-accent-dark dark:text-accent rounded-full text-xs font-medium"
-                        >
-                          {THEME_LABEL_KEYS[theme]
-                            ? t(THEME_LABEL_KEYS[theme])
-                            : theme}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  {relatedTreeData.length > 0 && (
-                    <div className="flex flex-wrap gap-2 text-sm">
-                      <span className="text-muted-foreground font-medium">
-                        {t("relatedTrees")}:
-                      </span>
-                      {relatedTreeData.map((tree: Tree) => (
-                        <Link
-                          key={tree.slug}
-                          href={`/trees/${tree.slug}`}
-                          className="text-primary hover:underline"
-                        >
-                          {tree.title}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-
+          return (
+            <article
+              key={entry.slug}
+              className="bg-card border border-border rounded-xl p-6 hover:shadow-md transition-shadow"
+            >
+              <div className="flex flex-col gap-4">
+                <div>
                   <Link
                     href={`/oral-histories/${entry.slug}`}
-                    className="inline-flex items-center gap-1 text-primary font-medium hover:underline w-fit"
+                    className="text-xl font-semibold text-primary-dark dark:text-primary-light hover:underline"
                   >
-                    {t("readMore")} →
+                    {entry.title}
                   </Link>
+                  <p className="text-muted-foreground mt-2">
+                    {entry.description}
+                  </p>
                 </div>
-              </article>
-            );
-          })}
-        </div>
-      )}
+
+                <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+                  <span>
+                    <strong>{t("narrator")}:</strong> {entry.narrator}
+                  </span>
+                  <span>
+                    <strong>{t("community")}:</strong> {entry.community}
+                  </span>
+                  {entry.region && (
+                    <span>
+                      <strong>{t("region")}:</strong> {entry.region}
+                    </span>
+                  )}
+                </div>
+
+                {entry.themes && entry.themes.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {entry.themes.map((theme: string) => (
+                      <span
+                        key={theme}
+                        className="px-2 py-1 bg-accent/10 text-accent-dark dark:text-accent rounded-full text-xs font-medium"
+                      >
+                        {THEME_LABEL_KEYS[theme]
+                          ? t(THEME_LABEL_KEYS[theme])
+                          : theme}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {relatedTreeData.length > 0 && (
+                  <div className="flex flex-wrap gap-2 text-sm">
+                    <span className="text-muted-foreground font-medium">
+                      {t("relatedTrees")}:
+                    </span>
+                    {relatedTreeData.map((tree: Tree) => (
+                      <Link
+                        key={tree.slug}
+                        href={`/trees/${tree.slug}`}
+                        className="text-primary hover:underline"
+                      >
+                        {tree.title}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+
+                <Link
+                  href={`/oral-histories/${entry.slug}`}
+                  className="inline-flex items-center gap-1 text-primary font-medium hover:underline w-fit"
+                >
+                  {t("readMore")} →
+                </Link>
+              </div>
+            </article>
+          );
+        })}
+      </div>
     </div>
   );
 }

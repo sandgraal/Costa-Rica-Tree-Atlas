@@ -13,6 +13,8 @@ first for the project-level rules.
 - `oral-histories/en/` and `oral-histories/es/` — indigenous oral history
   entries. **Gated** by
   [../docs/INDIGENOUS_KNOWLEDGE_GOVERNANCE.md](../docs/INDIGENOUS_KNOWLEDGE_GOVERNANCE.md).
+  Currently empty: see
+  [../docs/archive/oral-histories/README.md](../docs/archive/oral-histories/README.md).
 
 ## Hard rules in this tree
 

@@ -38,7 +38,7 @@
  *   node scripts/update-implementation-metrics.mjs --check    (CI: no writes)
  */
 
-import { readFileSync, writeFileSync, readdirSync } from "fs";
+import { existsSync, readFileSync, writeFileSync, readdirSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 
@@ -64,6 +64,8 @@ const plan = readFileSync(PLAN_PATH, "utf-8");
 
 function countMdx(...segments) {
   const dir = join(ROOT, ...segments);
+  // Git drops empty directories, so a corpus with nothing published has none.
+  if (!existsSync(dir)) return 0;
   return readdirSync(dir).filter((f) => f.endsWith(".mdx")).length;
 }
 
