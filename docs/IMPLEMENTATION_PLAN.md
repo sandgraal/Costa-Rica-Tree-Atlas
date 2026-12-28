@@ -103,7 +103,7 @@ Bilingual documents: **356** species files across EN + ES.
 | Lane        | Title                                                                      |   Done |   Total |       % |
 | ----------- | -------------------------------------------------------------------------- | -----: | ------: | ------: |
 | L1          | Identity & Voice (Costa Rica first) 🟡 PARTIAL                             |      2 |       6 |     33% |
-| L2          | Authority Data 🟢 EFFECTIVELY DONE                                         |      5 |      10 |     50% |
+| L2          | Authority Data 🟢 EFFECTIVELY DONE                                         |      6 |      11 |     55% |
 | L3          | Depth: Prove What Is There 🔴 ACTIVE                                       |      3 |       7 |     43% |
 | L4          | Open Citizenship: Licensing, Dataset, DOI 🟢 NEARLY DONE                   |      7 |      10 |     70% |
 | L5          | Indigenous Knowledge & Language 🟡 GOVERNANCE READY, RELATIONSHIPS PENDING |      1 |       8 |     13% |
@@ -114,7 +114,7 @@ Bilingual documents: **356** species files across EN + ES.
 | L10         | Trust & Safety 🟢 CRITICAL ITEMS DONE, A11Y NEXT                           |      8 |      17 |     47% |
 | L11         | Performance & Search at Scale 🔴 NOT STARTED                               |      0 |       6 |      0% |
 | L12         | SEO / GEO & Discoverability 🟢 STRONG, ONE TYPE LEFT                       |      8 |      12 |     67% |
-| **Overall** |                                                                            | **48** | **110** | **44%** |
+| **Overall** |                                                                            | **49** | **111** | **44%** |
 
 <!-- AUTO-METRICS:END -->
 
