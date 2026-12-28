@@ -9,7 +9,7 @@
  * 4.0. The deposit archive is built by scripts/export-dwca.mjs.
  *
  * The corpus has grown since that deposit (175+ species and counting).
- * When a meaningful content milestone lands (e.g. Deep-250), re-run the
+ * When a meaningful content milestone lands (e.g. a full fact review), re-run the
  * export and push a new Zenodo version under the same concept DOI —
  * see Master Plan lane L4 ("auto-deposit on tagged releases", still
  * open). Swap DATASET_DOI here only if the concept DOI itself changes;

@@ -16,8 +16,8 @@ trees, built as a Next.js 16 + TypeScript + Tailwind 4 application with
 Contentlayer-managed MDX content and a Prisma + Supabase Postgres backing
 store for users, contributions, and admin workflows. The product is in the
 **Authority Atlas** phase per [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md):
-we are closing factual integrity, growing to 250 species at encyclopedic
-depth, and preparing a Darwin Core Archive for DOI publication.
+we are closing factual integrity, showing how each key fact is known, and
+preparing a Darwin Core Archive for DOI publication.
 
 The Costa Rica Tree Atlas is **Costa Rica first, world welcome**. Spanish is
 the home register. Indigenous-language content is on the near horizon and

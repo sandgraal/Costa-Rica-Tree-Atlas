@@ -187,6 +187,9 @@ export default async function SeasonalPage({
             {t("pageTitle")}
           </h1>
           <p className="text-muted-foreground">{t("pageDescription")}</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {t("monthsUnverified")}
+          </p>
         </div>
 
         <SeasonalCalendar

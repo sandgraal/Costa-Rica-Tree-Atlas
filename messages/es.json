@@ -770,6 +770,8 @@
     "description": "Descubre cuándo florecen y fructifican los árboles de Costa Rica durante el año. Planifica tus visitas a la naturaleza con nuestro calendario fenológico.",
     "pageTitle": "Calendario Estacional",
     "pageDescription": "Descubre cuándo están floreciendo y fructificando los árboles de Costa Rica durante el año. Incluye feriados y eventos ambientales.",
+    "monthsUnverified": "La mayoría de estos meses no se ha verificado. La página de cada árbol indica cuáles tienen fuente.",
+    "unverified": "sin verificar",
     "climateTitle": "Clima Tropical de Costa Rica",
     "climateDescription": "Costa Rica tiene dos estaciones principales que influyen en los patrones de floración y fructificación. La estación seca estimula la floración de muchas especies, mientras que la estación lluviosa apoya el desarrollo de frutos.",
     "drySeason": "Estación Seca (Verano)",
@@ -2581,5 +2583,20 @@
     "limitCoverage": "El atlas cubre una parte pequeña de los árboles del país. Un mes vacío puede ser un hueco del atlas y no del bosque. Consulte en un vivero de la zona antes de sembrar.",
     "planHelpUnproven": "{count, plural, one {Agregue esta especie} other {Agregue estas # especies}} y cada mes que pueda llegar a {goal} especies con frutos llegará. Podría existir un grupo más pequeño.",
     "short": "Siguen con menos de {goal} especies: {months}. El atlas conoce muy pocos árboles adecuados aquí para esa época."
+  },
+  "howWeKnow": {
+    "title": "Cómo lo sabemos",
+    "unverified": "Sin verificar",
+    "unverifiedNote": "Todavía no se les ha asignado una fuente ni una observación de campo.",
+    "seen": "visto por {name}, {date}",
+    "seenAt": "visto por {name} en {place}, {date}",
+    "facts": {
+      "nativeRegion": "Región nativa",
+      "maxHeight": "Altura máxima",
+      "elevation": "Elevación",
+      "uses": "Usos",
+      "floweringSeason": "Meses de floración",
+      "fruitingSeason": "Meses de fructificación"
+    }
   }
 }
