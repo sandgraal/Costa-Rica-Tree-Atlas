@@ -1,7 +1,7 @@
 # Missing Species — Expansion List
 
 **Last Updated:** 2026-07-04
-**Current Species Count:** 175 documented. No target: the 250-species goal
+**Current Species Count:** 174 documented. No target: the 250-species goal
 was dropped on 2026-12-28 (see [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md)
 lane L3). This list is a source of ideas, not a queue.
 **This rebuild:** ~68 unique, individually-verified candidates across the 8

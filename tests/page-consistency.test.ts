@@ -82,9 +82,6 @@ const SAME = [
   "propagationDifficulty",
 ];
 
-// Waiting for the pull request that combines this page with rambutan.
-const PENDING = new Set(["mamon-chino.floweringSeason"]);
-
 const STATUS_WORDS = {
   en: {
     CR: /critically endangered/i,
@@ -115,7 +112,6 @@ describe("Spanish and English pages give the same facts", () => {
     const en = read("en", slug).data;
     const es = read("es", slug).data;
     for (const field of SAME) {
-      if (PENDING.has(`${slug}.${field}`)) continue;
       expect(norm(es[field]), field).toEqual(norm(en[field]));
     }
     for (const field of ["maxHeight", "matureSize", "elevation"])

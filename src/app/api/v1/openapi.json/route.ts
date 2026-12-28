@@ -670,7 +670,7 @@ const SPEC = {
   tags: [
     {
       name: "Trees",
-      description: "Tree species data — 175 species documented in EN and ES",
+      description: "Tree species data — 174 species documented in EN and ES",
     },
     {
       name: "Comparisons",

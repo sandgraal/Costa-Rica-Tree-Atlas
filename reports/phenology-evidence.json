@@ -2237,22 +2237,6 @@
         "records": 0
       }
     },
-    "palma-cacho-de-venado": {
-      "scientificName": "Oenocarpus bataua",
-      "taxonId": 365688,
-      "iNaturalistName": "Oenocarpus bataua",
-      "effort": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      "flowering": {
-        "verdict": "too-few-records",
-        "records": 0
-      },
-      "fruiting": {
-        "verdict": "too-few-records",
-        "records": 0
-      }
-    },
     "palma-de-escoba": {
       "scientificName": "Cryosophila albida",
       "taxonId": 365074,

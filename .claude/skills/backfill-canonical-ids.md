@@ -12,7 +12,7 @@ description: |
 
 # Backfill canonical taxonomic IDs
 
-Master Plan v6.0 lane L2/L11. Brings all 175 species to a baseline
+Master Plan v6.0 lane L2/L11. Brings all 174 species to a baseline
 where every record carries `gbifTaxonKey`, `nameAuthority`,
 `iucnScope`, and `citesAppendix` — the minimum for the Authority
 Atlas posture.
@@ -69,7 +69,7 @@ Each run prints a summary:
 ```
 🌲 Canonical ID Backfill — DRY RUN
 
-Total species scanned:       175
+Total species scanned:       174
 Already complete (skipped):  24
 GBIF queries:                151
 GBIF failures:               0

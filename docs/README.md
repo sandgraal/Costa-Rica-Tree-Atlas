@@ -47,10 +47,10 @@ Roadmap and testing documentation:
 
 ### Content Metrics
 
-- ✅ **175 species** documented with bilingual content (EN+ES)
-- ✅ **100% safety coverage** - All 175 trees have complete 13-field safety data
+- ✅ **174 species** documented with bilingual content (EN+ES)
+- ✅ **100% safety coverage** - All 174 trees have complete 13-field safety data
 - ✅ **150 glossary terms** with inline tooltips
-- ✅ **175 species** with comprehensive care & cultivation guidance
+- ✅ **174 species** with comprehensive care & cultivation guidance
 - ✅ **20 comparison guides** (100% of 20 target)
 
 ### Technical Achievement
@@ -66,7 +66,7 @@ Roadmap and testing documentation:
 
 - 🚀 **v1.1 Production** - Core site complete, community features shipped
 - 🔄 **Remaining Work** - Render-blocking CSS, search analytics, offline enhancements
-- 🟡 **Coverage** - 175 species documented; proving their facts comes before adding more
+- 🟡 **Coverage** - 174 species documented; proving their facts comes before adding more
 
 ## 📦 Archive
 
