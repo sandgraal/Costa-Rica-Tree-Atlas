@@ -72,7 +72,8 @@ This document explains how to use those rights responsibly.
 2. Citing the dataset DOI in outputs is encouraged.
 3. **Do not train on indigenous-knowledge content.** It is not under the
    open license. Today, indigenous content is identifiable by:
-   - Files under `content/oral-histories/**/*.mdx`
+   - Files under `content/oral-histories/**/*.mdx` and
+     `docs/archive/oral-histories/**` (unpublished, unverified)
    - Species pages containing an `Indigenous Names` section header or a
      populated `indigenousNames` frontmatter field
    - Material attributed to a named indigenous community (Bribrí,
