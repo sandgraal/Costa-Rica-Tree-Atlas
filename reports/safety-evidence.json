@@ -1,0 +1,1682 @@
+{
+  "reviewedAt": "2026-12-27",
+  "scope": "Trees whose page said child safe or pet safe before the review. Pet means dogs and cats.",
+  "sources": {
+    "aspca-pachira": {
+      "title": "ASPCA: Money Tree (Pachira aquatica)",
+      "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/money-tree"
+    },
+    "aspca-clusia": {
+      "title": "ASPCA: Clusia Rosea",
+      "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/clusia-rosea"
+    },
+    "aspca-ficus": {
+      "title": "ASPCA: Weeping Fig (Ficus sp.)",
+      "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/weeping-fig"
+    },
+    "aspca-podocarpus": {
+      "title": "ASPCA: Buddhist Pine (Podocarpus macrophylla)",
+      "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/buddhist-pine"
+    },
+    "aspca-pitaya": {
+      "title": "ASPCA: Pitaya (Hylocereus undatus)",
+      "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/pitaya"
+    },
+    "declercq-2004": {
+      "title": "Declercq 2004, Veterinary Dermatology (Simarouba amara)",
+      "url": "https://doi.org/10.1111/j.1365-3164.2004.00377.x"
+    },
+    "carvalho-2013": {
+      "title": "Carvalho et al. 2013, Toxicon (Simarouba versicolor)",
+      "url": "https://doi.org/10.1016/j.toxicon.2012.12.021"
+    },
+    "buroni-2020": {
+      "title": "Buroni et al. 2020, Toxicon (Cupressus)",
+      "url": "https://doi.org/10.1016/j.toxicon.2020.04.104"
+    },
+    "witharana-2014": {
+      "title": "Witharana et al. 2014, Ceylon Medical Journal (Castilla elastica)",
+      "url": "https://doi.org/10.4038/cmj.v59i3.6568"
+    },
+    "xia-2020": {
+      "title": "Xia et al. 2020, Journal of International Medical Research (Swietenia macrophylla)",
+      "url": "https://doi.org/10.1177/0300060520917569"
+    },
+    "hansson-2005": {
+      "title": "Hansson et al. 2005, Journal of Ethnopharmacology (Ficus insipida)",
+      "url": "https://doi.org/10.1016/j.jep.2004.12.029"
+    },
+    "chua-2017": {
+      "title": "Chua et al. 2017, Clinical Toxicology (Averrhoa carambola)",
+      "url": "https://doi.org/10.1080/15563650.2017.1314490"
+    },
+    "yasawardene-2021": {
+      "title": "Yasawardene et al. 2021, Trans. R. Soc. Trop. Med. Hyg. (Averrhoa carambola)",
+      "url": "https://doi.org/10.1093/trstmh/trab026"
+    },
+    "barss-1984": {
+      "title": "Barss 1984, Journal of Trauma (Cocos nucifera)",
+      "url": "https://doi.org/10.1097/00005373-198411000-00012"
+    },
+    "teletica-2023": {
+      "title": "Teletica 2023, Hospital Nacional de Niños",
+      "url": "https://www.teletica.com/amp/nacional/desde-uvas-hasta-salchichas-estas-son-las-comidas-mas-peligrosas-para-los-ninos_329892"
+    },
+    "morton-guava": {
+      "title": "Morton 1987, Fruits of Warm Climates (Psidium guajava)",
+      "url": "https://web.archive.org/web/2015/https://hort.purdue.edu/newcrop/morton/guava.html"
+    },
+    "morton-feijoa": {
+      "title": "Morton 1987, Fruits of Warm Climates (Acca sellowiana)",
+      "url": "https://web.archive.org/web/2015/https://hort.purdue.edu/newcrop/morton/feijoa.html"
+    },
+    "morton-nance": {
+      "title": "Morton 1987, Fruits of Warm Climates (Byrsonima crassifolia)",
+      "url": "https://web.archive.org/web/2015/https://hort.purdue.edu/newcrop/morton/nance.html"
+    },
+    "morton-capulin": {
+      "title": "Morton 1987, Fruits of Warm Climates (Muntingia calabura)",
+      "url": "https://web.archive.org/web/2015/https://hort.purdue.edu/newcrop/morton/jamaica_cherry.html"
+    },
+    "morton-malay": {
+      "title": "Morton 1987, Fruits of Warm Climates (Syzygium malaccense)",
+      "url": "https://web.archive.org/web/2015/https://hort.purdue.edu/newcrop/morton/malay_apple.html"
+    },
+    "morton-tamarind": {
+      "title": "Morton 1987, Fruits of Warm Climates (Tamarindus indica)",
+      "url": "https://web.archive.org/web/2015/https://hort.purdue.edu/newcrop/morton/tamarind.html"
+    },
+    "morton-mamoncillo": {
+      "title": "Morton 1987, Fruits of Warm Climates (Melicoccus bijugatus)",
+      "url": "https://web.archive.org/web/2015/https://hort.purdue.edu/newcrop/morton/mamoncillo.html"
+    },
+    "morton-sapodilla": {
+      "title": "Morton 1987, Fruits of Warm Climates (Manilkara zapota)",
+      "url": "https://web.archive.org/web/2015/https://hort.purdue.edu/newcrop/morton/sapodilla.html"
+    },
+    "morton-sapote": {
+      "title": "Morton 1987, Fruits of Warm Climates (Pouteria sapota)",
+      "url": "https://web.archive.org/web/2015/https://hort.purdue.edu/newcrop/morton/sapote_ars.html"
+    },
+    "morton-roseapple": {
+      "title": "Morton 1987, Fruits of Warm Climates (Syzygium jambos)",
+      "url": "https://web.archive.org/web/2015/https://hort.purdue.edu/newcrop/morton/rose_apple.html"
+    },
+    "morton-breadfruit": {
+      "title": "Morton 1987, Fruits of Warm Climates (Artocarpus altilis)",
+      "url": "https://web.archive.org/web/2015/https://hort.purdue.edu/newcrop/morton/breadfruit.html"
+    },
+    "morton-mombin": {
+      "title": "Morton 1987, Fruits of Warm Climates (Spondias mombin)",
+      "url": "https://www.hort.purdue.edu/newcrop/morton/yellow_mombin_ars.html"
+    },
+    "morton-rambutan": {
+      "title": "Morton 1987, Fruits of Warm Climates (Nephelium lappaceum)",
+      "url": "https://web.archive.org/web/2015/https://hort.purdue.edu/newcrop/morton/rambutan.html"
+    }
+  },
+  "species": {
+    "acacia-mangium": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "aceituno": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "no",
+        "sources": ["declercq-2004"],
+        "note": {
+          "es": "Se sospecha que las virutas de esta madera, usadas como cama, intoxicaron a dos perros.",
+          "en": "Shavings of this wood, used as bedding, are suspected of poisoning two dogs."
+        }
+      }
+    },
+    "achotillo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "aguacate": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "aguacatillo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "ajo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "alcornoque": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "almendro": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "amarillon": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "araza": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "arrayan": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "balsa": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "balsamo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "bambu-gigante": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "botarrama": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "burio": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cacao": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cachimbo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "camibar": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cana-agria": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cana-india": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "canelo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "caoba": {
+      "child": {
+        "verdict": "no",
+        "sources": ["xia-2020"],
+        "note": {
+          "es": "Las semillas, tomadas como remedio, se han asociado con daño al hígado.",
+          "en": "The seeds, taken as a remedy, have been linked to liver injury."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "caobilla": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "capulin": {
+      "child": {
+        "verdict": "yes",
+        "sources": ["morton-capulin"],
+        "note": {
+          "es": "La fuente describe que los niños comen la fruta madura. Vigile a los más pequeños: cualquier semilla puede atragantar.",
+          "en": "The source describes children eating the ripe fruit. Watch the smallest ones: any seed can choke."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "carambola": {
+      "child": {
+        "verdict": "no",
+        "sources": ["chua-2017", "yasawardene-2021"],
+        "note": {
+          "es": "Puede causar daño a los riñones y convulsiones. El riesgo es mayor con enfermedad renal, pero hay casos con riñones antes sanos.",
+          "en": "It can cause kidney damage and seizures. The risk is higher with kidney disease, but there are cases with previously normal kidneys."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "carao": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "carboncillo": {
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cas": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cativo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cedro-amargo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cedro-dulce": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cedro-macho": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cedro-maria": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cedro-real": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "ceiba": {
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cerillo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "chancho-blanco": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "chicalaba": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "chilillo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "ciprecillo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": ["aspca-podocarpus"],
+        "note": {
+          "es": "Un pariente cercano, Podocarpus macrophylla, es tóxico para perros, gatos y caballos. No hallamos datos de esta especie.",
+          "en": "A close relative, Podocarpus macrophylla, is toxic to dogs, cats and horses. We found no data on this species."
+        }
+      }
+    },
+    "cipres": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": ["buroni-2020"],
+        "note": {
+          "es": "Otros cipreses han causado abortos en vacas que comieron sus hojas. No hallamos datos de esta especie.",
+          "en": "Other cypresses have caused abortions in cows that ate the needles. We found no data on this species."
+        }
+      }
+    },
+    "coco": {
+      "child": {
+        "verdict": "no",
+        "sources": ["barss-1984"],
+        "note": {
+          "es": "La caída de cocos ha causado heridas graves en la cabeza y muertes.",
+          "en": "Falling coconuts have caused severe head injuries and deaths."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cocobolo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "comenegro": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": ["declercq-2004", "carvalho-2013"],
+        "note": {
+          "es": "Dos parientes han enfermado animales: S. amara (dos perros, caso sospechoso) y S. versicolor (ganado).",
+          "en": "Two relatives have made animals ill: S. amara (two dogs, a suspected case) and S. versicolor (cattle)."
+        }
+      }
+    },
+    "copal": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "copey": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "no",
+        "sources": ["aspca-clusia"],
+        "note": {
+          "es": "Tóxico para perros, gatos y caballos. El fruto es la parte más tóxica.",
+          "en": "Toxic to dogs, cats and horses. The fruit is the most toxic part."
+        }
+      }
+    },
+    "corozo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cortez-blanco": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cortez-negro": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "corteza-amarilla": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "coyol": {
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cristobal": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "cristobalito": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "espavel": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "eucalipto": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "flamboyan": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "fruta-de-pan": {
+      "child": {
+        "verdict": "unknown",
+        "sources": ["morton-breadfruit"],
+        "note": {
+          "es": "La mayoría de las variedades son purgantes si se comen crudas.",
+          "en": "Most varieties act as a laxative if eaten raw."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "gallinazo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "gavilan": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "granadillo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "guaba-bejuco": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "guaba-machete": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "guaba": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "guachipelin": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "guacimo-colorado": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "guacimo-molenillo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "guacimo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "guanacaste": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "guapinol": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "guarumbo-hembra": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "guarumo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "guayaba-chilena": {
+      "child": {
+        "verdict": "yes",
+        "sources": ["morton-feijoa"],
+        "note": {
+          "es": "La fruta madura se come cruda. Vigile a los niños pequeños: cualquier semilla puede atragantar.",
+          "en": "The ripe fruit is eaten raw. Watch small children: any seed can choke."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "guayabo": {
+      "child": {
+        "verdict": "yes",
+        "sources": ["morton-guava"],
+        "note": {
+          "es": "La fruta madura se come cruda. Vigile a los niños pequeños: cualquier semilla puede atragantar.",
+          "en": "The ripe fruit is eaten raw. Watch small children: any seed can choke."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "guayacan-real": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "guitite": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "higueron": {
+      "child": {
+        "verdict": "no",
+        "sources": ["hansson-2005"],
+        "note": {
+          "es": "Tragar el látex ha causado intoxicaciones graves y muertes.",
+          "en": "Swallowing the latex has caused severe poisonings and deaths."
+        }
+      },
+      "pet": {
+        "verdict": "no",
+        "sources": ["aspca-ficus"],
+        "note": {
+          "es": "La ASPCA clasifica los Ficus como tóxicos para perros, gatos y caballos.",
+          "en": "The ASPCA lists Ficus as toxic to dogs, cats and horses."
+        }
+      }
+    },
+    "hoja-santa": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "hule": {
+      "child": {
+        "verdict": "no",
+        "sources": ["witharana-2014"],
+        "note": {
+          "es": "Hay un caso publicado de intoxicación que afectó el corazón de una persona adulta.",
+          "en": "There is a published poisoning case that affected an adult person’s heart."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "icaco": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "indio-desnudo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "ira-rosa": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "jacaranda": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "jicaro": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "jobo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": ["morton-mombin"],
+        "note": {
+          "es": "Los niños comen la fruta, pero la fuente también menciona molestias de garganta y disentería por exceso.",
+          "en": "Children eat the fruit, but the source also mentions throat trouble, and dysentery from eating too much."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "jocote": {
+      "child": {
+        "verdict": "no",
+        "sources": ["teletica-2023"],
+        "note": {
+          "es": "Peligro de asfixia: una pediatra del Hospital Nacional de Niños lo nombra entre las frutas de mayor riesgo.",
+          "en": "Choking hazard: a paediatrician at Costa Rica’s children’s hospital names it among the riskiest fruits."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "laurel-negro": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "laurel": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "lechoso-montanero": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "lechoso": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "lengua-de-vaca": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "madrono": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "magnolia": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "mamon-chino": {
+      "child": {
+        "verdict": "no",
+        "sources": ["teletica-2023", "morton-rambutan"],
+        "note": {
+          "es": "Peligro de asfixia: una pediatra del Hospital Nacional de Niños lo relaciona con muertes de niños. La semilla cruda tiene fama de venenosa.",
+          "en": "Choking hazard: a paediatrician at Costa Rica’s children’s hospital links it to child deaths. The raw seed is reputed to be poisonous."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "mamon": {
+      "child": {
+        "verdict": "no",
+        "sources": ["morton-mamoncillo"],
+        "note": {
+          "es": "Peligro de asfixia: la semilla resbalosa se ha atorado en la garganta de niños y ha causado muertes.",
+          "en": "Choking hazard: the slippery seed has lodged in children’s throats and caused deaths."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "mangle-blanco": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "mangle-botoncillo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "mangle-pinuela": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "mangle-rojo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "mango": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "manu": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "manzana-de-agua": {
+      "child": {
+        "verdict": "yes",
+        "sources": ["morton-malay"],
+        "note": {
+          "es": "La fruta madura se come cruda. Vigile a los niños pequeños: cualquier semilla puede atragantar.",
+          "en": "The ripe fruit is eaten raw. Watch small children: any seed can choke."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "mastate": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "matapalo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": ["hansson-2005"],
+        "note": {
+          "es": "El látex de un pariente, el higuerón, ha causado intoxicaciones graves al tragarlo.",
+          "en": "The latex of a relative, the higuerón, has caused severe poisonings when swallowed."
+        }
+      },
+      "pet": {
+        "verdict": "no",
+        "sources": ["aspca-ficus"],
+        "note": {
+          "es": "La ASPCA clasifica los Ficus como tóxicos para perros, gatos y caballos.",
+          "en": "The ASPCA lists Ficus as toxic to dogs, cats and horses."
+        }
+      }
+    },
+    "mayo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "melina": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "mora": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "muneco": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "nance": {
+      "child": {
+        "verdict": "yes",
+        "sources": ["morton-nance"],
+        "note": {
+          "es": "La fuente describe que los niños comen la fruta madura. Vigile a los más pequeños: cualquier semilla puede atragantar.",
+          "en": "The source describes children eating the ripe fruit. Watch the smallest ones: any seed can choke."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "nazareno": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "nispero": {
+      "child": {
+        "verdict": "no",
+        "sources": ["morton-sapodilla"],
+        "note": {
+          "es": "La semilla tiene un gancho que puede atorarse en la garganta, y comer más de seis causa dolor y vómito.",
+          "en": "The seed has a hook that can lodge in the throat, and eating more than six causes pain and vomiting."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "ojoche": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "orey": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "palma-cacho-de-venado": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "palma-de-escoba": {
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "palma-suita": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "palma-yolillo": {
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "palmera-real": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "panama": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "papaturro": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "papaya": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "peine-de-mico": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "pejibaye": {
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "pilon": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "pino-caribeno": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "pitahaya": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": ["aspca-pitaya"],
+        "note": {
+          "es": "Una pariente, Hylocereus undatus, no es tóxica para perros y gatos. No hallamos datos de esta especie.",
+          "en": "A relative, Hylocereus undatus, is non-toxic to dogs and cats. We found no data on this species."
+        }
+      }
+    },
+    "pochote-de-agua": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "yes",
+        "sources": ["aspca-pachira"],
+        "note": {
+          "es": "La ASPCA la clasifica como no tóxica para perros y gatos.",
+          "en": "The ASPCA lists it as non-toxic to dogs and cats."
+        }
+      }
+    },
+    "pochote": {
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "podocarpus-oleifolius": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": ["aspca-podocarpus"],
+        "note": {
+          "es": "Un pariente cercano, Podocarpus macrophylla, es tóxico para perros, gatos y caballos. No hallamos datos de esta especie.",
+          "en": "A close relative, Podocarpus macrophylla, is toxic to dogs, cats and horses. We found no data on this species."
+        }
+      }
+    },
+    "pomarrosa": {
+      "child": {
+        "verdict": "no",
+        "sources": ["morton-roseapple"],
+        "note": {
+          "es": "La pulpa se come, pero la fuente señala las semillas y las raíces como venenosas.",
+          "en": "The flesh is eaten, but the source reports the seeds and roots as poisonous."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "quebracho": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "quizarra": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "rambutan": {
+      "child": {
+        "verdict": "no",
+        "sources": ["teletica-2023", "morton-rambutan"],
+        "note": {
+          "es": "Peligro de asfixia: una pediatra del Hospital Nacional de Niños lo relaciona con muertes de niños. La semilla cruda tiene fama de venenosa.",
+          "en": "Choking hazard: a paediatrician at Costa Rica’s children’s hospital links it to child deaths. The raw seed is reputed to be poisonous."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "roble-corrugata": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "roble-de-altura": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "roble-encino": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "ron-ron": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "sangrillo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "sardinillo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "sigua": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "sota": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "sotacaballo": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "sura": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "tamarindo-dulce": {
+      "child": {
+        "verdict": "yes",
+        "sources": ["morton-tamarind"],
+        "note": {
+          "es": "La fuente describe que los niños comen la fruta madura. Vigile a los más pequeños: cualquier semilla puede atragantar.",
+          "en": "The source describes children eating the ripe fruit. Watch the smallest ones: any seed can choke."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "tamarindo": {
+      "child": {
+        "verdict": "yes",
+        "sources": ["morton-tamarind"],
+        "note": {
+          "es": "La fuente describe que los niños comen la fruta madura. Vigile a los más pequeños: cualquier semilla puede atragantar.",
+          "en": "The source describes children eating the ripe fruit. Watch the smallest ones: any seed can choke."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "targua": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "teca": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "tempisque": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "tirra": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "zapatero": {
+      "child": {
+        "verdict": "unknown",
+        "sources": []
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    },
+    "zapote": {
+      "child": {
+        "verdict": "no",
+        "sources": ["morton-sapote"],
+        "note": {
+          "es": "La savia irrita mucho los ojos y puede ampollar la piel.",
+          "en": "The sap is very irritating to the eyes and can blister the skin."
+        }
+      },
+      "pet": {
+        "verdict": "unknown",
+        "sources": []
+      }
+    }
+  }
+}
