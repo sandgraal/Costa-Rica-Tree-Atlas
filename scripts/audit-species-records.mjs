@@ -75,8 +75,9 @@ async function getJson(url) {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     } catch (error) {
-      if (attempt === 4) throw new Error(`${error.message} for ${url}`);
-      await new Promise((resolve) => setTimeout(resolve, 1500 * attempt));
+      if (attempt === 6) throw new Error(`${error.message} for ${url}`);
+      // GBIF answers 429 when asked too fast; wait 2, 4, 8, 16, then 32 seconds.
+      await new Promise((resolve) => setTimeout(resolve, 1000 * 2 ** attempt));
     }
   }
 }

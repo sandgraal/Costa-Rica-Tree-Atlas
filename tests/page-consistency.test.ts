@@ -146,6 +146,25 @@ describe("conservation status in the text matches the page data", () => {
 const STATUS_LINE =
   /^\| \*\*(conservation|conservation status|conservación|estado conservación|estado de conservación)\*\*/i;
 
+describe("threat tags match the conservation status", () => {
+  const TAGS: Record<string, string[]> = {
+    VU: ["vulnerable"],
+    EN: ["endangered"],
+    CR: ["endangered", "critically-endangered"],
+  };
+  const all = Object.values(TAGS).flat();
+  it.each(["en", "es"] as const)("%s", (locale) => {
+    const wrong = slugs.flatMap((slug) => {
+      const { tags = [], conservationStatus } = read(locale, slug).data;
+      const shown = tags.filter((t: string) => all.includes(t));
+      return shown.every((t: string) => TAGS[conservationStatus]?.includes(t))
+        ? []
+        : [`${slug}: ${shown} but ${conservationStatus}`];
+    });
+    expect(wrong).toEqual([]);
+  });
+});
+
 describe("comparison guides show the same status as the species pages", () => {
   const dir = path.join(process.cwd(), "content/comparisons");
   const files = fs.readdirSync(path.join(dir, "en"));
