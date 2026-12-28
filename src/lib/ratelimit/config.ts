@@ -5,12 +5,12 @@
 export const RATE_LIMITS = {
   /**
    * AI image identification endpoint
-   * Restricted due to external paid API usage (Plant.id)
+   * Restricted because Pl@ntNet allows 500 identifications a day in total
    */
   identify: {
     requests: 10,
     window: "1 h",
-    description: "AI image identification (uses external paid API)",
+    description: "AI image identification (shares a daily Pl@ntNet quota)",
   },
   /**
    * Species biodiversity data fetching from iNaturalist

@@ -2,15 +2,13 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@i18n/navigation";
+import IdentifyForm from "./IdentifyForm";
 
-// Feature temporarily disabled for security improvements
-const FEATURE_ENABLED = false;
-
-export default function IdentifyClient() {
+export default function IdentifyClient({ enabled }: { enabled: boolean }) {
   const t = useTranslations("identify");
 
-  // Show maintenance notice when feature is disabled
-  if (!FEATURE_ENABLED) {
+  // Without a Pl@ntNet key there is nothing to send photos to.
+  if (!enabled) {
     return (
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-3xl mx-auto">
@@ -69,8 +67,5 @@ export default function IdentifyClient() {
     );
   }
 
-  // Feature is disabled - return null as fallback
-  // When re-enabling, remove the FEATURE_ENABLED check above
-  // and implement the full identification UI here
-  return null;
+  return <IdentifyForm />;
 }
