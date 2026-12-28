@@ -39,6 +39,20 @@ describe("retired tree pages", () => {
     expect(config).toContain("...retiredTreeRedirects()");
   });
 
+  // Quick search reads the title and description, not the body or synonyms.
+  it.each([
+    ["Cedro Macho", "caobilla"],
+    ["Mastate", "lechoso"],
+    ["Mayo", "chancho-blanco"],
+    ["Rambut", "mamon-chino"],
+  ])("still finds %s in search", (name, slug) => {
+    for (const locale of ["en", "es"]) {
+      const text = readFileSync(page(locale, slug), "utf8");
+      const searched = text.match(/^(title|description): .*/gm)?.join() ?? "";
+      expect(searched, locale).toContain(name);
+    }
+  });
+
   it("keeps saved trees without repeats", () => {
     expect(followRetiredSlugs(["mastate", "ceiba", "lechoso"])).toEqual([
       "lechoso",
