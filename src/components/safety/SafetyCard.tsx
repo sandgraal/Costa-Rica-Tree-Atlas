@@ -1,4 +1,6 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getLocalizedText, normalizeLocale } from "@/lib/i18n";
+import { getFinding, getSources, toVerdict } from "@/lib/safety/evidence";
 import { SafetyBadge } from "./SafetyBadge";
 import { SafetyWarning } from "./SafetyWarning";
 import type { LightTree, ToxicityLevel, RiskLevel } from "@/types/tree";
@@ -71,6 +73,7 @@ function getAliasValue(
 
 export async function SafetyCard({ tree, className = "" }: SafetyCardProps) {
   const t = await getTranslations("safety");
+  const locale = normalizeLocale(await getLocale());
   const translate = (key: string) =>
     t.has(key as never) ? t(key as never) : null;
   const getSafetyValueLabel = (
@@ -113,6 +116,12 @@ export async function SafetyCard({ tree, className = "" }: SafetyCardProps) {
   if (!hasSafetyData) {
     return null;
   }
+
+  const audiences = (["child", "pet"] as const).map((audience) => ({
+    audience,
+    verdict: toVerdict(audience === "child" ? tree.childSafe : tree.petSafe),
+    finding: getFinding(tree.slug, audience),
+  }));
 
   return (
     <div
@@ -205,33 +214,37 @@ export async function SafetyCard({ tree, className = "" }: SafetyCardProps) {
 
       {/* Child and Pet Safety Indicators */}
       <div className="flex flex-wrap gap-4 mb-6 pb-6 border-b border-gray-200 dark:border-gray-800">
-        {tree.childSafe !== undefined && (
-          <div className="flex items-center gap-2">
+        {audiences.map(({ audience, verdict, finding }) => (
+          <div key={audience} className="flex items-start gap-2 max-w-sm">
             <span className="text-2xl" aria-hidden="true">
-              {tree.childSafe ? "✅" : "⚠️"}
+              {verdict === "yes" ? "✅" : verdict === "no" ? "⚠️" : "❔"}
             </span>
             <div>
-              <div className="text-sm font-medium">{t("childSafe")}</div>
-              <div className="text-xs text-gray-600 dark:text-gray-400">
-                {tree.childSafe ? t("yes") : t("no")}
+              <div className="text-sm font-medium">
+                {t(audience === "child" ? "childSafe" : "petSafe")}
               </div>
+              <div className="text-xs text-gray-600 dark:text-gray-400">
+                {t(verdict === "unknown" ? "notKnown" : verdict)}
+              </div>
+              {finding?.note && (
+                <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
+                  {getLocalizedText(finding.note, locale)}
+                </p>
+              )}
+              {getSources(finding).map((source) => (
+                <a
+                  key={source.url}
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 block text-xs text-primary underline"
+                >
+                  {source.title}
+                </a>
+              ))}
             </div>
           </div>
-        )}
-
-        {tree.petSafe !== undefined && (
-          <div className="flex items-center gap-2">
-            <span className="text-2xl" aria-hidden="true">
-              {tree.petSafe ? "✅" : "⚠️"}
-            </span>
-            <div>
-              <div className="text-sm font-medium">{t("petSafe")}</div>
-              <div className="text-xs text-gray-600 dark:text-gray-400">
-                {tree.petSafe ? t("yes") : t("no")}
-              </div>
-            </div>
-          </div>
-        )}
+        ))}
 
         {tree.requiresProfessionalCare && (
           <div className="flex items-center gap-2">
@@ -249,6 +262,12 @@ export async function SafetyCard({ tree, className = "" }: SafetyCardProps) {
           </div>
         )}
       </div>
+
+      {audiences.some(({ verdict }) => verdict === "unknown") && (
+        <p className="mb-6 p-3 rounded-lg bg-gray-50 dark:bg-gray-900 text-sm text-gray-700 dark:text-gray-300">
+          {t("notKnownExplained")}
+        </p>
+      )}
 
       {/* Detailed Information Sections */}
       <div className="space-y-4">

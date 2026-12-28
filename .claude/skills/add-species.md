@@ -72,8 +72,8 @@ toxicParts: [...]
 skinContactRisk: ...
 allergenRisk: ...
 structuralRisks: [...]
-childSafe: <true|false>
-petSafe: <true|false>
+childSafe: <true|false> # leave out if not known; true needs a source in reports/safety-evidence.json
+petSafe: <true|false> # same rule; pet means dogs and cats
 requiresProfessionalCare: <true|false>
 toxicityDetails: "..."
 skinContactDetails: "..."

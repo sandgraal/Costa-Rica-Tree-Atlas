@@ -8,7 +8,7 @@
 
 The Costa Rica Tree Atlas includes a comprehensive safety information system to prevent harm to users, children, pets, and property. This system addresses a critical gap in tree documentation by providing detailed warnings about toxic, hazardous, and dangerous tree species.
 
-**Current Coverage:** All 180 species in the atlas have toxicity fields in their frontmatter (100% coverage). Safety data is researched and documented in both English and Spanish.
+**Current Coverage:** All 180 species in the atlas have toxicity fields in their frontmatter (100% coverage). The child and pet flags were checked against sources on 2026-12-27; the other fields and notes mostly name no source and have not been checked.
 
 **Implementation Status:**
 
@@ -30,7 +30,7 @@ All tree profiles can now include the following safety information:
 - **Skin Contact Risk**: none → severe (for dermatitis, chemical burns)
 - **Allergen Risk**: none → high (for pollen and contact allergies)
 - **Structural Risks**: Physical hazards (falling-branches, sharp-spines, explosive-pods, aggressive-roots, brittle-wood, heavy-fruit)
-- **Boolean Flags**: childSafe, petSafe, requiresProfessionalCare
+- **Boolean Flags**: childSafe, petSafe, requiresProfessionalCare. Leave `childSafe` or `petSafe` out when it is not known: the page then says "Not known". `true` needs a source in [`reports/safety-evidence.json`](../reports/safety-evidence.json), and `tests/safety-evidence.test.ts` enforces it. See [SAFETY_EVIDENCE_REVIEW.md](SAFETY_EVIDENCE_REVIEW.md)
 - **Detail Fields**: Comprehensive text descriptions for toxicityDetails, skinContactDetails, allergenDetails, structuralRiskDetails, safetyNotes, wildlifeRisks
 
 ### UI Components
