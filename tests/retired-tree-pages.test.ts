@@ -12,9 +12,6 @@ import {
 const page = (locale: string, slug: string) =>
   path.join(process.cwd(), "content/trees", locale, `${slug}.mdx`);
 
-/** Same species, two pages: still to be combined. Remove a line, never add. */
-const STILL_DOUBLED = new Set(["Carapa guianensis", "Nephelium lappaceum"]);
-
 describe("retired tree pages", () => {
   it.each(Object.entries(RETIRED_TREE_SLUGS))(
     "%s is gone and %s stands in for it",
@@ -55,6 +52,20 @@ describe("retired tree pages", () => {
     expect(config).toContain("...retiredTreeRedirects()");
   });
 
+  // Quick search reads the title and description, not the body or synonyms.
+  it.each([
+    ["Cedro Macho", "caobilla"],
+    ["Mastate", "lechoso"],
+    ["Mayo", "chancho-blanco"],
+    ["Rambut", "mamon-chino"],
+  ])("still finds %s in search", (name, slug) => {
+    for (const locale of ["en", "es"]) {
+      const text = readFileSync(page(locale, slug), "utf8");
+      const searched = text.match(/^(title|description): .*/gm)?.join() ?? "";
+      expect(searched, locale).toContain(name);
+    }
+  });
+
   it("keeps saved trees without repeats", () => {
     expect(followRetiredSlugs(["mastate", "ceiba", "lechoso"])).toEqual([
       "lechoso",
@@ -70,9 +81,7 @@ describe("retired tree pages", () => {
         /^scientificName: "([^\s"]+ [^\s"]+)/m.exec(text)?.[1] ?? file;
       seen.set(name, [...(seen.get(name) ?? []), file]);
     }
-    const doubled = [...seen].filter(
-      ([name, files]) => files.length > 1 && !STILL_DOUBLED.has(name)
-    );
+    const doubled = [...seen].filter(([, files]) => files.length > 1);
     expect(doubled).toEqual([]);
   });
 });

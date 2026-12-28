@@ -68,7 +68,7 @@ export function matchAtlasTree(
   if (epithet) {
     // "Genus species var. x" belongs to the page for "Genus species".
     const binomial = `${genus} ${epithet}`;
-    // Some species have two pages (caobilla and cedro macho), so keep them all.
+    // Keep every page that lists this name; two may share a synonym.
     const species = localeTrees.filter(
       (tree) =>
         !isGenusPage(tree) &&

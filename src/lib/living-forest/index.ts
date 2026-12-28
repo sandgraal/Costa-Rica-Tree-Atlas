@@ -2,7 +2,7 @@
  * Copyright (c) 2024-present Costa Rica Tree Atlas contributors
  * SPDX-License-Identifier: MIT
  *
- * The living-forest engine: reads the atlas as one forest, not 178 pages.
+ * The living-forest engine: reads the atlas as one forest, not 174 pages.
  *
  * Pure functions, no React and no content imports, so every rule here can be
  * tested with a handful of made-up trees.

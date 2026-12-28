@@ -436,16 +436,6 @@
         "sources": []
       }
     },
-    "cedro-macho": {
-      "child": {
-        "verdict": "unknown",
-        "sources": []
-      },
-      "pet": {
-        "verdict": "unknown",
-        "sources": []
-      }
-    },
     "cedro-maria": {
       "child": {
         "verdict": "unknown",
@@ -1194,16 +1184,6 @@
         }
       }
     },
-    "mayo": {
-      "child": {
-        "verdict": "unknown",
-        "sources": []
-      },
-      "pet": {
-        "verdict": "unknown",
-        "sources": []
-      }
-    },
     "melina": {
       "child": {
         "verdict": "unknown",
@@ -1462,20 +1442,6 @@
       "child": {
         "verdict": "unknown",
         "sources": []
-      },
-      "pet": {
-        "verdict": "unknown",
-        "sources": []
-      }
-    },
-    "rambutan": {
-      "child": {
-        "verdict": "no",
-        "sources": ["teletica-2023", "morton-rambutan"],
-        "note": {
-          "es": "Peligro de asfixia: una pediatra del Hospital Nacional de Niños lo relaciona con muertes de niños. La semilla cruda tiene fama de venenosa.",
-          "en": "Choking hazard: a paediatrician at Costa Rica’s children’s hospital links it to child deaths. The raw seed is reputed to be poisonous."
-        }
       },
       "pet": {
         "verdict": "unknown",

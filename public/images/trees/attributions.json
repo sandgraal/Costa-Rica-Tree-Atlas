@@ -1092,53 +1092,6 @@
       "updatedAt": "2026-07-05T14:40:12.071Z"
     }
   },
-  "cedro-macho": {
-    "attribution": "(c) Lena Struwe, some rights reserved (CC BY-SA)",
-    "source": "https://www.inaturalist.org/observations/9819015",
-    "downloadedAt": "2026-12-28T19:45:00.000Z",
-    "license": "CC BY-SA",
-    "photoId": 13439560,
-    "gallery": {
-      "photos": [
-        {
-          "id": 181561139,
-          "attribution": "(c) Pedro Blanco, some rights reserved (CC BY-NC)",
-          "license": "CC BY-NC",
-          "observationId": 107899144,
-          "category": "whole_tree"
-        },
-        {
-          "id": 469783900,
-          "attribution": "(c) Finca Dinámica, some rights reserved (CC BY-NC-ND)",
-          "license": "CC BY-NC-ND",
-          "observationId": 261487651,
-          "category": "leaves"
-        },
-        {
-          "id": 575035731,
-          "attribution": "(c) danielschaber, some rights reserved (CC BY-NC)",
-          "license": "CC BY-NC",
-          "observationId": 318184968,
-          "category": "whole_tree"
-        },
-        {
-          "id": 469783923,
-          "attribution": "(c) Finca Dinámica, some rights reserved (CC BY-NC-ND)",
-          "license": "CC BY-NC-ND",
-          "observationId": 261487651,
-          "category": "leaves"
-        },
-        {
-          "id": 469783882,
-          "attribution": "(c) Finca Dinámica, some rights reserved (CC BY-NC-ND)",
-          "license": "CC BY-NC-ND",
-          "observationId": 261487651,
-          "category": "whole_tree"
-        }
-      ],
-      "updatedAt": "2026-07-05T14:40:14.447Z"
-    }
-  },
   "cedro-maria": {
     "attribution": "(c) Pedro Blanco, some rights reserved (CC BY-NC)",
     "source": "https://www.inaturalist.org/observations/196702644",
@@ -3462,6 +3415,34 @@
           "license": "CC BY",
           "observationId": 185372401,
           "category": "leaves"
+        },
+        {
+          "id": 278589206,
+          "attribution": "(c) zicky, some rights reserved (CC BY-NC)",
+          "license": "CC BY-NC",
+          "observationId": 161183743,
+          "category": "fruit"
+        },
+        {
+          "id": 3438263,
+          "attribution": "(c) Akshath Umesh, some rights reserved (CC BY-NC)",
+          "license": "CC BY-NC",
+          "observationId": 2990157,
+          "category": "whole_tree"
+        },
+        {
+          "id": 27342760,
+          "attribution": "(c) Ong Jyh Seng, some rights reserved (CC BY-SA)",
+          "license": "CC BY-SA",
+          "observationId": 17902427,
+          "category": "fruit"
+        },
+        {
+          "id": 383817833,
+          "attribution": "(c) Pandu Ilmi Prastyanto, some rights reserved (CC BY-NC)",
+          "license": "CC BY-NC",
+          "observationId": 216992298,
+          "category": "leaves"
         }
       ],
       "updatedAt": "2026-07-05T14:42:58.081Z"
@@ -3797,53 +3778,6 @@
         }
       ],
       "updatedAt": "2026-01-07T05:54:38.990Z"
-    }
-  },
-  "mayo": {
-    "attribution": "(c) wherenextnyc, some rights reserved (CC BY-NC)",
-    "source": "https://www.inaturalist.org/observations/36655332",
-    "downloadedAt": "2026-01-15T21:24:32.865Z",
-    "votes": 1,
-    "photoId": 57971247,
-    "gallery": {
-      "photos": [
-        {
-          "id": 57971247,
-          "attribution": "(c) wherenextnyc, some rights reserved (CC BY-NC)",
-          "license": "CC BY-NC",
-          "observationId": 36655332,
-          "category": "whole_tree"
-        },
-        {
-          "id": 57971268,
-          "attribution": "(c) wherenextnyc, some rights reserved (CC BY-NC)",
-          "license": "CC BY-NC",
-          "observationId": 36655332,
-          "category": "leaves"
-        },
-        {
-          "id": 591388759,
-          "attribution": "(c) Seymore Gulls, some rights reserved (CC BY-NC)",
-          "license": "CC BY-NC",
-          "observationId": 326524570,
-          "category": "whole_tree"
-        },
-        {
-          "id": 57971282,
-          "attribution": "(c) wherenextnyc, some rights reserved (CC BY-NC)",
-          "license": "CC BY-NC",
-          "observationId": 36655332,
-          "category": "leaves"
-        },
-        {
-          "id": 445468176,
-          "attribution": "(c) Maynor Carranza, some rights reserved (CC BY-NC)",
-          "license": "CC BY-NC",
-          "observationId": 249225583,
-          "category": "whole_tree"
-        }
-      ],
-      "updatedAt": "2026-07-05T14:43:20.047Z"
     }
   },
   "melina": {
@@ -4843,48 +4777,6 @@
         }
       ],
       "updatedAt": "2026-02-26T23:12:23.777Z"
-    }
-  },
-  "rambutan": {
-    "attribution": "(c) Eric Watts, some rights reserved (CC BY)",
-    "source": "https://www.inaturalist.org/observations/185372401",
-    "downloadedAt": "2026-01-20T02:01:24.674Z",
-    "votes": 0,
-    "photoId": 323741486,
-    "gallery": {
-      "photos": [
-        {
-          "id": 323741486,
-          "attribution": "(c) Eric Watts, some rights reserved (CC BY)",
-          "observationId": 185372401,
-          "category": "whole_tree"
-        },
-        {
-          "id": 323741502,
-          "attribution": "(c) Eric Watts, some rights reserved (CC BY)",
-          "observationId": 185372401,
-          "category": "leaves"
-        },
-        {
-          "id": 11723349,
-          "attribution": "(c) Sabrina, some rights reserved (CC BY-NC)",
-          "observationId": 8735998,
-          "category": "fruit"
-        },
-        {
-          "id": 451941221,
-          "attribution": "(c) Fabrício Mil Homens Riella, some rights reserved (CC BY)",
-          "observationId": 252460365,
-          "category": "whole_tree"
-        },
-        {
-          "id": 323741518,
-          "attribution": "(c) Eric Watts, some rights reserved (CC BY)",
-          "observationId": 185372401,
-          "category": "leaves"
-        }
-      ],
-      "updatedAt": "2026-02-01T04:08:28.245Z"
     }
   },
   "roble-de-sabana": {

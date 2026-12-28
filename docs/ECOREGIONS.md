@@ -14,7 +14,7 @@ Each ecoregion section has three parts:
    of established Costa Rican biogeography (Holdridge life-zone system,
    which originated in Costa Rica and is the standard reference).
 2. **Current coverage** — an _approximate_ count of how many of the current
-   178 species touch this ecoregion, computed from the `distribution`
+   174 species touch this ecoregion, computed from the `distribution`
    (province list) and `elevation` frontmatter fields already in each
    tree's MDX. **This is a heuristic, not a rigorous classification** — a
    species tagged `puntarenas` could be a Central Pacific lowland tree or
@@ -34,7 +34,7 @@ Each ecoregion section has three parts:
 (roughly December–April), Holdridge Tropical Dry Forest life zone.
 Deciduous canopy in dry season is the defining visual signature.
 
-**Current coverage:** 104 of 178 species (58%) list `guanacaste` in their
+**Current coverage:** 129 of 174 species (74%) list `guanacaste` in their
 `distribution` field — but most of these are broad-range species that also
 occur elsewhere, not dry-forest specialists. This is the weakest signal in
 the dataset; a real dry-forest-endemic count would be much smaller.
@@ -62,11 +62,11 @@ for full verification notes per candidate.
 year-round rainfall with no pronounced dry season, Holdridge Tropical Wet
 Forest / Premontane Wet Forest transition.
 
-**Current coverage:** 154 of 178 species (87%) list `limon` and/or reach no
+**Current coverage:** 154 of 174 species (89%) list `limon` and/or reach no
 higher than ~1200m — again a broad heuristic, not a precise count of
 Caribbean-lowland specialists.
 
-**Curation priority: MEDIUM.** Well-represented among the existing 178
+**Curation priority: MEDIUM.** Well-represented among the existing 174
 (this is historically the best-studied region), but see the
 research-agent findings folded into `MISSING_SPECIES_LIST.md` for specific
 gap candidates once that research completes.
@@ -77,7 +77,7 @@ gap candidates once that research completes.
 Quepos/Manuel Antonio, extending toward the Osa Peninsula's wetter
 transition), Holdridge Tropical Moist/Wet Forest.
 
-**Current coverage:** 169 of 178 species (95%) list `puntarenas` and/or
+**Current coverage:** 169 of 174 species (97%) list `puntarenas` and/or
 reach no higher than ~1200m — the highest raw touch-count of any region,
 but `puntarenas` is Costa Rica's largest and most ecologically varied
 province (it spans dry-forest-adjacent zones near the Nicoya Gulf all the
@@ -93,7 +93,7 @@ the research pass's specific candidates, not this province-level count.
 Talamanca mountain ranges — the transition zone between lowland forest and
 true cloud/montane forest.
 
-**Current coverage:** 148 of 178 species (83%) have an elevation range
+**Current coverage:** 145 of 174 species (83%) have an elevation range
 overlapping 700–1500m. This is the _least_ useful count in this document —
 almost every species with a broad elevation tolerance touches this band by
 definition, since it sits in the middle of Costa Rica's elevation range.
@@ -162,7 +162,7 @@ here rather than deciding unilaterally.
 extremely high epiphyte load. Costa Rica's most internationally
 recognized forest type (Monteverde Cloud Forest Reserve).
 
-**Current coverage:** 84 of 178 species (47%) have an elevation range
+**Current coverage:** 58 of 174 species (33%) have an elevation range
 overlapping 1200–2000m.
 
 **Curation priority: MEDIUM-HIGH.** Better represented than montane oak

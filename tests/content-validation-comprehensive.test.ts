@@ -1094,7 +1094,7 @@ describe("Cross-Content Integrity", () => {
     ).length;
 
     // These minimums match the documented counts from IMPLEMENTATION_PLAN.md
-    expect(enTrees).toBeGreaterThanOrEqual(175);
+    expect(enTrees).toBeGreaterThanOrEqual(174);
     expect(enGlossary).toBeGreaterThanOrEqual(150);
     expect(enComparisons).toBeGreaterThanOrEqual(20);
   });
