@@ -30,6 +30,18 @@ const TREES = path.join(ROOT, "content/trees/en");
 const API = "https://api.gbif.org/v1";
 // World Checklist of Vascular Plants (Royal Botanic Gardens, Kew), on GBIF.
 const WCVP = "f382f0ce-323a-4091-bb9f-add557f3a9a2";
+// The IUCN Red List of Threatened Species, on GBIF.
+const RED_LIST = "19491596-35ae-4a91-9a98-85cf505f1bd3";
+const RED_LIST_CODES = {
+  LEAST_CONCERN: "LC",
+  NEAR_THREATENED: "NT",
+  VULNERABLE: "VU",
+  ENDANGERED: "EN",
+  CRITICALLY_ENDANGERED: "CR",
+  DATA_DEFICIENT: "DD",
+  EXTINCT_IN_THE_WILD: "EW",
+  EXTINCT: "EX",
+};
 const PROVINCES = {
   "CRI.1_1": "alajuela",
   "CRI.2_1": "cartago",
@@ -84,23 +96,61 @@ const countRecords = async (key, query) =>
     )
   ).count;
 
-async function kewOrigin(name) {
-  const found = await getJson(
-    `${API}/species?datasetKey=${WCVP}&name=${encodeURIComponent(name)}`
-  );
-  for (const usage of found?.results ?? []) {
-    const key = usage.acceptedKey ?? usage.key;
-    const areas = await getJson(
-      `${API}/species/${key}/distributions?limit=1000`
+async function kewOrigin(names) {
+  let listedElsewhere = false;
+  for (const name of names) {
+    const found = await getJson(
+      `${API}/species?datasetKey=${WCVP}&name=${encodeURIComponent(name)}`
     );
-    const here = (areas?.results ?? []).filter(
-      (a) => a.locationId === "TDWG:COS" || a.locality === "Costa Rica"
-    );
-    if (here.length)
-      return here.map((a) => a.establishmentMeans ?? "NATIVE").join("/");
-    if (areas?.results?.length) return "NOT LISTED";
+    for (const usage of found?.results ?? []) {
+      const areas = await getJson(
+        `${API}/species/${usage.acceptedKey ?? usage.key}/distributions?limit=1000`
+      );
+      const here = (areas?.results ?? []).filter(
+        (a) =>
+          /TDWG:COS$/i.test(a.locationId ?? "") || a.locality === "Costa Rica"
+      );
+      if (here.length)
+        return here.map((a) => a.establishmentMeans ?? "NATIVE").join("/");
+      if (areas?.results?.length) listedElsewhere = true;
+    }
   }
-  return null;
+  return listedElsewhere ? "NOT LISTED" : null;
+}
+
+/**
+ * GBIF loses the Red List category when it files a species under another name,
+ * so fall back to the Red List's own entry for the name on the page.
+ */
+async function redListCategory(key, names) {
+  const direct = await getJson(`${API}/species/${key}/iucnRedListCategory`);
+  if (direct?.code && direct.code !== "NE") return direct.code;
+  for (const name of names) {
+    const found = await getJson(
+      `${API}/species?datasetKey=${RED_LIST}&name=${encodeURIComponent(name)}`
+    );
+    for (const usage of found?.results ?? []) {
+      const areas = await getJson(
+        `${API}/species/${usage.acceptedKey ?? usage.key}/distributions?limit=100`
+      );
+      const status = areas?.results?.find((a) => a.threatStatus)?.threatStatus;
+      if (status) return RED_LIST_CODES[status] ?? status;
+    }
+  }
+  return "NE";
+}
+
+/** Where the records sit, to the nearest 100 m, so a page can be corrected. */
+async function elevationSpread(key, total) {
+  const counts = [];
+  for (let m = 0; m < 4000; m += 100)
+    counts.push(await countRecords(key, `elevation=${m},${m + 99.9}`));
+  const at = (share) => {
+    let seen = 0;
+    const i = counts.findIndex((n) => (seen += n) >= share * total);
+    return (i < 0 ? counts.length : i) * 100;
+  };
+  return { low: at(0.025), high: at(0.975) + 100 };
 }
 
 async function checkSpecies(slug) {
@@ -112,9 +162,22 @@ async function checkSpecies(slug) {
   const flag = (type, page, source) =>
     row.findings.push({ type, page: page ?? null, source });
 
-  const match = await getJson(
+  let match = await getJson(
     `${API}/species/match?kingdom=Plantae&name=${encodeURIComponent(name)}`
   );
+  // Some names exist twice in GBIF, which then matches neither. The key on the
+  // page says which one is meant.
+  if (!match?.speciesKey && data.gbifTaxonKey) {
+    const stored = await getJson(`${API}/species/${data.gbifTaxonKey}`);
+    if (stored?.rank === "SPECIES")
+      match = {
+        ...stored,
+        usageKey: stored.key,
+        acceptedUsageKey: stored.acceptedKey,
+        matchType: "EXACT",
+        synonym: Boolean(stored.synonym),
+      };
+  }
   if (!match || match.matchType === "NONE" || !match.speciesKey) {
     flag("name_not_found", name, match?.scientificName ?? null);
     return row;
@@ -123,9 +186,11 @@ async function checkSpecies(slug) {
   row.gbifKey = key;
   if (match.matchType !== "EXACT")
     flag("name_spelling", name, match.scientificName);
+  const names = [name, ...(data.synonyms ?? [])];
   if (match.synonym) {
     const accepted = await getJson(`${API}/species/${key}`);
     flag("name_is_synonym", name, accepted?.scientificName);
+    if (accepted?.canonicalName) names.push(accepted.canonicalName);
   }
   if (
     data.gbifTaxonKey &&
@@ -141,18 +206,13 @@ async function checkSpecies(slug) {
   if (!String(data.family).startsWith(match.family))
     flag("family", data.family, match.family);
 
-  const redList = await getJson(`${API}/species/${key}/iucnRedListCategory`);
-  row.redList = redList?.code ?? null;
-  if ((redList?.code ?? "NE") !== data.conservationStatus)
-    flag(
-      "conservation_status",
-      data.conservationStatus,
-      redList?.code ?? "NE (none in GBIF)"
-    );
+  row.redList = await redListCategory(key, names);
+  if (row.redList !== data.conservationStatus)
+    flag("conservation_status", data.conservationStatus, row.redList);
 
   const tags = data.tags ?? [];
   const pageOrigin = tags.includes("native") || tags.includes("nativo");
-  row.origin = await kewOrigin(name);
+  row.origin = await kewOrigin(names);
   if (row.origin) {
     const kewNative = row.origin.includes("NATIVE");
     if (pageOrigin !== kewNative)
@@ -191,18 +251,17 @@ async function checkSpecies(slug) {
     );
     const below =
       range[0] > ELEVATION_SLACK_M
-        ? await countRecords(
-            key,
-            `elevation=0,${range[0] - ELEVATION_SLACK_M}`
-          )
+        ? await countRecords(key, `elevation=0,${range[0] - ELEVATION_SLACK_M}`)
         : 0;
     row.elevation = { page: data.elevation, total, above, below };
-    if (total >= 10 && (above + below) / total > 0.1)
+    if (total >= 10 && (above + below) / total > 0.1) {
+      const spread = await elevationSpread(key, total);
       flag(
         "elevation",
         data.elevation,
-        `${above} of ${total} records higher, ${below} lower`
+        `${above} of ${total} records higher, ${below} lower; 95 in 100 lie between ${spread.low} and ${spread.high} m`
       );
+    }
   }
   return row;
 }
@@ -218,7 +277,7 @@ async function main() {
   const queue = [...slugs];
   await Promise.all(
     Array.from({ length: 4 }, async () => {
-      for (let slug; (slug = queue.shift()); ) {
+      for (let slug; (slug = queue.shift());) {
         try {
           rows.push(await checkSpecies(slug));
         } catch (error) {

@@ -139,6 +139,7 @@ Each lane has a status, a one-sentence "why now," and concrete deliverables. Lan
 
 - [x] Schema extension landed (`contentlayer.config.ts`) with POWO/WFO/IPNI/GBIF/IUCN/CITES/SINAC fields (2026-05-15)
 - [x] All P1-high IUCN mismatches closed (#748, 2026-05-16)
+- [x] **Every species compared with public records** (2026-12-28): the weekly online check had only ever read the first 60 species alphabetically. [`scripts/audit-species-records.mjs`](../scripts/audit-species-records.mjs) now compares all of them with GBIF, the Red List and Kew each week, and `tests/page-consistency.test.ts` fails when a page contradicts itself, its other language or a comparison guide. Still open: elevation ranges that disagree with field records on 24 species, and care fields without sources.
 - [x] Canonical external ID backfill on 175 species via [`scripts/backfill-canonical-ids.mjs`](../scripts/backfill-canonical-ids.mjs) (2026-05-16): `gbifTaxonKey`, `nameAuthority`, `iucnScope: global`, `citesAppendix: none` defaults applied; `matapalo` flagged for manual disambiguation
 - [x] CITES Appendix backfill — blind default dropped; 4 known App II species corrected (2026-05-16)
 - [x] Citation-gap remediation — citation coverage findings down to 1 across the corpus (2026-05-18)

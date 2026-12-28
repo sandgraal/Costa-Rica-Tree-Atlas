@@ -50,7 +50,7 @@ Options:\n\
   --json                 Output JSON only\n\
   --verbose, -v          Show detailed output\n\
   --tree=<slug>          Audit only one tree slug\n\
-  --max-api=<n>          Max trees to query external APIs for (default: 60)\n\
+  --max-api=<n>          Max trees to query external APIs for (default: no limit)\n\
   --skip-external        Skip GBIF/IUCN external checks\n\
   --write=<path>         Write JSON report to file\n\
   --dry-run              Print planned scope without making external calls\n\
