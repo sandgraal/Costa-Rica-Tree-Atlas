@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import attributions from "../public/images/trees/attributions.json";
 import {
+  REMOVED_TREE_SLUGS,
   RETIRED_TREE_SLUGS,
   followRetiredSlugs,
   retiredTreeRedirects,
@@ -25,6 +26,18 @@ describe("retired tree pages", () => {
       expect(Object.keys(attributions)).not.toContain(from);
     }
   );
+
+  it.each(REMOVED_TREE_SLUGS)("%s is gone and links go to the list", (slug) => {
+    for (const locale of ["en", "es"])
+      expect(existsSync(page(locale, slug))).toBe(false);
+    expect(Object.keys(attributions)).not.toContain(slug);
+    expect(retiredTreeRedirects()).toContainEqual({
+      source: `/:locale(en|es)/trees/${slug}`,
+      destination: "/:locale/trees",
+      permanent: false,
+    });
+    expect(followRetiredSlugs(["ceiba", slug])).toEqual(["ceiba"]);
+  });
 
   it("redirects old page and API addresses", () => {
     const redirects = retiredTreeRedirects();

@@ -11,10 +11,23 @@ export const RETIRED_TREE_SLUGS: Readonly<Record<string, string>> = {
   "tamarindo-dulce": "tamarindo", // both Tamarindus indica
 };
 
+/**
+ * Pages taken down with no page to replace them. Old links go to the list of
+ * trees, and saved favorites drop them. The API answers "not found".
+ */
+export const REMOVED_TREE_SLUGS: readonly string[] = [
+  "palma-cacho-de-venado", // Oenocarpus bataua: no Costa Rican record found
+];
+
 const replacements = new Map(Object.entries(RETIRED_TREE_SLUGS));
 
 export function retiredTreeRedirects() {
-  return [...replacements].flatMap(([from, to]) => [
+  const removed = REMOVED_TREE_SLUGS.map((slug) => ({
+    source: `/:locale(en|es)/trees/${slug}`,
+    destination: "/:locale/trees",
+    permanent: false,
+  }));
+  const replaced = [...replacements].flatMap(([from, to]) => [
     {
       source: `/:locale(en|es)/trees/${from}`,
       destination: `/:locale/trees/${to}`,
@@ -26,9 +39,16 @@ export function retiredTreeRedirects() {
       permanent: true,
     },
   ]);
+  return [...replaced, ...removed];
 }
 
-/** Moves saved slugs to the page that replaced them, without repeats. */
+/** Moves saved slugs to the page that replaced them and drops removed ones. */
 export function followRetiredSlugs(slugs: string[]): string[] {
-  return [...new Set(slugs.map((slug) => replacements.get(slug) ?? slug))];
+  return [
+    ...new Set(
+      slugs
+        .filter((slug) => !REMOVED_TREE_SLUGS.includes(slug))
+        .map((slug) => replacements.get(slug) ?? slug)
+    ),
+  ];
 }
