@@ -65,7 +65,7 @@ export default async function IdentifyPage({ params }: IdentifyPageProps) {
   return (
     <NextIntlClientProvider messages={clientMessages}>
       <SafeJsonLd data={structuredData} />
-      <IdentifyClient />
+      <IdentifyClient enabled={!!process.env.PLANTNET_API_KEY} />
     </NextIntlClientProvider>
   );
 }
