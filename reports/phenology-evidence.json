@@ -6,21 +6,21 @@
   "overall": {
     "flowering": {
       "records": 779,
-      "insideShare": 0.519,
-      "expectedShare": 0.416,
+      "insideShare": 0.524,
+      "expectedShare": 0.42,
       "z": 6.1
     },
     "fruiting": {
       "records": 664,
-      "insideShare": 0.505,
+      "insideShare": 0.506,
       "expectedShare": 0.4,
-      "z": 5.8
+      "z": 5.9
     }
   },
   "tally": {
     "flowering": {
-      "too-few-records": 126,
-      "supported": 15,
+      "too-few-records": 124,
+      "supported": 14,
       "contradicted": 1,
       "untestable": 12,
       "unclear": 19,
@@ -28,7 +28,7 @@
       "taxon-not-found": 4
     },
     "fruiting": {
-      "too-few-records": 124,
+      "too-few-records": 121,
       "unclear": 22,
       "untestable": 14,
       "supported": 13,
@@ -643,22 +643,6 @@
         "records": 2
       }
     },
-    "cedro-macho": {
-      "scientificName": "Carapa guianensis",
-      "taxonId": 425018,
-      "iNaturalistName": "Carapa guianensis",
-      "effort": [5, 5, 5, 3, 1, 5, 6, 2, 6, 2, 4, 3],
-      "flowers": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
-      "fruits": [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-      "flowering": {
-        "verdict": "too-few-records",
-        "records": 1
-      },
-      "fruiting": {
-        "verdict": "too-few-records",
-        "records": 2
-      }
-    },
     "cedro-maria": {
       "scientificName": "Calophyllum brasiliense",
       "taxonId": 83122,
@@ -749,8 +733,8 @@
       "flowering": {
         "verdict": "supported",
         "records": 21,
-        "insideShare": 0.62,
-        "expectedShare": 0.38
+        "insideShare": 0.81,
+        "expectedShare": 0.53
       },
       "fruiting": {
         "verdict": "too-few-records",
@@ -2087,24 +2071,6 @@
       "scientificName": "Ficus spp.",
       "taxonId": null
     },
-    "mayo": {
-      "scientificName": "Vochysia hondurensis",
-      "taxonId": 154796,
-      "iNaturalistName": "Vochysia guatemalensis",
-      "effort": [10, 3, 9, 13, 8, 11, 7, 1, 3, 3, 5, 5],
-      "flowers": [0, 0, 3, 7, 3, 4, 4, 0, 0, 0, 0, 0],
-      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-      "flowering": {
-        "verdict": "supported",
-        "records": 21,
-        "insideShare": 0.81,
-        "expectedShare": 0.53
-      },
-      "fruiting": {
-        "verdict": "too-few-records",
-        "records": 1
-      }
-    },
     "melina": {
       "scientificName": "Gmelina arborea",
       "taxonId": 120358,
@@ -2635,22 +2601,6 @@
       "fruiting": {
         "verdict": "too-few-records",
         "records": 3
-      }
-    },
-    "rambutan": {
-      "scientificName": "Nephelium lappaceum",
-      "taxonId": 278605,
-      "iNaturalistName": "Nephelium lappaceum",
-      "effort": [11, 6, 10, 5, 13, 14, 30, 38, 16, 15, 19, 11],
-      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      "fruits": [0, 0, 0, 0, 0, 1, 0, 2, 1, 2, 1, 0],
-      "flowering": {
-        "verdict": "too-few-records",
-        "records": 0
-      },
-      "fruiting": {
-        "verdict": "too-few-records",
-        "records": 7
       }
     },
     "roble-corrugata": {

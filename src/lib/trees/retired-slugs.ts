@@ -7,7 +7,10 @@
  */
 
 export const RETIRED_TREE_SLUGS: Readonly<Record<string, string>> = {
+  "cedro-macho": "caobilla", // both Carapa guianensis
   mastate: "lechoso", // both Brosimum utile
+  mayo: "chancho-blanco", // Vochysia hondurensis is a synonym of V. guatemalensis
+  rambutan: "mamon-chino", // both Nephelium lappaceum
   "tamarindo-dulce": "tamarindo", // both Tamarindus indica
 };
 

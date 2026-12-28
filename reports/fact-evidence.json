@@ -101,6 +101,22 @@
     "crtrees-brosimum": {
       "title": "Costa Rican Trees: Brosimum utile (CR)",
       "url": "https://crtrees.org/species-accounts/brosimum-utile/"
+    },
+    "mag-rambutan": {
+      "title": "Arias y Calvo (MAG/INTA, 2014): El cultivo de rambután (CR)",
+      "url": "https://www.mag.go.cr/bibliotecavirtual/F01-10729.pdf"
+    },
+    "agromeso-rambutan": {
+      "title": "Agronomía Mesoamericana (UCR): rambután (CR)",
+      "url": "https://revistas.ucr.ac.cr/index.php/agromeso/article/download/11949/11254"
+    },
+    "icraf-vochysia": {
+      "title": "World Agroforestry: Vochysia guatemalensis",
+      "url": "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Vochysia_guatemalensis.PDF"
+    },
+    "semillas-vochysia": {
+      "title": "Manual de Semillas de Árboles Tropicales: Vochysia guatemalensis (UCR)",
+      "url": "https://npn.rngr.net/publications/manual-de-semillas-de-arboles-tropicales/parte-ii/especies-v-2/at_download/file"
     }
   },
   "species": {
@@ -261,6 +277,30 @@
         "status": "sourced",
         "value": ["december", "january", "february"],
         "sources": ["osa-brosimum", "crtrees-brosimum"]
+      }
+    },
+    "chancho-blanco": {
+      "floweringSeason": {
+        "status": "sourced",
+        "value": ["march", "april", "may", "june"],
+        "sources": ["icraf-vochysia", "semillas-vochysia"]
+      },
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["august", "september", "october"],
+        "sources": ["icraf-vochysia", "semillas-vochysia"]
+      }
+    },
+    "mamon-chino": {
+      "floweringSeason": {
+        "status": "sourced",
+        "value": ["february", "march"],
+        "sources": ["mag-rambutan"]
+      },
+      "fruitingSeason": {
+        "status": "sourced",
+        "value": ["july", "august", "september", "october", "november"],
+        "sources": ["mag-rambutan", "agromeso-rambutan"]
       }
     }
   }
