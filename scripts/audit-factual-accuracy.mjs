@@ -39,7 +39,7 @@ const failOnWarning = args.includes("--fail-on-warning");
 const treeArg = args.find((arg) => arg.startsWith("--tree="));
 const singleTree = treeArg ? treeArg.split("=")[1] : null;
 const maxApiArg = args.find((arg) => arg.startsWith("--max-api="));
-const maxApi = maxApiArg ? Number(maxApiArg.split("=")[1]) : 60;
+const maxApi = maxApiArg ? Number(maxApiArg.split("=")[1]) : Infinity;
 const writeArg = args.find((arg) => arg.startsWith("--write="));
 const writePath = writeArg ? writeArg.split("=")[1] : null;
 
