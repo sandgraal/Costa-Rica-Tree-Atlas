@@ -109,12 +109,12 @@ Bilingual documents: **360** species files across EN + ES.
 | L5          | Indigenous Knowledge & Language 🟡 GOVERNANCE READY, RELATIONSHIPS PENDING |      1 |       8 |     13% |
 | L6          | ES Content Depth Parity 🟢 PHASE 1 DONE, PHASE 2 NEARLY MET                |      4 |       7 |     57% |
 | L7          | AI-Agent Repo Hardening 🟡 STRONG FOUNDATION, MODERN POLISH NEXT           |      9 |      17 |     53% |
-| L8          | Field-Tool Foundations 🔴 NOT STARTED                                      |      0 |       6 |      0% |
+| L8          | Field-Tool Foundations 🟡 PHOTO ID LIVE                                    |      1 |       6 |     17% |
 | L9          | Education Seeds 🟡 SCAFFOLD PRESENT                                        |      0 |       4 |      0% |
 | L10         | Trust & Safety 🟢 CRITICAL ITEMS DONE, A11Y NEXT                           |      8 |      17 |     47% |
 | L11         | Performance & Search at Scale 🔴 NOT STARTED                               |      0 |       6 |      0% |
 | L12         | SEO / GEO & Discoverability 🟢 STRONG, ONE TYPE LEFT                       |      8 |      12 |     67% |
-| **Overall** |                                                                            | **47** | **110** | **43%** |
+| **Overall** |                                                                            | **48** | **110** | **44%** |
 
 <!-- AUTO-METRICS:END -->
 
@@ -241,11 +241,11 @@ Each lane has a status, a one-sentence "why now," and concrete deliverables. Lan
 - [ ] **Rationalize `AGENTS.md`** → thin pointer to `CLAUDE.md` (currently 3K of overlap).
 - [ ] **Standardize skill descriptions** for auto-invoke — uniform trigger-phrase form so the dispatcher routes consistently.
 
-### L8 — Field-Tool Foundations 🔴 NOT STARTED
+### L8 — Field-Tool Foundations 🟡 PHOTO ID LIVE
 
 **Why now:** Authority alone is a reading product. Field-tool is what turns "yet another flora site" into "the Costa Rica tree app." The `/identify` page and its API route both turn on when `PLANTNET_API_KEY` is set at build time; until then the page shows a notice. (This line previously said the ID call was finished. The route was, but the page was hard-coded off and had no upload form.)
 
-- [ ] **Real image ID via Pl@ntNet API** — built, not live: needs `PLANTNET_API_KEY` and a check with real photos. Page: [`IdentifyForm.tsx`](../src/app/[locale]/identify/IdentifyForm.tsx); route: [`route.ts`](../src/app/api/identify/route.ts). Shows the top 3 candidates with Pl@ntNet's confidence. A page counts as a match only for the same species (name or listed synonym); same-genus pages are labelled as a different tree. Photos are shrunk in the browser, which also removes their GPS data. Rate limited to 10/hour per visitor; the free plan allows 500/day in total.
+- [x] **Real image ID via Pl@ntNet API** — live since 2026-12-28. Checked once by the owner on the live site, with a correct match; accuracy across species has not been measured. Page: [`IdentifyForm.tsx`](../src/app/[locale]/identify/IdentifyForm.tsx); route: [`route.ts`](../src/app/api/identify/route.ts). Shows the top 3 candidates with Pl@ntNet's confidence. A page counts as a match only for the same species (name or listed synonym); same-genus pages are labelled as a different tree. Photos are shrunk in the browser, which also removes their GPS data. Rate limited to 10/hour per visitor; the free plan allows 500/day in total.
 - [ ] **GPS "trees near you"** — GBIF occurrence query within user-set radius. Permission flow with clear copy ("we use your location only to find nearby observations").
 - [ ] **Offline map tile pack** — Service Worker delta for 5 high-traffic protected areas (Corcovado, Manuel Antonio, Monteverde, Tortuguero, Arenal). Document tile attribution.
 - [ ] **iNaturalist round-trip** — "Log an observation" flow via iNat OAuth; user submits under their own identity; we don't claim ownership of their observations.
