@@ -37,15 +37,14 @@ PubMed, by scientific name and some synonyms: once for trials and reviews in peo
 
 ## Wording left for a person to decide
 
-The text about Indigenous uses was not touched. `docs/INDIGENOUS_KNOWLEDGE_GOVERNANCE.md` asks for human review first.
+`docs/INDIGENOUS_KNOWLEDGE_GOVERNANCE.md` asks for human review before changes near Indigenous uses. The maintainer approved softening these four lines on 2026-12-28. The descriptions of who used the plants, and for what, were kept.
 
-Decided by the maintainer on 2026-12-28: in `sardinillo`, "Scientific research has validated these uses" was replaced with what the one trial found, which tested a mixture. The sentence before it, about traditional use, is unchanged.
+- `sardinillo`: "Scientific research has validated these uses" now says what the one trial found, which tested a mixture.
+- `targua`: "uses that modern pharmacology has increasingly validated" now says that this sap was studied in the laboratory and that the medicine tested in people comes from another species.
+- `copey`: the fruit resin, a traditional purgative, now says that we found no study in people, that the ASPCA lists the fruit as toxic to pets, and not to take it.
+- `papaturro`: the amount of bark to boil had no source and was removed.
 
-These lines still need a decision:
-
-- `targua`: "uses that modern pharmacology has increasingly validated" rests mostly on another species.
-- `copey`: the fruit resin is described as a purgative. The ASPCA lists the fruit as toxic to pets, and we found no study in people.
-- `papaturro`: gives an amount of bark to boil, with no source.
+Still to decide: `targua` repeats the "validated" claim in its description, its opening box, the crofelemer box, the applications list and the medicinal use advisory. Those were not changed.
 
 ## Findings
 
