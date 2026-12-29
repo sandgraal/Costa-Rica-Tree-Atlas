@@ -18,6 +18,7 @@ import { TrackView } from "@/components/TrackView";
 import { SafeJsonLd } from "@/components/SafeJsonLd";
 import { SafeImage } from "@/components/SafeImage";
 import { ImageErrorBoundary } from "@/components/ImageErrorBoundary";
+import { RemedyEvidence } from "@/components/RemedyEvidence";
 import { SafetyCard } from "@/components/safety";
 import { SafetyDisclaimer } from "@/components/safety/SafetyDisclaimer";
 import { ContributeCTA } from "@/components/ContributeCTA";
@@ -31,6 +32,7 @@ import { resolveImageSource } from "@/lib/image/image-resolver";
 import { getCoverCredit } from "@/lib/image/cover-credit";
 import { validateJsonLd, sanitizeJsonLd } from "@/lib/validation/json-ld";
 import { getFactFinding } from "@/lib/facts/status";
+import { getRemedyFindings } from "@/lib/remedies/evidence";
 import { getConservationLabel } from "@/lib/i18n/translations";
 import { citationMetaTags, datasetJsonLd } from "@/lib/citation";
 import { CitePage } from "@/components/CitePage";
@@ -158,6 +160,7 @@ export default async function TreePage({ params }: Props) {
   const t = await getTranslations("treeDetail");
   const navT = await getTranslations("nav");
   const tocT = await getTranslations("toc");
+  const remediesT = await getTranslations("remedies");
 
   const tree = allTrees.find((t2) => t2.locale === locale && t2.slug === slug);
 
@@ -548,6 +551,17 @@ export default async function TreePage({ params }: Props) {
               >
                 <SafetyCard tree={tree} />
               </section>
+
+              {/* Home remedies: only on pages that describe them */}
+              {getRemedyFindings(tree.slug) && (
+                <section
+                  id="remedies"
+                  data-toc={remediesT("title")}
+                  className="mb-12 scroll-mt-32"
+                >
+                  <RemedyEvidence slug={tree.slug} />
+                </section>
+              )}
 
               {/* Distribution Map */}
               <section
