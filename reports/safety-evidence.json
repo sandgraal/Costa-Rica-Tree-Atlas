@@ -121,6 +121,10 @@
     "icraf-simarouba-glauca": {
       "title": "World Agroforestry: Simarouba glauca",
       "url": "https://apps.worldagroforestry.org/treedb/AFTPDFS/Simaruba_glauca.PDF"
+    },
+    "msd-tamarind": {
+      "title": "MSD Veterinary Manual: Grape, Raisin, and Tamarind Toxicosis in Dogs",
+      "url": "https://www.msdvetmanual.com/toxicology/food-hazards/grape-raisin-and-tamarind-vitis-spp-tamarindus-spp-toxicosis-in-dogs"
     }
   },
   "species": {
@@ -1550,8 +1554,12 @@
         }
       },
       "pet": {
-        "verdict": "unknown",
-        "sources": []
+        "verdict": "no",
+        "sources": ["msd-tamarind"],
+        "note": {
+          "es": "El tamarindo puede causar insuficiencia renal en perros. Si un perro lo come, llame al veterinario de inmediato.",
+          "en": "Tamarind can cause kidney failure in dogs. If a dog eats it, call a veterinarian at once."
+        }
       }
     },
     "targua": {

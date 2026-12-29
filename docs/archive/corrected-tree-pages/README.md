@@ -39,3 +39,8 @@ Second wave: `copal`, `copey`, `cornizuelo`, `corozo`, `cortez-blanco`, `cortez-
 Third wave: `ira-rosa`, `laurel-negro`, `lechoso-montanero`, `lorito`, `madrono`, `mangle-blanco`, `mangle-
 botoncillo`, `mangle-negro`, `mangle-pinuela`, `mangle-rojo`, `manu`, `matapalo`, `melina`, `mora`, `muneco`, `nance`,
 `nazareno`, `nispero`, `ojoche`, `olla-de-mono`, `orey`.
+
+Fourth wave: `palma-de-escoba`, `palma-suita`, `palma-yolillo`, `palmera-real`, `panama`, `papaturro`, `papaya`,
+`peine-de-mico`, `pejibaye`, `pilon`, `pitahaya`, `pochote`, `podocarpus-oleifolius`, `quebracho`, `ron-ron`,
+`sangrillo`, `sota`, `sotacaballo`, `sura`, `teca`, `tempisque`, `tirra`, `yellow-oleander`, `yos`, `zapatero`,
+`zapote`, `zorrillo`.

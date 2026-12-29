@@ -244,24 +244,8 @@
     "bats": "**Bats**: Fruit and seed consumers",
     "mammals": "**Tapirs**: Eat fallen fruit and seeds"
   },
-  "palma-de-escoba": {
-    "birds": "**Seed dispersal network**: Fruits are consumed and dispersed by toucans, trogons, bellbirds, and other frugivorous birds."
-  },
-  "palma-suita": {
-    "birds": "**Seed dispersal**: Fruits feed small tanagers, manakins, thrushes, and small mammals.",
-    "mammals": "**Seed dispersal**: Fruits feed small tanagers, manakins, thrushes, and small mammals."
-  },
   "palma-yolillo": {
-    "birds": "They provide habitat for an extraordinary diversity of wildlife, including the endangered Great Green Macaw, which depends on _Raphia_ fruits as a primary food source."
-  },
-  "papaturro": {
-    "bats": "**Bats**: Consume ripe fruit",
-    "mammals": "**Coatis and raccoons**: Eat fallen fruit"
-  },
-  "peine-de-mico": {
-    "birds": "Scarlet Macaws feed on seeds here",
-    "monkeys": "**Monkey association**: The fruit is consumed by monkeys, associating the tree with primates",
-    "bats": "**Bats**: Fruit bats (_Artibeus_ spp.) are important seed dispersers, consuming fruit pulp and transporting seeds to new locations"
+    "monkeys": "White-faced capuchins and spider monkeys strip the unripe fruits"
   },
   "pochote-de-agua": {
     "birds": "by animals including agoutis, pacas, and parrots.",
@@ -290,21 +274,10 @@
   "roble-de-sabana": {
     "birds": "**Parakeets**: Feed on developing seeds"
   },
-  "ron-ron": {
-    "birds": "**Birds**: Many species consume drupes"
-  },
   "sigua": {
     "birds": "**Wildlife Food Source**: The purple fruits are consumed by numerous bird species (toucans, parrots, trogons, tanagers) and mammals (monkeys, coatis, agoutis,",
     "monkeys": "**Wildlife Food Source**: The purple fruits are consumed by numerous bird species (toucans, parrots, trogons, tanagers) and mammals (monkeys, coatis, agoutis,",
     "mammals": "**Wildlife Food Source**: The purple fruits are consumed by numerous bird species (toucans, parrots, trogons, tanagers) and mammals (monkeys, coatis, agoutis,"
-  },
-  "sota": {
-    "birds": "Scarlet macaws and great green macaws have been observed feeding on immature seeds.",
-    "mammals": "The oil-rich seeds provide an important food source for large mammals."
-  },
-  "sotacaballo": {
-    "birds": "also birds and bats attracted to aril",
-    "bats": "also birds and bats attracted to aril"
   },
   "targua": {
     "birds": "The explosive seed capsules scatter seeds that are consumed by seed-eating birds and small mammals.",
