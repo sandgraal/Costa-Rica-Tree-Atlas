@@ -12,11 +12,18 @@ const ILLNESS = {
   es: /diabet|malaria|c[áa]ncer|tumor|hipertens|asma|riñon|riñón|h[íi]gado|fiebre|disenter|diarrea|infecci|[úu]lcera|insomnio|dormir|par[áa]sit|lombri/i,
 };
 
-/** Sections headed "Medicinal ..." or "Remedies" that name an illness. */
+/** A section that opens by saying it is not verified recommends nothing. */
+const OPENS_NOT_VERIFIED = /^#[^\n]*\n+(Not verified|Sin verificar)\b/;
+
+/**
+ * Sections headed "Medicinal ..." or "Remedies" that name an illness, unless
+ * the first words tell the reader the claims are not verified.
+ */
 function namesARemedy(body: string, locale: "en" | "es"): boolean {
   return body.split(/\n(?=#{2,4} )/).some(
     (section) =>
       /medicin|remed/i.test(section.split("\n")[0] ?? "") &&
+      !OPENS_NOT_VERIFIED.test(section.trimStart()) &&
       // eslint-disable-next-line security/detect-object-injection
       ILLNESS[locale].test(section)
   );

@@ -24,3 +24,10 @@ pages are now short and sourced. The files here are the old versions.
 
 The same rule applies: do not copy facts from them without a source. Indigenous passages and word origins in these files
 name no checkable source and need human review before anyone changes or reuses them.
+
+## Pages rewritten from 2026-12-29 on
+
+Every remaining page is being checked against outside sources, in alphabetical waves. When a page's basics were wrong in
+several places it was rewritten short, and the old version is kept here under the same rules as above. First wave:
+`arrayan`, `balsamo`, `cachimbo`, `camibar`, `cana-agria`, `carboncillo`, `cas`, `cativo`, `cedro-real`, `cerillo`,
+`chirraca`, `ciprecillo` and `comenegro`.

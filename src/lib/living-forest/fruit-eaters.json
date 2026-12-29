@@ -19,11 +19,6 @@
     "bats": "**Bats**: Fruit bats assist seed dispersal",
     "mammals": "**Agoutis**: Central American agoutis cache and disperse seeds"
   },
-  "cachimbo": {
-    "birds": "**Wildlife Food Source**: The white arils surrounding the seeds are consumed by numerous bird species, primates, and other arboreal mammals.",
-    "monkeys": "**Mammals**: Howler monkeys, spider monkeys, kinkajous feed on seed arils",
-    "mammals": "**Mammals**: Howler monkeys, spider monkeys, kinkajous feed on seed arils"
-  },
   "caimito": {
     "birds": "**Birds**: Many species eat ripe fruit",
     "monkeys": "**Monkeys**: Love the sweet fruit",
@@ -66,11 +61,8 @@
   "chilillo": {
     "birds": "Highland birds are documented consuming the ripe berries without reported ill effect, consistent with general frugivore use of fleshy-fruited cloud-forest trees."
   },
-  "ciprecillo": {
-    "birds": "**Resplendent Quetzal** (_Pharomachrus mocinno_) — Known to consume podocarp fruit in Costa Rica"
-  },
   "comenegro": {
-    "birds": "Fruits eaten by many bird species (toucans, guans, parrots, tanagers)"
+    "birds": "Birds eat the ripe fruits and spread the seeds"
   },
   "contra": {
     "birds": "fruits are consumed and dispersed by birds."
