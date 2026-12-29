@@ -4,8 +4,8 @@ scientificName: "Piper auritum"
 family: "Piperaceae"
 locale: "en"
 slug: "hoja-santa"
-description: "Hoja Santa (Sacred Leaf) is a large-leafed aromatic shrub or small tree in the pepper family, widely cultivated throughout Mesoamerica for its distinctive anise-scented leaves used in traditional cuisine and medicine. This fast-growing species thrives in shade and humid conditions."
-nativeRegion: "Mexico to Panama"
+description: "Hoja Santa (Sacred Leaf) is a large-leafed aromatic shrub or small tree in the pepper family, used in Mexican and Central American cooking for its anise-scented leaves. The leaves contain safrole, a substance that can cause cancer."
+nativeRegion: "Mexico to Colombia"
 conservationStatus: "LC"
 gbifTaxonKey: 3086352
 iucnScope: "global"
@@ -51,18 +51,15 @@ fruitingSeason:
   - "year-round"
 featuredImage: "/images/trees/hoja-santa.jpg"
 publishedAt: "2024-12-20"
-updatedAt: "2026-01-11"
+updatedAt: "2026-12-29"
 # Safety Information
-toxicityLevel: "low"
-toxicParts: []
-skinContactRisk: "none"
-allergenRisk: "none"
+toxicParts: ["leaves"]
 structuralRisks: []
 requiresProfessionalCare: false
-toxicityDetails: "Hoja Santa is CULINARY SAFE and widely used in traditional Mexican and Central American cooking. The leaves are edible and have a distinctive anise/sassafras flavor. Used to wrap tamales, flavor moles, and make teas. However, the plant contains safrole, a compound that is mildly carcinogenic in very high doses (similar to sassafras). The FDA banned safrole as a food additive in the 1960s. That said, traditional culinary use of Hoja Santa leaves (occasional, moderate consumption) is generally considered safe. Heavy daily consumption over long periods should be avoided. The amounts used in traditional cooking pose minimal risk."
-skinContactDetails: "No skin irritation. Safe to handle leaves and plant."
-safetyNotes: "Safe herb for culinary use in traditional amounts. Hoja Santa has been consumed for centuries throughout Mesoamerica without significant health issues. The large aromatic leaves (20-30cm) are used to wrap fish, season stews, and make herbal teas. The plant is easy to grow in home gardens. Use leaves fresh or dried. Modern food safety concerns about safrole apply to heavy, concentrated consumption - not traditional culinary use."
-wildlifeRisks: "The strong aromatic compounds naturally deter most animals from consuming large quantities."
+toxicityDetails: "The leaves are used in Mexican and Central American cooking, but they contain safrole. Safrole is classified as a genotoxic carcinogen: it can damage genes and cause cancer. It makes up 70 to 85% of the essential oil of the leaf (TRAMIL). We found no source that gives a safe amount. TRAMIL warns against using the plant in pregnancy, because it can cause miscarriage, while breastfeeding, or in children under 12."
+skinContactDetails: "Not verified for people. TRAMIL reports that heated fresh leaves did not irritate the skin of rabbits. It also reports moderate irritation in another rabbit test, which appears to be of safrole and not of the leaf."
+safetyNotes: "Do not use this plant in pregnancy, while breastfeeding or in children under 12. Do not take its essential oil. The leaves contain safrole, and we found no source for a safe amount in food or tea."
+wildlifeRisks: "Not verified for pets and livestock."
 ---
 
 # Hoja Santa
@@ -209,8 +206,11 @@ The genus _Piper_ is enormous—with over 1,000 species making it one of the lar
     "Nicaragua",
     "Costa Rica",
     "Panama",
+    "Colombia",
   ]}
 />
+
+It is native from southern Mexico to Colombia <Reference href="https://assessment.ifas.ufl.edu/site/assets/files/25329/piper_auritum_wra2018.pdf" title="University of Florida: Piper auritum assessment" />.
 
 <FeatureBox icon="🇨🇷" title="Where to Find Hoja Santa in Costa Rica" variant="highlight">
 
@@ -219,7 +219,7 @@ The genus _Piper_ is enormous—with over 1,000 species making it one of the lar
 <SimpleList
   items={[
     "Throughout Costa Rica — Very common",
-    "Stream banks — Naturalized",
+    "Stream banks",
     "Forest edges — Shade areas",
     "Gardens — Widely cultivated",
     "Coffee plantations — Shade understory",
@@ -270,7 +270,7 @@ Hoja Santa fills an understory niche:
 
 <SimpleList
   items={[
-    "Forest understory — Shade-adapted",
+    "Forest edges and clearings — Needs some direct sun",
     "Riparian zones — Stream bank colonizer",
     "Gap pioneer — Quick to colonize",
     "Pollinator food — Flower spikes attract insects",
@@ -477,9 +477,9 @@ The flower spikes look like thin white cords or rat tails, a characteristic feat
 <AccordionItem title="⚠️ Safety Note">
 
 <Callout type="warning">
-  Hoja Santa contains safrole, which is regulated in some countries due to
-  concerns about large quantities. Normal culinary use is considered safe, but
-  the plant should not be consumed in medicinal doses during pregnancy.
+
+Hoja Santa contains safrole, which is classified as a genotoxic carcinogen: it can damage genes and cause cancer <Reference href="https://doi.org/10.3390/foods11131988" title="Götz et al. 2022" />. We found no source that gives a safe amount in food. Do not use the plant in pregnancy, because it can cause miscarriage, while breastfeeding, or in children under 12 <Reference href="https://tramil.net/en/plant/piper-auritum" title="TRAMIL: Piper auritum" />.
+
 </Callout>
 
 </AccordionItem>
@@ -552,7 +552,7 @@ The flower spikes look like thin white cords or rat tails, a characteristic feat
 <SimpleList
   items={[
     "Not threatened — Very common",
-    "Wide distribution — Mexico to Panama",
+    "Wide distribution — Mexico to Colombia",
     "Cultivation increasing — Culinary demand",
     "Naturalizes easily — Self-sustaining populations",
     "Climate adaptable — Tolerates various conditions",
@@ -598,7 +598,7 @@ The flower spikes look like thin white cords or rat tails, a characteristic feat
   headers={["Factor", "Requirement", "Notes"]}
   rows={[
     ["Climate", "Tropical/subtropical", "Frost sensitive"],
-    ["Light", "Partial shade to shade", "Burns in full sun"],
+    ["Light", "Partial shade", "Needs some sun; leaves wilt in strong sun"],
     ["Water", "Regular moisture", "Cannot dry out"],
     ["Soil", "Rich, organic", "Moist but drained"],
     ["Spacing", "1-2 m", "Spreads readily"],
@@ -635,7 +635,7 @@ Distinguishing Hoja Santa from similar plants:
     ["Piper nigrum (Black Pepper)", "Climbing vine, smaller leaves"],
     ["Piper betle (Betel)", "Smaller leaves, different aroma"],
     ["Piper umbellatum", "Umbrella-shaped leaf clusters"],
-    ["Pothomorphe peltata", "Peltate (shield-shaped) leaves"],
+    ["Piper peltatum", "Peltate (shield-shaped) leaves"],
   ]}
 />
 
@@ -654,7 +654,7 @@ Distinguishing Hoja Santa from similar plants:
   items={[
     "Local markets — Often sold fresh",
     "Garden centers — Commonly available",
-    "Forest edges — Naturalized populations",
+    "Forest edges — Wild plants",
     "Coffee farms — Understory planting",
     "Botanical gardens — Labeled specimens",
   ]}
