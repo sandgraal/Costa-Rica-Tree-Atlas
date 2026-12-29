@@ -4004,51 +4004,6 @@
     "attribution": "Royal Botanic Gardens, Kew",
     "downloadedAt": "2025-12-21T22:29:16.739Z"
   },
-  "palma-cacho-de-venado": {
-    "attribution": "(c) Lissette Bustos, some rights reserved (CC BY-NC)",
-    "source": "https://www.inaturalist.org/observations/286004450",
-    "downloadedAt": "2026-02-12T21:49:20.741Z",
-    "votes": 1,
-    "photoId": 514114594,
-    "gallery": {
-      "photos": [
-        {
-          "id": 75162949,
-          "attribution": "(c) Jens-Christian Svenning, some rights reserved (CC BY)",
-          "observationId": 47390891,
-          "category": "whole_tree"
-        },
-        {
-          "id": 329441215,
-          "attribution": "(c) Norbert VERNEAU, some rights reserved (CC BY-NC-ND)",
-          "observationId": 188259106,
-          "category": "leaves",
-          "license": "CC BY-NC-ND"
-        },
-        {
-          "id": 514114594,
-          "attribution": "(c) Lissette Bustos, some rights reserved (CC BY-NC)",
-          "observationId": 286004450,
-          "category": "whole_tree",
-          "license": "CC BY-NC"
-        },
-        {
-          "id": 548712539,
-          "attribution": "(c) T R Shankar Raman, some rights reserved (CC BY)",
-          "observationId": 304378752,
-          "category": "leaves"
-        },
-        {
-          "id": 332500905,
-          "attribution": "(c) Maël Lemaitre, some rights reserved (CC BY-NC)",
-          "observationId": 189756566,
-          "category": "whole_tree",
-          "license": "CC BY-NC"
-        }
-      ],
-      "updatedAt": "2026-02-26T23:11:55.311Z"
-    }
-  },
   "palma-de-escoba": {
     "attribution": "(c) Leonardo Álvarez-Alcázar, some rights reserved (CC BY-NC)",
     "source": "https://www.inaturalist.org/observations/308511669",

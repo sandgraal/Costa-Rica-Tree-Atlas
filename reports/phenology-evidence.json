@@ -5,30 +5,29 @@
   "alpha": 0.05,
   "overall": {
     "flowering": {
-      "records": 779,
-      "insideShare": 0.524,
-      "expectedShare": 0.42,
-      "z": 6.1
+      "records": 715,
+      "insideShare": 0.544,
+      "expectedShare": 0.416,
+      "z": 7.2
     },
     "fruiting": {
-      "records": 664,
-      "insideShare": 0.506,
-      "expectedShare": 0.4,
-      "z": 5.9
+      "records": 621,
+      "insideShare": 0.52,
+      "expectedShare": 0.404,
+      "z": 6.2
     }
   },
   "tally": {
     "flowering": {
-      "too-few-records": 124,
-      "supported": 14,
-      "contradicted": 1,
+      "too-few-records": 123,
+      "supported": 15,
       "untestable": 12,
       "unclear": 19,
       "no-claim": 1,
       "taxon-not-found": 4
     },
     "fruiting": {
-      "too-few-records": 121,
+      "too-few-records": 120,
       "unclear": 22,
       "untestable": 14,
       "supported": 13,
@@ -129,8 +128,8 @@
       "flowering": {
         "verdict": "supported",
         "records": 10,
-        "insideShare": 0.8,
-        "expectedShare": 0.42
+        "insideShare": 1,
+        "expectedShare": 0.54
       },
       "fruiting": {
         "verdict": "too-few-records",
@@ -161,10 +160,10 @@
       "flowers": [0, 1, 0, 1, 2, 8, 12, 2, 0, 0, 0, 0],
       "fruits": [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
       "flowering": {
-        "verdict": "contradicted",
+        "verdict": "supported",
         "records": 26,
-        "insideShare": 0.08,
-        "expectedShare": 0.26
+        "insideShare": 0.85,
+        "expectedShare": 0.44
       },
       "fruiting": {
         "verdict": "too-few-records",
@@ -2226,22 +2225,6 @@
       "taxonId": 184335,
       "iNaturalistName": "Campnosperma panamense",
       "effort": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
-      "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      "flowering": {
-        "verdict": "too-few-records",
-        "records": 0
-      },
-      "fruiting": {
-        "verdict": "too-few-records",
-        "records": 0
-      }
-    },
-    "palma-cacho-de-venado": {
-      "scientificName": "Oenocarpus bataua",
-      "taxonId": 365688,
-      "iNaturalistName": "Oenocarpus bataua",
-      "effort": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       "flowering": {

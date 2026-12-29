@@ -1,6 +1,6 @@
 # Home remedy review
 
-Date: 2026-12-28. Scope: 46 species: every page with a section headed "Medicinal", "Medicine" or "Remedies" that names an illness, in either language, plus _Annona purpurea_. Data: [`reports/remedy-evidence.json`](../reports/remedy-evidence.json).
+Date: 2026-12-28. Scope: 47 species: every page with a section headed "Medicinal", "Medicine" or "Remedies" that names an illness, in either language, plus _Annona purpurea_. Data: [`reports/remedy-evidence.json`](../reports/remedy-evidence.json).
 
 ## Result
 
@@ -11,7 +11,7 @@ Before this review, none of those sections linked a source. A species can appear
 | A documented risk          | 13      |
 | A study in people          | 11      |
 | Laboratory or animals only | 9       |
-| No study that we could use | 17      |
+| No study that we could use | 18      |
 
 ## Rules
 
@@ -94,4 +94,4 @@ The safety fields of `targua` (`toxicityDetails` and `safetyNotes`) said that sw
 | targua              | Laboratory or animals | The sap slowed, in the laboratory, a part of the immune system linked to inflammation.                                                                                                                                                                 | [Tsacheva et al. 2004, Z Naturforsch C J Biosci](https://doi.org/10.1515/znc-2004-7-814)                                                                                                                                                                                                                                        |
 | targua              | Studied in people     | Crofelemer, a medicine purified from another species (Croton lechleri), eased diarrhea in people with HIV. That does not test the sap of this tree.                                                                                                    | [Macarthur et al. 2013, HIV Clin Trials](https://doi.org/10.1310/hct1406-261)                                                                                                                                                                                                                                                   |
 
-Searched, nothing to use: aguacatillo, ajo, burio, cachimbo, canelo, cativo, copal, copey, jaboncillo, jicaro, lengua-de-vaca, nispero, papaturro, papayillo, peine-de-mico, pochote-de-agua, sotacaballo.
+Searched, nothing to use: aguacatillo, ajo, alcornoque, burio, cachimbo, canelo, cativo, copal, copey, jaboncillo, jicaro, lengua-de-vaca, nispero, papaturro, papayillo, peine-de-mico, pochote-de-agua, sotacaballo.

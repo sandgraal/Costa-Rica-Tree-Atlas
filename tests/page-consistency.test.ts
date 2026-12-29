@@ -82,9 +82,6 @@ const SAME = [
   "propagationDifficulty",
 ];
 
-// Waiting for the pull request that combines this page with rambutan.
-const PENDING = new Set(["mamon-chino.floweringSeason"]);
-
 const STATUS_WORDS = {
   en: {
     CR: /critically endangered/i,
@@ -115,7 +112,6 @@ describe("Spanish and English pages give the same facts", () => {
     const en = read("en", slug).data;
     const es = read("es", slug).data;
     for (const field of SAME) {
-      if (PENDING.has(`${slug}.${field}`)) continue;
       expect(norm(es[field]), field).toEqual(norm(en[field]));
     }
     for (const field of ["maxHeight", "matureSize", "elevation"])
@@ -145,6 +141,25 @@ describe("conservation status in the text matches the page data", () => {
 
 const STATUS_LINE =
   /^\| \*\*(conservation|conservation status|conservación|estado conservación|estado de conservación)\*\*/i;
+
+describe("threat tags match the conservation status", () => {
+  const TAGS: Record<string, string[]> = {
+    VU: ["vulnerable"],
+    EN: ["endangered"],
+    CR: ["endangered", "critically-endangered"],
+  };
+  const all = Object.values(TAGS).flat();
+  it.each(["en", "es"] as const)("%s", (locale) => {
+    const wrong = slugs.flatMap((slug) => {
+      const { tags = [], conservationStatus } = read(locale, slug).data;
+      const shown = tags.filter((t: string) => all.includes(t));
+      return shown.every((t: string) => TAGS[conservationStatus]?.includes(t))
+        ? []
+        : [`${slug}: ${shown} but ${conservationStatus}`];
+    });
+    expect(wrong).toEqual([]);
+  });
+});
 
 describe("comparison guides show the same status as the species pages", () => {
   const dir = path.join(process.cwd(), "content/comparisons");
@@ -202,6 +217,23 @@ describe("species identifiers", () => {
       const key = read("en", slug).data.gbifTaxonKey;
       return key && Number(key) < 1_000_000;
     });
+    expect(wrong).toEqual([]);
+  });
+
+  it("links each page to its own species in GBIF", () => {
+    // On 2026-12-28, 169 links went to other species. Links to Kew's list,
+    // hosted on GBIF, use another number and must say "Kew" beside the link.
+    const wrong: string[] = [];
+    for (const slug of slugs) {
+      for (const locale of ["en", "es"] as const) {
+        const { data, content } = read(locale, slug);
+        for (const m of content.matchAll(/gbif\.org\/species\/(\d+)/g)) {
+          if (m[1] === String(data.gbifTaxonKey)) continue;
+          const near = content.slice(Math.max(0, m.index - 300), m.index + 200);
+          if (!near.includes("Kew")) wrong.push(`${locale}/${slug}: ${m[1]}`);
+        }
+      }
+    }
     expect(wrong).toEqual([]);
   });
 });
