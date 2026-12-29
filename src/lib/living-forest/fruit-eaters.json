@@ -94,9 +94,8 @@
     "mammals": "**Peccaries**: Major consumers of fallen fruits"
   },
   "fruta-dorada": {
-    "birds": "golden-yellow arils that are irresistible to toucans, monkeys, and dozens of other wildlife species",
-    "monkeys": "golden-yellow arils that are irresistible to toucans, monkeys, and dozens of other wildlife species",
-    "mammals": "The bright golden arils are highly nutritious and visible from a distance, attracting large frugivorous birds and mammals that can travel considerable distances for this"
+    "birds": "Birds and mammals carry off most of the seeds.",
+    "mammals": "Birds and mammals carry off most of the seeds."
   },
   "gavilan": {
     "birds": "**Parrots**: Eat developing seeds",

@@ -234,8 +234,10 @@ export function Callout({ type = "info", title, children }: CalloutProps) {
 
 // Property Card Component
 interface PropertyCardProps {
-  icon: string;
-  label: string;
+  icon?: string;
+  label?: string;
+  /** Older pages name the label `title`. */
+  title?: string;
   value: string;
   description?: string;
 }
@@ -243,13 +245,14 @@ interface PropertyCardProps {
 export function PropertyCard({
   icon,
   label,
+  title,
   value,
   description,
 }: PropertyCardProps) {
   return (
     <div className="bg-muted rounded-xl p-4 border border-border hover:border-primary/30 transition-colors">
-      <div className="text-2xl mb-2">{icon}</div>
-      <div className="text-sm text-muted-foreground mb-1">{label}</div>
+      {icon && <div className="text-2xl mb-2">{icon}</div>}
+      <div className="text-sm text-muted-foreground mb-1">{label ?? title}</div>
       <div className="font-semibold text-foreground">{value}</div>
       {description && (
         <div className="text-xs text-muted-foreground mt-1">{description}</div>
@@ -260,13 +263,26 @@ export function PropertyCard({
 
 // Properties Grid Component
 interface PropertiesGridProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  title?: string;
+  /** Some pages pass the cards as data instead of as children. */
+  items?: PropertyCardProps[];
 }
 
-export function PropertiesGrid({ children }: PropertiesGridProps) {
+export function PropertiesGrid({
+  children,
+  title,
+  items,
+}: PropertiesGridProps) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 my-6 not-prose">
-      {children}
+    <div className="my-6 not-prose">
+      {title && <p className="font-semibold text-foreground mb-3">{title}</p>}
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {items?.map((item) => (
+          <PropertyCard key={`${item.label ?? item.title}`} {...item} />
+        ))}
+        {children}
+      </div>
     </div>
   );
 }
@@ -688,24 +704,30 @@ export function ColorSwatch({ colors }: ColorSwatchProps) {
 interface StatBarProps {
   label: string;
   value: number;
+  /** Full length of the bar. Tree pages write it as `max`. */
   maxValue?: number;
+  max?: number;
+  /** With a unit the text reads "50 meters", not a score out of the maximum. */
+  unit?: string;
   color?: string;
 }
 
 export function StatBar({
   label,
   value,
-  maxValue = 100,
+  max,
+  maxValue = max ?? 100,
+  unit,
   color = "primary",
 }: StatBarProps) {
-  const percentage = (value / maxValue) * 100;
+  const percentage = Math.min((value / maxValue) * 100, 100);
 
   return (
     <div className="my-3 not-prose">
       <div className="flex justify-between text-sm mb-1">
         <span className="font-medium">{label}</span>
         <span className="text-muted-foreground">
-          {value}/{maxValue}
+          {unit ? `${value} ${unit}` : `${value}/${maxValue}`}
         </span>
       </div>
       <div className="h-3 bg-muted rounded-full overflow-hidden">
@@ -900,8 +922,19 @@ export function ExternalLinksGrid({ children }: { children: React.ReactNode }) {
 }
 
 // Accordion Container
-export function Accordion({ children }: { children: React.ReactNode }) {
-  return <div className="my-6">{children}</div>;
+export function Accordion({
+  children,
+  title,
+}: {
+  children: React.ReactNode;
+  title?: string;
+}) {
+  return (
+    <div className="my-6">
+      {title && <p className="font-semibold text-foreground mb-3">{title}</p>}
+      {children}
+    </div>
+  );
 }
 
 // iNaturalist Embed Component

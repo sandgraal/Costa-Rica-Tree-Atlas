@@ -104,14 +104,26 @@ export async function SafetyCard({ tree, className = "" }: SafetyCardProps) {
     return humanizeToken(raw);
   };
 
-  // If no safety data, don't render
+  const showsWarning =
+    tree.toxicityLevel !== undefined &&
+    !["none", "low"].includes(tree.toxicityLevel);
+
+  // If no safety data, don't render. A page may have warnings in words and no
+  // rating, when no source supports one.
   const hasSafetyData =
     tree.toxicityLevel ||
     tree.skinContactRisk ||
     tree.allergenRisk ||
     tree.structuralRisks?.length ||
     tree.childSafe !== undefined ||
-    tree.petSafe !== undefined;
+    tree.petSafe !== undefined ||
+    tree.toxicParts?.length ||
+    tree.toxicityDetails ||
+    tree.skinContactDetails ||
+    tree.allergenDetails ||
+    tree.structuralRiskDetails ||
+    tree.safetyNotes ||
+    tree.wildlifeRisks;
 
   if (!hasSafetyData) {
     return null;
@@ -143,15 +155,19 @@ export async function SafetyCard({ tree, className = "" }: SafetyCardProps) {
       {/* Risk Level Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
         {/* Toxicity Level */}
-        {tree.toxicityLevel && (
+        {(tree.toxicityLevel || Boolean(tree.toxicParts?.length)) && (
           <div className="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
             <div className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">
               {t("toxicityLevel")}
             </div>
-            <SafetyBadge
-              level={tree.toxicityLevel as ToxicityLevel}
-              size="lg"
-            />
+            {tree.toxicityLevel ? (
+              <SafetyBadge
+                level={tree.toxicityLevel as ToxicityLevel}
+                size="lg"
+              />
+            ) : (
+              <span className="text-sm font-medium">{t("notKnown")}</span>
+            )}
             {tree.toxicParts && tree.toxicParts.length > 0 && (
               <div className="mt-3">
                 <div className="text-xs font-medium text-gray-500 dark:text-gray-500 mb-1">
@@ -271,6 +287,18 @@ export async function SafetyCard({ tree, className = "" }: SafetyCardProps) {
 
       {/* Detailed Information Sections */}
       <div className="space-y-4">
+        {/* The warning banner above already shows the notes when there is one */}
+        {tree.safetyNotes && !showsWarning && (
+          <div>
+            <h3 className="font-semibold text-sm mb-2">
+              {t("details.safetyNotesTitle")}
+            </h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              {tree.safetyNotes}
+            </p>
+          </div>
+        )}
+
         {tree.toxicityDetails && (
           <div>
             <h3 className="font-semibold text-sm mb-2">

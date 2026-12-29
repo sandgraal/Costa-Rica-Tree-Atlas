@@ -31,3 +31,7 @@ Every remaining page is being checked against outside sources, in alphabetical w
 several places it was rewritten short, and the old version is kept here under the same rules as above. First wave:
 `arrayan`, `balsamo`, `cachimbo`, `camibar`, `cana-agria`, `carboncillo`, `cas`, `cativo`, `cedro-real`, `cerillo`,
 `chirraca`, `ciprecillo` and `comenegro`.
+
+Second wave: `copal`, `copey`, `cornizuelo`, `corozo`, `cortez-blanco`, `cortez-negro`, `corteza-amarilla`, `coyol`,
+`cristobal`, `cristobalito`, `espavel`, `eucalipto`, `flamboyan`, `flor-de-itabo`, `fruta-dorada`, `gallinazo`,
+`gavilan`, `granadillo`, `guaba-bejuco`, `guaba-machete`, `guachipelin`, `guacimo-molenillo`, `guarumbo-hembra`.

@@ -43,18 +43,14 @@ fruitingSeason:
   - "march"
 featuredImage: "/images/trees/guacimo.jpg"
 publishedAt: "2024-12-19"
-updatedAt: "2026-01-11"
+updatedAt: "2026-12-29"
 # Información de Seguridad
-toxicityLevel: "none"
-toxicParts: []
-skinContactRisk: "none"
-allergenRisk: "none"
 structuralRisks: []
 requiresProfessionalCare: false
-toxicityDetails: "Los frutos verrugosos son comestibles - dulces y mucilaginosos, aunque no comúnmente comidos por humanos debido a la textura. Ampliamente usado como forraje para ganado (vacas, caballos aman los frutos). La corteza ha sido usada medicinalmente durante siglos para tratar varios males sin problemas de toxicidad. El árbol está en la familia Malvaceae (hibisco/algodón) que es generalmente segura."
-skinContactDetails: "Sin irritación de la piel. La corteza es fibrosa y ha sido usada para hacer cordaje (cuerdas). Seguro manipular todas las partes."
+toxicityDetails: "Sin verificar en personas. El fruto maduro es dulce y el ganado lo come. Un estudio corto en ratones probó un extracto de la corteza en agua; no dice nada sobre el uso prolongado ni sobre las personas. Niños y mascotas: Sin verificar."
+skinContactDetails: "Sin verificar: no encontramos ningún estudio sobre el contacto de este árbol con la piel."
 safetyNotes: "El árbol es de crecimiento rápido y prospera en áreas degradadas, haciéndolo valioso para restauración. A menudo plantado en potreros específicamente para forraje de frutos."
-wildlifeRisks: "Completamente seguro y beneficioso. Los frutos son comidos por ganado, caballos, cerdos y fauna silvestre (monos, aves, murciélagos, pizotes). Excelente árbol forrajero para operaciones ganaderas."
+wildlifeRisks: "Los frutos son comidos por ganado, caballos, cerdos y fauna silvestre (monos, aves, murciélagos, pizotes). No encontramos un límite publicado de cuánto puede comer el ganado."
 ---
 
 # Guácimo
@@ -195,8 +191,12 @@ wildlifeRisks: "Completamente seguro y beneficioso. Los frutos son comidos por g
 <DataTable
   headers={["Especie", "Nombre Común", "Hábitat"]}
   rows={[
-    ["Guazuma crinita", "Guácimo Colorado", "Bosques húmedos"],
-    ["Luehea seemannii", "Guácimo Molenillo", "Varios bosques"],
+    [
+      "Luehea seemannii",
+      "Guácimo Colorado",
+      "Bosques húmedos de tierras bajas",
+    ],
+    ["Luehea candida", "Guácimo Molenillo", "Bosques secos"],
     ["Apeiba tibourbou", "Peine de Mico (relacionado)", "Bosques húmedos"],
     ["Theobroma cacao", "Cacao (misma familia)", "Cultivado"],
   ]}
@@ -225,12 +225,12 @@ El Guácimo es un árbol de tamaño mediano con un tronco corto y una copa ampli
 #### Los Distintivos Frutos
 
 - **Forma**: Ovalada a redonda
-- **Tamaño**: 2-3.5 cm
+- **Tamaño**: Unos 2.5 cm de largo y 1.5 cm de grosor <Reference href="https://revistas.tec.ac.cr/index.php/kuru/article/download/4431/4022" title="Kurú: reproducción de guácimo (Guazuma ulmifolia)" />
 - **Superficie**: ¡Cubierta de verrugas!
-- **Color**: Verde → Negro cuando maduro
-- **Interior**: Como panal, con pulpa mucilaginosa
+- **Color**: Verde → Negro o marrón oscuro cuando maduro <Reference href="https://rngr.net/publications/arboles-de-puerto-rico/guazuma-ulmifolia/at_download/file" title="Árboles de Puerto Rico: Guazuma ulmifolia" />
+- **Interior**: Con cámaras, con pulpa mucilaginosa
 - **Sabor**: Dulce, agradable
-- **Época**: Principalmente época seca
+- **Época**: Se recolectan de enero a marzo en el Valle Central <Reference href="https://revistas.tec.ac.cr/index.php/kuru/article/download/4431/4022" title="Kurú: reproducción de guácimo (Guazuma ulmifolia)" />
 
 #### Corteza
 
@@ -255,10 +255,10 @@ El Guácimo es un árbol de tamaño mediano con un tronco corto y una copa ampli
 #### Flores
 
 - **Tamaño**: Pequeñas (5-7 mm)
-- **Color**: Amarillas a crema
+- **Color**: Amarillas a crema <Reference href="https://rngr.net/publications/arboles-de-puerto-rico/guazuma-ulmifolia/at_download/file" title="Árboles de Puerto Rico: Guazuma ulmifolia" />
 - **Disposición**: Racimos (cimas)
 - **Fragancia**: Dulcemente perfumadas
-- **Época**: Todo el año, pico en época lluviosa
+- **Época**: Sobre todo de marzo a abril en Costa Rica <Reference href="https://rngr.net/publications/arboles-de-puerto-rico/guazuma-ulmifolia/at_download/file" title="Árboles de Puerto Rico: Guazuma ulmifolia" />. Esta página también da febrero, sin una fuente publicada
 
 </Column>
 </TwoColumn>
@@ -354,7 +354,7 @@ El Guácimo es un árbol de tamaño mediano con un tronco corto y una copa ampli
 #### Otras Funciones Ecológicas
 
 - **Proveedor de sombra**: Crítico en potreros
-- **Aliado fijador de nitrógeno**: Se asocia con árboles fijadores de N
+
 - **Especie pionera**: Coloniza tierras degradadas
 - **Producción de miel**: Importante forraje para abejas
 - **Estructura de hábitat**: Ramas bajas para fauna
@@ -403,16 +403,25 @@ El Guácimo es un árbol de tamaño mediano con un tronco corto y una copa ampli
 ### Medicina Tradicional
 
 <FeatureBox title="Remedios Populares" icon="🌿">
-  El Guácimo tiene una larga historia de uso medicinal en Costa Rica y en toda
-  su distribución: **Aplicaciones Tradicionales**: - **Decocción de corteza**:
-  Diarrea, disentería - **Infusión de hojas**: Fiebre, problemas hepáticos -
-  **Fruto**: Problemas digestivos, diabetes - **Corteza de raíz**: Condiciones
-  de la piel **Métodos de Preparación**: - Corteza hervida en agua - Hojas como
-  té - Fruto comido directamente **Interés Científico**: - Compuestos
-  antimicrobianos identificados - Actividad antiinflamatoria estudiada -
-  Posibles propiedades antidiabéticas **Precaución**: El uso tradicional no
-  garantiza seguridad ni eficacia. Consulte profesionales de la salud para
-  tratamiento médico.
+  El guácimo se usa en la medicina popular{" "}
+  <Reference
+    href="https://doi.org/10.1016/j.jep.2007.07.019"
+    title="Berenguer et al. 2007: Guazuma ulmifolia in rats"
+  />
+  . **Sin verificar: no encontramos ningún estudio en personas que muestre que
+  funciona o que es seguro.** Los estudios que abrimos usaron ratas{" "}
+  <Reference
+    href="https://doi.org/10.1016/j.jep.2007.07.019"
+    title="Berenguer et al. 2007: Guazuma ulmifolia in rats"
+  />{" "}
+  y ratones{" "}
+  <Reference
+    href="https://doi.org/10.1155/2018/2935051"
+    title="Dos Santos et al. 2018: Guazuma ulmifolia bark in mice"
+  />
+  . Esta página daba, sin fuente, remedios caseros para la disentería, la
+  diabetes y problemas del hígado, y se quitaron. Estas enfermedades necesitan
+  atención médica.
 </FeatureBox>
 
 ### Fibra y Artesanías
@@ -473,7 +482,7 @@ El Guácimo es un árbol de tamaño mediano con un tronco corto y una copa ampli
 
   <AccordionItem title="Especies Similares">
     <DataTable
-      headers={["Característica", "Guácimo", "Luehea (Guácimo Molenillo)"]}
+      headers={["Característica", "Guácimo", "Luehea candida (Guácimo Molenillo)"]}
       rows={[
         ["Frutos", "Redondos, verrugosos", "Cápsula leñosa"],
         ["Hojas", "Aserradas, tipo olmo", "Similares pero más grandes"],
@@ -508,9 +517,9 @@ El Guácimo es un árbol de tamaño mediano con un tronco corto y una copa ampli
   - Plazas y parques de pueblos - Bordes de bosque **Consejos de
   Identificación**: - Busca los distintivos frutos verrugosos - Revisa las hojas
   aserradas tipo olmo - Nota la copa extendida que da sombra **Mejor Época**: -
-  Época seca: Frutos abundantes (excelente ID) - Época lluviosa: Flores
-  presentes Este árbol es TAN común que encontrarlo es menos sobre dónde buscar
-  y más sobre notar lo que ya está a tu alrededor.
+  Época seca: Frutos abundantes (excelente ID) - Flores: febrero a abril según
+  esta página. Este árbol es TAN común que encontrarlo es menos sobre dónde
+  buscar y más sobre notar lo que ya está a tu alrededor.
 </Callout>
 
 ---

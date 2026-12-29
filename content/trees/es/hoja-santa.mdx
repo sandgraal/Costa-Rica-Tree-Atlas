@@ -4,8 +4,8 @@ scientificName: "Piper auritum"
 family: "Piperaceae"
 locale: "es"
 slug: "hoja-santa"
-description: "La Hoja Santa es un arbusto aromático de hojas grandes o árbol pequeño de la familia de la pimienta, ampliamente cultivado en Mesoamérica por sus distintivas hojas con aroma a anís usadas en la cocina y medicina tradicionales. Esta especie de rápido crecimiento prospera en sombra y condiciones húmedas."
-nativeRegion: "México a Panamá"
+description: "La Hoja Santa es un arbusto aromático de hojas grandes o árbol pequeño de la familia de la pimienta, usado en la cocina mexicana y centroamericana por sus hojas con aroma a anís. Las hojas contienen safrol, una sustancia que puede causar cáncer."
+nativeRegion: "México a Colombia"
 conservationStatus: "LC"
 gbifTaxonKey: 3086352
 iucnScope: "global"
@@ -17,14 +17,14 @@ uses:
   - "Ornamental"
   - "Sotobosque en agroforestería"
 tags:
-  - "nativo"
-  - "perennifolio"
-  - "arbusto"
-  - "culinario"
+  - "native"
+  - "evergreen"
+  - "shrub"
+  - "culinary"
   - "edible"
   - "medicinal"
-  - "aromático"
-  - "tolerante a sombra"
+  - "aromatic"
+  - "shade-tolerant"
 distribution:
   - "guanacaste"
   - "puntarenas"
@@ -51,18 +51,15 @@ fruitingSeason:
   - "year-round"
 featuredImage: "/images/trees/hoja-santa.jpg"
 publishedAt: "2024-12-20"
-updatedAt: "2026-01-11"
+updatedAt: "2026-12-29"
 # Información de Seguridad
-toxicityLevel: "low"
-toxicParts: []
-skinContactRisk: "none"
-allergenRisk: "none"
+toxicParts: ["leaves"]
 structuralRisks: []
 requiresProfessionalCare: false
-toxicityDetails: "La Hoja Santa es SEGURA CULINARIAMENTE y ampliamente usada en la cocina tradicional mexicana y centroamericana. Las hojas son comestibles y tienen un sabor distintivo a anís/sasafrás. Usadas para envolver tamales, dar sabor a moles y hacer tés. Sin embargo, la planta contiene safrol, un compuesto que es levemente carcinogénico en dosis muy altas (similar al sasafrás). La FDA prohibió el safrol como aditivo alimentario en los 1960s. Dicho esto, el uso culinario tradicional de hojas de Hoja Santa (consumo ocasional, moderado) es generalmente considerado seguro. El consumo diario pesado durante períodos largos debe evitarse. Las cantidades usadas en cocina tradicional representan riesgo mínimo."
-skinContactDetails: "Sin irritación de la piel. Seguro manipular hojas y planta."
-safetyNotes: "Hierba segura para uso culinario en cantidades tradicionales. La Hoja Santa ha sido consumida durante siglos en toda Mesoamérica sin problemas significativos de salud. Las grandes hojas aromáticas (20-30cm) se usan para envolver pescado, sazonar guisos y hacer tés herbales. La planta es fácil de cultivar en jardines caseros. Use hojas frescas o secas. Las preocupaciones modernas de seguridad alimentaria sobre safrol aplican al consumo pesado y concentrado - no al uso culinario tradicional."
-wildlifeRisks: "Los fuertes compuestos aromáticos naturalmente disuaden a la mayoría de animales de consumir grandes cantidades."
+toxicityDetails: "Las hojas se usan en la cocina mexicana y centroamericana, pero contienen safrol. El safrol está clasificado como carcinógeno genotóxico: puede dañar los genes y causar cáncer. Forma del 70 al 85% del aceite esencial de la hoja (TRAMIL). No encontramos ninguna fuente que indique una cantidad segura. TRAMIL advierte que no se use la planta en el embarazo, porque puede causar aborto, ni durante la lactancia, ni en menores de 12 años."
+skinContactDetails: "Sin verificar en personas. TRAMIL informa que las hojas frescas calentadas no irritaron la piel de conejos. También informa irritación moderada en otra prueba con conejos, que parece ser del safrol y no de la hoja."
+safetyNotes: "No use esta planta en el embarazo, durante la lactancia ni en menores de 12 años. No tome su aceite esencial. Las hojas contienen safrol, y no encontramos ninguna fuente sobre una cantidad segura en comida o té."
+wildlifeRisks: "Sin verificar para mascotas y ganado."
 ---
 
 # Hoja Santa
@@ -209,8 +206,11 @@ El género _Piper_ es enorme—con más de 1,000 especies siendo uno de los gén
     "Nicaragua",
     "Costa Rica",
     "Panamá",
+    "Colombia",
   ]}
 />
+
+Es nativa desde el sur de México hasta Colombia <Reference href="https://assessment.ifas.ufl.edu/site/assets/files/25329/piper_auritum_wra2018.pdf" title="Universidad de Florida: evaluación de Piper auritum" />.
 
 <FeatureBox icon="🇨🇷" title="Dónde Encontrar Hoja Santa en Costa Rica" variant="highlight">
 
@@ -219,7 +219,7 @@ El género _Piper_ es enorme—con más de 1,000 especies siendo uno de los gén
 <SimpleList
   items={[
     "Todo Costa Rica — Muy común",
-    "Orillas de arroyos — Naturalizada",
+    "Orillas de arroyos",
     "Bordes de bosque — Áreas sombreadas",
     "Jardines — Ampliamente cultivada",
     "Cafetales — Sotobosque de sombra",
@@ -270,7 +270,7 @@ La Hoja Santa ocupa un nicho de sotobosque:
 
 <SimpleList
   items={[
-    "Sotobosque forestal — Adaptada a sombra",
+    "Bordes de bosque y claros — Necesita algo de sol directo",
     "Zonas riparias — Coloniza orillas de arroyos",
     "Pionera de claros — Rápida colonización",
     "Alimento para polinizadores — Espigas florales atraen insectos",
@@ -478,10 +478,9 @@ Las espigas florales parecen cordones blancos delgados o colas de rata, una cara
 <AccordionItem title="⚠️ Nota de Seguridad">
 
 <Callout type="warning">
-  La Hoja Santa contiene safrol, que está regulado en algunos países debido a
-  preocupaciones sobre grandes cantidades. El uso culinario normal se considera
-  seguro, pero la planta no debe consumirse en dosis medicinales durante el
-  embarazo.
+
+La Hoja Santa contiene safrol, clasificado como carcinógeno genotóxico: puede dañar los genes y causar cáncer <Reference href="https://doi.org/10.3390/foods11131988" title="Götz et al. 2022" />. No encontramos ninguna fuente que indique una cantidad segura en la comida. No use la planta en el embarazo, porque puede causar aborto, ni durante la lactancia, ni en menores de 12 años <Reference href="https://tramil.net/en/plant/piper-auritum" title="TRAMIL: Piper auritum" />.
+
 </Callout>
 
 </AccordionItem>
@@ -517,6 +516,8 @@ Las espigas florales parecen cordones blancos delgados o colas de rata, una cara
     description="Afecciones de piel"
   />
 </PropertiesGrid>
+
+No tome el té durante el embarazo ni la lactancia, y no lo dé a menores de 12 años. No encontramos ninguna fuente que indique una cantidad segura <Reference href="https://tramil.net/en/plant/piper-auritum" title="TRAMIL: Piper auritum" />.
 
 <Accordion>
 <AccordionItem title="💊 Medicina Tradicional">
@@ -554,7 +555,7 @@ Las espigas florales parecen cordones blancos delgados o colas de rata, una cara
 <SimpleList
   items={[
     "No amenazada — Muy común",
-    "Amplia distribución — México a Panamá",
+    "Amplia distribución — México a Colombia",
     "Cultivo en aumento — Demanda culinaria",
     "Se naturaliza fácilmente — Poblaciones auto-sostenibles",
     "Adaptable al clima — Tolera varias condiciones",
@@ -600,7 +601,11 @@ Las espigas florales parecen cordones blancos delgados o colas de rata, una cara
   headers={["Factor", "Requisito", "Notas"]}
   rows={[
     ["Clima", "Tropical/subtropical", "Sensible a heladas"],
-    ["Luz", "Sombra parcial a sombra", "Se quema a sol pleno"],
+    [
+      "Luz",
+      "Sombra parcial",
+      "Necesita algo de sol; las hojas se marchitan con sol fuerte",
+    ],
     ["Agua", "Humedad regular", "No puede secarse"],
     ["Suelo", "Rico, orgánico", "Húmedo pero drenado"],
     ["Espaciamiento", "1-2 m", "Se extiende fácilmente"],
@@ -640,7 +645,7 @@ Distinguiendo la Hoja Santa de plantas similares:
     ],
     ["Piper betle (Betel)", "Hojas más pequeñas, diferente aroma"],
     ["Piper umbellatum", "Racimos de hojas en forma de sombrilla"],
-    ["Pothomorphe peltata", "Hojas peltadas (forma de escudo)"],
+    ["Piper peltatum", "Hojas peltadas (forma de escudo)"],
   ]}
 />
 
@@ -659,7 +664,7 @@ Distinguiendo la Hoja Santa de plantas similares:
   items={[
     "Mercados locales — Frecuentemente vendida fresca",
     "Viveros — Comúnmente disponible",
-    "Bordes de bosque — Poblaciones naturalizadas",
+    "Bordes de bosque — Plantas silvestres",
     "Fincas de café — Plantada en sotobosque",
     "Jardines botánicos — Especímenes etiquetados",
   ]}
