@@ -48,6 +48,10 @@ The same "validated" claim was then softened in five other places on the `targua
 
 The safety fields of `targua` (`toxicityDetails` and `safetyNotes`) said that swallowing moderate amounts of the sap is safe by clinical evidence. The trial we found tested crofelemer, a purified extract of another species, so they now say that we found no studies in people of this sap and not to swallow it without asking a health professional. The "low" toxicity rating was not changed.
 
+The skin and dose lines of `targua` were softened after that, also with the maintainer's approval. `skinContactDetails` called the sap generally safe on the skin, `allergenDetails` said that reactions were minimal, and the uses table and advisory spoke of small or conservative doses by mouth. We found no study in people of this sap, on the skin or swallowed. The Spanish advisory also told readers not to replace remedies with medical treatment, the reverse of what was meant; that is corrected.
+
+For the expert: `skinContactRisk` and `allergenRisk` are still "low". [Murillo et al. 2001, Rev Biol Trop](https://pubmed.ncbi.nlm.nih.gov/11795154/) isolated a phorbol ester from _Croton draco_ collected in Costa Rica. Some phorbol esters irritate skin. The abstract does not say which part of the tree held it, so the page does not mention it.
+
 ## Findings
 
 | Slug                | Kind                  | Finding                                                                                                                                                                                                                                                | Sources                                                                                                                                                                                                                                                                                                                         |
