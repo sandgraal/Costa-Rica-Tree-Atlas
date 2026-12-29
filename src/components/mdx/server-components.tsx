@@ -1020,9 +1020,11 @@ export function INaturalistEmbed({
 
 // Scientific References Component
 interface ReferenceProps {
-  authors: string;
-  year: string;
+  authors?: string;
+  year?: string;
   title: string;
+  /** Inside a sentence: renders a small link instead of a full entry. */
+  href?: string;
   journal?: string;
   doi?: string;
   url?: string;
@@ -1036,8 +1038,26 @@ export function Reference({
   journal,
   doi,
   url,
+  href,
   locale = "en",
 }: ReferenceProps) {
+  if (href) {
+    return (
+      <span className="text-sm">
+        (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary hover:underline"
+        >
+          {title}
+        </a>
+        )
+      </span>
+    );
+  }
+
   const link = doi ? `https://doi.org/${doi}` : url;
   const t = translations[locale].mdxChrome;
 
