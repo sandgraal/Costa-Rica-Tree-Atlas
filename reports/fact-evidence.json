@@ -18,10 +18,6 @@
       "title": "Kurú: Cedrela odorata (CR)",
       "url": "https://revistas.tec.ac.cr/index.php/kuru/article/view/1593"
     },
-    "kuru-1781": {
-      "title": "Kurú: Samanea saman (CR)",
-      "url": "https://revistas.tec.ac.cr/index.php/kuru/article/view/1781"
-    },
     "kuru-492": {
       "title": "Kurú: Tecoma stans (CR)",
       "url": "https://revistas.tec.ac.cr/index.php/kuru/article/view/492"
@@ -207,8 +203,8 @@
     "cenizaro": {
       "fruitingSeason": {
         "status": "sourced",
-        "value": ["march", "april", "may"],
-        "sources": ["ttsm-samanea", "kuru-1781"]
+        "value": ["february", "march", "april", "may"],
+        "sources": ["ttsm-samanea"]
       }
     },
     "sardinillo": {

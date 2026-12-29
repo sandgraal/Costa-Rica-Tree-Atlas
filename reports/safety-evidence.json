@@ -117,6 +117,10 @@
     "borkar-2024": {
       "title": "Borkar et al. 2024, J. Indian Assoc. Pediatr. Surg. (Tamarindus indica)",
       "url": "https://doi.org/10.4103/jiaps.jiaps_220_23"
+    },
+    "icraf-simarouba-glauca": {
+      "title": "World Agroforestry: Simarouba glauca",
+      "url": "https://apps.worldagroforestry.org/treedb/AFTPDFS/Simaruba_glauca.PDF"
     }
   },
   "species": {
@@ -556,11 +560,11 @@
         "sources": []
       },
       "pet": {
-        "verdict": "unknown",
-        "sources": ["declercq-2004", "carvalho-2013"],
+        "verdict": "no",
+        "sources": ["icraf-simarouba-glauca", "declercq-2004", "carvalho-2013"],
         "note": {
-          "es": "Dos parientes han enfermado animales: S. amara (dos perros, caso sospechoso) y S. versicolor (ganado).",
-          "en": "Two relatives have made animals ill: S. amara (two dogs, a suspected case) and S. versicolor (cattle)."
+          "es": "La torta que queda al prensar las semillas es venenosa para los animales. Dos parientes también los han enfermado: S. amara y S. versicolor.",
+          "en": "The cake left after pressing the seeds is poisonous to animals. Two relatives have also made animals ill: S. amara and S. versicolor."
         }
       }
     },

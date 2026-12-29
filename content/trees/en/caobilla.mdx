@@ -44,20 +44,18 @@ featuredImage: "/images/trees/caobilla.jpg"
 publishedAt: "2024-12-20"
 updatedAt: "2026-12-28"
 # Safety Information
-toxicityLevel: "low"
 toxicParts:
   - "seeds"
   - "seed-oil"
-skinContactRisk: "none"
 allergenRisk: "low"
 structuralRisks:
   - "falling-branches"
   - "falling-fruit"
 structuralRiskDetails: "Large trees can drop heavy branches in storms, and the woody fruit capsules (8-12 cm across) are heavy. Do not stand or park under a fruiting tree."
 requiresProfessionalCare: false
-toxicityDetails: "LOW toxicity. Seed oil (andiroba oil) generally safe for topical use. High oral doses in animal studies showed mild liver enzyme changes. Cold-pressed oil safer than heat-extracted. Traditional medicinal use shows good safety record."
-skinContactDetails: "Topical oil application generally safe. Rarely causes mild irritation in sensitive individuals."
-safetyNotes: "Andiroba seed oil widely used traditionally for wounds, arthritis, insect repellent with good safety profile. Avoid internal use in pregnancy/breastfeeding. High-dose or long-term oral use may stress liver—consult healthcare provider. Cold-pressed oil preferred over heat-extracted. Wood dust—standard precautions. Not for consumption of raw seeds."
+toxicityDetails: "Not verified for people. In one 14-day study, mice given the seed oil by mouth showed a low risk of toxicity. That study did not test whether it is safe for people. Do not swallow the oil, and do not eat the seeds."
+skinContactDetails: "Not verified. We found no study of skin reactions to the oil. Some people may get a rash."
+safetyNotes: "Do not swallow andiroba oil, above all if you are pregnant, breastfeeding or have liver disease. Do not put it on open wounds in place of medical care. Do not eat the raw seeds. Wear a mask when you cut or sand the wood."
 # Care & Cultivation
 growthRate: "moderate"
 growthRateDetails: "Moderate to moderately fast; 0.8-1.5 m per year in height in favorable conditions. Diameter growth of 5-10 mm/year in natural forest."
@@ -384,7 +382,6 @@ Caobilla develops moderate buttresses at the base, especially in swampy conditio
     { label: "Bark color", value: "Gray to brown" },
     { label: "Texture", value: "Fissured, scaly with age" },
     { label: "Inner bark", value: "Reddish, bitter" },
-    { label: "Distinctive", value: "Very bitter taste (insect repellent)" },
   ]}
 />
 
@@ -424,7 +421,13 @@ Caobilla develops moderate buttresses at the base, especially in swampy conditio
   The flowering and fruiting months on this page are not confirmed. A guide to
   the Osa Peninsula's forests reports the most seed fall in March, less in May,
   and some all year. A tropical seed manual gives flowers from January to March
-  and fruit from May to August, but not for Costa Rica in particular.
+  and fruit from May to August, but not for Costa Rica in particular. The Osa
+  Arboretum gives flowers in August and fruit in January{" "}
+  <Reference
+    href="https://osa-arboretum.org/?p=1102"
+    title="Osa Arboretum: Carapa guianensis"
+  />
+  .
 </Callout>
 
 </AccordionItem>
@@ -513,7 +516,7 @@ The large seeds are rich in oil (up to 65% by weight) and are the source of valu
     icon="🧴"
     label="Cosmetics"
     value="Skin care"
-    description="Anti-inflammatory"
+    description="Benefits not verified"
   />
 </PropertiesGrid>
 
@@ -544,7 +547,7 @@ The large seeds are rich in oil (up to 65% by weight) and are the source of valu
 
 <SimpleList
   items={[
-    "Insect repellent — Natural mosquito deterrent",
+    "Insect repellent — Weak; far less effective than DEET",
     "Anti-inflammatory — Joint and muscle pain",
     "Skin care — Burns, wounds, rashes",
     "Hair care — Traditional hair treatment",
@@ -553,9 +556,21 @@ The large seeds are rich in oil (up to 65% by weight) and are the source of valu
 />
 
 <Callout type="info">
-  Andiroba oil has been scientifically validated for anti-inflammatory and
-  antimicrobial properties. It's increasingly used in natural cosmetics and is
-  an important non-timber forest product supporting sustainable livelihoods.
+  These are traditional and commercial uses, not proven treatments. We found no
+  study in people showing that the oil treats pain, burns, wounds or rashes. As
+  a mosquito repellent, the pure oil had only a slight effect in a test with
+  four volunteers, far below 50% DEET{" "}
+  <Reference
+    href="https://doaj.org/article/eb139b035136489bbf1c061bbf825a94"
+    title="Andiroba oil and DEET against mosquitoes, 2004"
+  />
+  . In mice, 14 days of oil by mouth showed a low risk of toxicity{" "}
+  <Reference
+    href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4910557"
+    title="Andiroba oil toxicity test in mice"
+  />
+  . Until December 2026 this page said the oil was scientifically validated and
+  generally safe.
 </Callout>
 
 </AccordionItem>
@@ -565,9 +580,9 @@ The large seeds are rich in oil (up to 65% by weight) and are the source of valu
 
 ## Conservation Status
 
-<FeatureBox icon="✅" title="Conservation Status: Stable" variant="success">
+<FeatureBox icon="✅" title="Conservation Status: Least Concern" variant="success">
 
-**Caobilla populations are healthy:**
+**Worldwide, for the species as the IUCN defines it:**
 
 <SimpleList
   items={[
@@ -584,7 +599,7 @@ The large seeds are rich in oil (up to 65% by weight) and are the source of valu
 <DataTable
   headers={["Factor", "Status", "Notes"]}
   rows={[
-    ["IUCN Status", "✅ Least Concern", "Stable populations"],
+    ["IUCN Status", "✅ Least Concern", "Worldwide assessment"],
     ["Costa Rica", "🔶 Uncommon", "Limited to wet lowlands"],
     ["Timber value", "⚠️ Moderate pressure", "Sustainable harvest possible"],
     ["Oil production", "✅ Sustainable", "Non-destructive harvest"],
@@ -750,7 +765,7 @@ Distinguishing Caobilla from related trees:
     year="2002"
     title="Carapa guianensis. Tropical Tree Seed Manual"
     authors="Reforestation, Nurseries and Genetic Resources"
-    url="https://npn.rngr.net/publications/ttsm/species/PDF.2003-12-03.2328"
+    url="https://npn.rngr.net/publications/ttsm/species/PDF.2003-12-03.2328/at_download/file"
   />
 </ReferencesSection>
 
