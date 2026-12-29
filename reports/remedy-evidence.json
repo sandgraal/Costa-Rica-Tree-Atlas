@@ -1,0 +1,776 @@
+{
+  "reviewedAt": "2026-12-28",
+  "scope": "Trees whose page has a medicinal section that names an illness, plus Annona purpurea.",
+  "sources": {
+    "champy-2005": {
+      "title": "Champy et al. 2005, Mov Disord",
+      "study": "Quantification of acetogenins in Annona muricata linked to atypical parkinsonism in guadeloupe",
+      "url": "https://doi.org/10.1002/mds.20632"
+    },
+    "lannuzel-2007": {
+      "title": "Lannuzel et al. 2007, Brain",
+      "study": "Atypical parkinsonism in Guadeloupe: a common risk factor for two closely related phenotypes?",
+      "url": "https://doi.org/10.1093/brain/awl347"
+    },
+    "cleret-2022": {
+      "title": "Cleret de Langavant et al. 2022, Mov Disord",
+      "study": "Annonaceae Consumption Worsens Disease Severity and Cognitive Deficits in Degenerative Parkinsonism",
+      "url": "https://doi.org/10.1002/mds.29222"
+    },
+    "ribeyron-2026": {
+      "title": "Ribeyron et al. 2026, Behav Neurol",
+      "study": "The Clinical Effect of Annonaceae Fruit Consumption on Caribbean Parkinson's Disease Severity",
+      "url": "https://doi.org/10.1155/bn/8897550"
+    },
+    "chan-2020": {
+      "title": "Chan et al. 2020, J Pharm Pharmacol",
+      "study": "The safety and tolerability of Annona muricata leaf extract: a systematic review",
+      "url": "https://doi.org/10.1111/jphp.13182"
+    },
+    "indrawati-2017": {
+      "title": "Indrawati et al. 2017, Asia Pac J Clin Nutr",
+      "study": "The effect of an Annona muricata leaf extract on nutritional status and cytotoxicity in colorectal cancer: a randomized controlled trial",
+      "url": "https://doi.org/10.6133/apjcn.062016.02"
+    },
+    "caparros-1999": {
+      "title": "Caparros-Lefebvre et al. 1999, Lancet",
+      "study": "Possible relation of atypical parkinsonism in the French West Indies with consumption of tropical plants: a case-control study. Caribbean Parkinsonism Study Group",
+      "url": "https://doi.org/10.1016/s0140-6736(98)10166-6"
+    },
+    "squamosa-2017": {
+      "title": "Bonneau et al. 2017, Food Chem",
+      "study": "The fruit of Annona squamosa L. as a source of environmental neurotoxins: From quantification of squamocin to annotation of Annonaceous acetogenins by LC-MS/MS analysis",
+      "url": "https://doi.org/10.1016/j.foodchem.2017.01.042"
+    },
+    "chang-1998": {
+      "title": "Chang et al. 1998, Phytochemistry",
+      "study": "Acetogenins from seeds of Annona reticulata",
+      "url": "https://doi.org/10.1016/s0031-9422(97)00675-4"
+    },
+    "liaw-2005": {
+      "title": "Liaw et al. 2005, Bioorg Med Chem",
+      "study": "Novel cytotoxic monotetrahydrofuranic Annonaceous acetogenins from Annona montana",
+      "url": "https://doi.org/10.1016/j.bmc.2005.05.008"
+    },
+    "gandhi-2019": {
+      "title": "Gandhi et al. 2019, Cornea",
+      "study": "Toxic Keratitis After Application of Custard Apple Seed for Head Lice Infestation",
+      "url": "https://doi.org/10.1097/ICO.0000000000001981"
+    },
+    "alinaghi-2019": {
+      "title": "Alinaghi et al. 2019, Contact Dermatitis",
+      "study": "Prevalence of contact allergy in the general population: A systematic review and meta-analysis",
+      "url": "https://doi.org/10.1111/cod.13119"
+    },
+    "keller-2009": {
+      "title": "Keller et al. 2009, J Ethnopharmacol",
+      "study": "Costus spicatus tea failed to improve diabetic progression in C57BLKS/J db/db mice, a model of type 2 diabetes mellitus",
+      "url": "https://doi.org/10.1016/j.jep.2008.10.025"
+    },
+    "moreno-2021": {
+      "title": "Moreno et al. 2021, J Ethnopharmacol",
+      "study": "Nephroprotective and antilithiatic activities of Costus spicatus (Jacq.) Sw.: Ethnopharmacological investigation of a species from the Dourados region, Mato Grosso do Sul State, Brazil",
+      "url": "https://doi.org/10.1016/j.jep.2020.113409"
+    },
+    "mozaffarpur-2012": {
+      "title": "Mozaffarpur et al. 2012, Daru",
+      "study": "The effect of cassia fistula emulsion on pediatric functional constipation in comparison with mineral oil: a randomized, clinical trial",
+      "url": "https://doi.org/10.1186/2008-2231-20-83"
+    },
+    "esmaeilidooki-2016": {
+      "title": "Esmaeilidooki et al. 2016, Iran Red Crescent Med J",
+      "study": "Comparison Between the Cassia Fistula`s Emulsion With Polyethylene Glycol (PEG4000) in the Pediatric Functional Constipation: A Randomized Clinical Trial",
+      "url": "https://doi.org/10.5812/ircmj.33998"
+    },
+    "sepehr-2022": {
+      "title": "Sepehr et al. 2022, J Ethnopharmacol",
+      "study": "The effect of Cassia fistula L. syrup in geriatrics constipation in comparison with the lactulose: A randomized clinical trial",
+      "url": "https://doi.org/10.1016/j.jep.2022.115466"
+    },
+    "doan-2018": {
+      "title": "Doan et al. 2018, BMC Complement Altern Med",
+      "study": "Antidiabetic activity, glucose uptake stimulation and α-glucosidase inhibitory effect of Chrysophyllum cainito L. stem bark extract",
+      "url": "https://doi.org/10.1186/s12906-018-2328-0"
+    },
+    "yasawardene-2021": {
+      "title": "Yasawardene et al. 2021, Trans R Soc Trop Med Hyg",
+      "study": "Nephrotoxicity and neurotoxicity following star fruit (Averrhoa carambola) ingestion: a narrative review",
+      "url": "https://doi.org/10.1093/trstmh/trab026"
+    },
+    "flores-2013": {
+      "title": "Flores et al. 2013, Food Chem",
+      "study": "Phenolic-rich extract from the Costa Rican guava (Psidium friedrichsthalianum) pulp with antioxidant and anti-inflammatory activity. Potential for COPD therapy",
+      "url": "https://doi.org/10.1016/j.foodchem.2013.03.025"
+    },
+    "herrera-2004": {
+      "title": "Herrera-Arellano et al. 2004, Phytomedicine",
+      "study": "Clinical trial of Cecropia obtusifolia and Marrubium vulgare leaf extracts on blood glucose and serum lipids in type 2 diabetics",
+      "url": "https://doi.org/10.1016/j.phymed.2004.01.006"
+    },
+    "revilla-2007": {
+      "title": "Revilla-Monsalve et al. 2007, J Ethnopharmacol",
+      "study": "Hypoglycemic effect of Cecropia obtusifolia Bertol aqueous extracts on type 2 diabetic patients",
+      "url": "https://doi.org/10.1016/j.jep.2007.01.014"
+    },
+    "pascoe-2021": {
+      "title": "Pascoe-González et al. 2021, J Med Food",
+      "study": "Administration of Herbarium Mixture (Guazuma ulmifolia/Tecoma stans) on Metabolic Profile in Type 2 Diabetes Mellitus Patients: A Randomized, Double-Blind, Placebo-Controlled Trial",
+      "url": "https://doi.org/10.1089/jmf.2020.0082"
+    },
+    "birdi-2020": {
+      "title": "Birdi et al. 2020, J Ayurveda Integr Med",
+      "study": "A randomized open label efficacy clinical trial of oral guava leaf decoction in patients with acute infectious diarrhoea",
+      "url": "https://doi.org/10.1016/j.jaim.2020.04.001"
+    },
+    "lozoya-2002": {
+      "title": "Lozoya et al. 2002, J Ethnopharmacol",
+      "study": "Intestinal anti-spasmodic effect of a phytodrug of Psidium guajava folia in the treatment of acute diarrheic disease",
+      "url": "https://doi.org/10.1016/s0378-8741(02)00185-x"
+    },
+    "garrido-2024": {
+      "title": "Garrido et al. 2024, J Sci Food Agric",
+      "study": "Antidiarrheal effect of Psidium guajava L. extract in acute diarrhea: a systematic review",
+      "url": "https://doi.org/10.1002/jsfa.13515"
+    },
+    "kumari-2016": {
+      "title": "Kumari et al. 2016, J Clin Diagn Res",
+      "study": "Effect of Guava in Blood Glucose and Lipid Profile in Healthy Human Subjects: A Randomized Controlled Study",
+      "url": "https://doi.org/10.7860/JCDR/2016/21291.8425"
+    },
+    "minello-2024": {
+      "title": "Minello et al. 2024, J Pharm Biomed Anal",
+      "study": "Chemical characterization, in vivo safety profile and effects of the extract from unconventional food plant Acca sellowiana (O. BERG) Burret on endothelial cells under glucose overload",
+      "url": "https://doi.org/10.1016/j.jpba.2024.116304"
+    },
+    "salleh-2021": {
+      "title": "Salleh et al. 2021, Z Naturforsch C J Biosci",
+      "study": "A systematic review of botany, phytochemicals and pharmacological properties of \"Hoja sant a\" (Piper auritum Kunth)",
+      "url": "https://doi.org/10.1515/znc-2020-0116"
+    },
+    "liu-1999": {
+      "title": "Liu et al. 1999, Food Chem Toxicol",
+      "study": "Safrole-induced oxidative damage in the liver of Sprague-Dawley rats",
+      "url": "https://doi.org/10.1016/s0278-6915(99)00055-1"
+    },
+    "munoz-2025": {
+      "title": "Muñoz-Carrillo et al. 2025, Metabolites",
+      "study": "Studies of Piper auritum Kuntz's Mutagenic and Antimutagenic Properties Using the Ames Test",
+      "url": "https://doi.org/10.3390/metabo15030164"
+    },
+    "noguera-2004": {
+      "title": "Noguera et al. 2004, J Ethnopharmacol",
+      "study": "Anti-inflammatory activity of leaf extract and fractions of Bursera simaruba (L.) Sarg (Burseraceae)",
+      "url": "https://doi.org/10.1016/j.jep.2004.02.009"
+    },
+    "alvarez-2015": {
+      "title": "Álvarez et al. 2015, Nat Prod Res",
+      "study": "Inhibitory effects of lupene-derived pentacyclic triterpenoids from Bursera simaruba on HSV-1 and HSV-2 in vitro replication",
+      "url": "https://doi.org/10.1080/14786419.2015.1007456"
+    },
+    "ogunro-2023": {
+      "title": "Ogunro et al. 2023, J Genet Eng Biotechnol",
+      "study": "Quercetin-3-O-β-D-glucopyranoside-rich fraction demonstrated efficacy against infectious, secretory, and osmotic models of diarrhoeal rats",
+      "url": "https://doi.org/10.1186/s43141-023-00489-7"
+    },
+    "pakoussi-2018": {
+      "title": "Pakoussi et al. 2018, Afr Health Sci",
+      "study": "How do Spondias mombin L (Anacardiaceae) leaves extract increase uterine smooth muscle contractions to facilitate child birth in parturient women?",
+      "url": "https://doi.org/10.4314/ahs.v18i2.6"
+    },
+    "pasion-2025": {
+      "title": "Pasion et al. 2025, Acta Med Philipp",
+      "study": "Efficacy and Safety of Gliricidia sepium, Senna alata, and Tinospora rumphii in the Treatment of Filipino Patients with Scabies: A Systematic Review and Meta-analysis",
+      "url": "https://doi.org/10.47895/amp.vi0.11461"
+    },
+    "sanford-2018": {
+      "title": "Sanford et al. 2018, Food Chem",
+      "study": "Quantitative HPLC-MS/MS analysis of toxins in soapberry seeds: Methylenecyclopropylglycine and hypoglycin A",
+      "url": "https://doi.org/10.1016/j.foodchem.2018.04.093"
+    },
+    "tsong-2021": {
+      "title": "Tsong et al. 2021, Molecules",
+      "study": "Review of Nephelium lappaceum and Nephelium ramboutan-ake: A High Potential Supplement",
+      "url": "https://doi.org/10.3390/molecules26227005"
+    },
+    "gachet-2010": {
+      "title": "Gachet et al. 2010, J Ethnopharmacol",
+      "study": "Assessment of anti-protozoal activity of plants traditionally used in Ecuador in the treatment of leishmaniasis",
+      "url": "https://doi.org/10.1016/j.jep.2010.01.007"
+    },
+    "okeniyi-2007": {
+      "title": "Okeniyi et al. 2007, J Med Food",
+      "study": "Effectiveness of dried Carica papaya seeds against human intestinal parasitosis: a pilot study",
+      "url": "https://doi.org/10.1089/jmf.2005.065"
+    },
+    "adebiyi-2002": {
+      "title": "Adebiyi et al. 2002, Br J Nutr",
+      "study": "Papaya (Carica papaya) consumption is unsafe in pregnancy: fact or fable? Scientific evaluation of a common belief in some parts of Asia using a rat model",
+      "url": "https://doi.org/10.1079/BJNBJN2002598"
+    },
+    "sinclair-2012": {
+      "title": "Sinclair et al. 2012, Cochrane Database Syst Rev",
+      "study": "Artesunate versus quinine for treating severe malaria",
+      "url": "https://doi.org/10.1002/14651858.CD005967.pub4"
+    },
+    "page-2017": {
+      "title": "Page et al. 2017, Am J Kidney Dis",
+      "study": "Quinine-Induced Thrombotic Microangiopathy: A Report of 19 Patients",
+      "url": "https://doi.org/10.1053/j.ajkd.2017.05.023"
+    },
+    "durasnel-2014": {
+      "title": "Durasnel et al. 2014, Bull Soc Pathol Exot",
+      "study": "Severe poisoning by plants used for traditional medicine in Mayotte",
+      "url": "https://doi.org/10.1007/s13149-014-0400-7"
+    },
+    "asgary-2020": {
+      "title": "Asgary et al. 2020, Int J Prev Med",
+      "study": "Evaluation on the Effects of Tamarindus Indica L. Fruit on Body Weight and Several Cardiometabolic Risk Factors in Obese and Overweight Adult Patients: A Randomized Controlled Clinical Trial",
+      "url": "https://doi.org/10.4103/ijpvm.IJPVM_558_18"
+    },
+    "mustapha-1996": {
+      "title": "Mustapha et al. 1996, Eur J Drug Metab Pharmacokinet",
+      "study": "Effect of Tamarindus indica L. on the bioavailability of aspirin in healthy human volunteers",
+      "url": "https://doi.org/10.1007/BF03189717"
+    },
+    "garba-2003": {
+      "title": "Garba et al. 2003, Eur J Drug Metab Pharmacokinet",
+      "study": "Effect of Tamarindus indica. L on the bioavailability of ibuprofen in healthy human volunteers",
+      "url": "https://doi.org/10.1007/BF03190483"
+    },
+    "tsacheva-2004": {
+      "title": "Tsacheva et al. 2004, Z Naturforsch C J Biosci",
+      "study": "Complement inhibiting properties of dragon's blood from Croton draco",
+      "url": "https://doi.org/10.1515/znc-2004-7-814"
+    },
+    "macarthur-2013": {
+      "title": "Macarthur et al. 2013, HIV Clin Trials",
+      "study": "Efficacy and safety of crofelemer for noninfectious diarrhea in HIV-seropositive individuals (ADVENT trial): a randomized, double-blind, placebo-controlled, two-stage study",
+      "url": "https://doi.org/10.1310/hct1406-261"
+    },
+    "radad-2019": {
+      "title": "Radad et al. 2019, Folia Neuropathol",
+      "study": "Rotenone: from modelling to implication in Parkinson's disease",
+      "url": "https://doi.org/10.5114/fn.2019.89857"
+    },
+    "tat-2024": {
+      "title": "Tat et al. 2024, Heliyon",
+      "study": "Acute rotenone poisoning: A scoping review",
+      "url": "https://doi.org/10.1016/j.heliyon.2024.e28334"
+    },
+    "leite-2008": {
+      "title": "Leite et al. 2008, Planta Med",
+      "study": "Trypanocidal activity of limonoids and triterpenes from Cedrela fissilis",
+      "url": "https://doi.org/10.1055/s-0028-1088323"
+    },
+    "mathew-2016": {
+      "title": "Mathew et al. 2016, J Contemp Dent Pract",
+      "study": "Antibacterial Activity of Leaf Extract of Annona muricata and Simarouba glauca on Enterococcus faecalis",
+      "url": "https://doi.org/10.5005/jp-journals-10024-1906"
+    }
+  },
+  "species": {
+    "aguacatillo": {
+      "findings": []
+    },
+    "ajo": {
+      "findings": []
+    },
+    "alcornoque": {
+      "findings": []
+    },
+    "anona": {
+      "findings": [
+        {
+          "kind": "harm",
+          "note": {
+            "es": "El consumo frecuente de la fruta y del té de sus parientes, la guanábana y el anón, se ha relacionado en el Caribe con una forma atípica de parkinsonismo. La pulpa del anón contiene toxinas de este grupo. Es una asociación, no una prueba de causa.",
+            "en": "In the Caribbean, frequent use of the fruit and tea of its relatives, soursop and sugar apple, has been linked to an atypical form of parkinsonism. The pulp of sugar apple contains toxins of this group. This is an association, not proof of cause."
+          },
+          "sources": ["caparros-1999", "squamosa-2017"]
+        },
+        {
+          "kind": "harm",
+          "note": {
+            "es": "Las semillas contienen acetogeninas, tóxicas para las células. No use semillas molidas contra los piojos: las de un pariente cercano han lesionado los ojos.",
+            "en": "The seeds contain acetogenins, which are toxic to cells. Do not use crushed seeds against lice: those of a close relative have injured people’s eyes."
+          },
+          "sources": ["chang-1998", "gandhi-2019"]
+        }
+      ]
+    },
+    "anona-colorada": {
+      "findings": [
+        {
+          "kind": "harm",
+          "note": {
+            "es": "El consumo frecuente de la fruta y del té de sus parientes, la guanábana y el anón, se ha relacionado en el Caribe con una forma atípica de parkinsonismo. La pulpa del anón contiene toxinas de este grupo. Es una asociación, no una prueba de causa.",
+            "en": "In the Caribbean, frequent use of the fruit and tea of its relatives, soursop and sugar apple, has been linked to an atypical form of parkinsonism. The pulp of sugar apple contains toxins of this group. This is an association, not proof of cause."
+          },
+          "sources": ["caparros-1999", "squamosa-2017"]
+        },
+        {
+          "kind": "harm",
+          "note": {
+            "es": "No use semillas molidas contra los piojos: las de un pariente cercano han lesionado los ojos.",
+            "en": "Do not use crushed seeds against lice: those of a close relative have injured people’s eyes."
+          },
+          "sources": ["gandhi-2019"]
+        }
+      ]
+    },
+    "balsamo": {
+      "findings": [
+        {
+          "kind": "harm",
+          "note": {
+            "es": "El bálsamo del Perú, la resina de este árbol, es una causa conocida de alergia en la piel: cerca del 2% de la población general da positivo en la prueba.",
+            "en": "Balsam of Peru, the resin of this tree, is a known cause of skin allergy: about 2% of the general population test positive."
+          },
+          "sources": ["alinaghi-2019"]
+        }
+      ]
+    },
+    "burio": {
+      "findings": []
+    },
+    "cachimbo": {
+      "findings": []
+    },
+    "caimito": {
+      "findings": [
+        {
+          "kind": "lab",
+          "note": {
+            "es": "Un extracto de la corteza bajó el azúcar en ensayos de laboratorio y en animales. No se ha demostrado en personas.",
+            "en": "A bark extract lowered blood sugar in laboratory and animal tests. This has not been shown in people."
+          },
+          "sources": ["doan-2018"]
+        }
+      ]
+    },
+    "cana-agria": {
+      "findings": [
+        {
+          "kind": "lab",
+          "note": {
+            "es": "El té de hojas no mejoró la diabetes en ratones.",
+            "en": "Tea made from the leaves did not improve diabetes in mice."
+          },
+          "sources": ["keller-2009"]
+        },
+        {
+          "kind": "lab",
+          "note": {
+            "es": "Un extracto redujo el tamaño de los cristales de la orina en el laboratorio y protegió el riñón de animales. No se ha probado en personas con cálculos.",
+            "en": "An extract made urine crystals smaller in the laboratory and protected animals’ kidneys. It has not been tested in people with stones."
+          },
+          "sources": ["moreno-2021"]
+        }
+      ]
+    },
+    "cana-fistula": {
+      "findings": [
+        {
+          "kind": "people",
+          "note": {
+            "es": "La pulpa del fruto alivió el estreñimiento en ensayos pequeños con niños y adultos mayores, tanto o más que los laxantes comunes. No encontramos ensayos sobre la fiebre ni el reumatismo.",
+            "en": "The fruit pulp eased constipation in small trials with children and older adults, as well as or better than common laxatives. We found no trials for fever or rheumatism."
+          },
+          "sources": ["mozaffarpur-2012", "esmaeilidooki-2016", "sepehr-2022"]
+        }
+      ]
+    },
+    "canelo": {
+      "findings": []
+    },
+    "carambola": {
+      "findings": [
+        {
+          "kind": "harm",
+          "note": {
+            "es": "Puede causar daño a los riñones y convulsiones. El riesgo es mayor con enfermedad renal, pero hay casos en personas con riñones sanos.",
+            "en": "It can cause kidney damage and seizures. The risk is higher with kidney disease, but there are cases in people with healthy kidneys."
+          },
+          "sources": ["yasawardene-2021"]
+        }
+      ]
+    },
+    "cas": {
+      "findings": [
+        {
+          "kind": "lab",
+          "note": {
+            "es": "Un extracto de la pulpa redujo señales de inflamación en células. No prueba que la fruta o el té curen gripes ni diarreas.",
+            "en": "A pulp extract reduced signs of inflammation in cells. That does not show that the fruit or the tea treats colds or diarrhea."
+          },
+          "sources": ["flores-2013"]
+        }
+      ]
+    },
+    "cativo": {
+      "findings": []
+    },
+    "cedro-real": {
+      "findings": [
+        {
+          "kind": "lab",
+          "note": {
+            "es": "Varios compuestos actuaron en el laboratorio contra el parásito de la enfermedad de Chagas, que no es el de la malaria.",
+            "en": "Several compounds acted in the laboratory against the parasite that causes Chagas disease, which is not the malaria parasite."
+          },
+          "sources": ["leite-2008"]
+        }
+      ]
+    },
+    "chirraca": {
+      "findings": [
+        {
+          "kind": "harm",
+          "note": {
+            "es": "No encontramos estudios de esta especie. Otras del mismo género contienen rotenona, un veneno que ha causado muertes al ingerirlo. No tome preparaciones de la raíz.",
+            "en": "We found no studies of this species. Others in its genus contain rotenone, a poison that has killed people who swallowed it. Do not drink preparations of the root."
+          },
+          "sources": ["radad-2019", "tat-2024"]
+        }
+      ]
+    },
+    "comenegro": {
+      "findings": [
+        {
+          "kind": "lab",
+          "note": {
+            "es": "Un extracto de la hoja frenó solo un poco una bacteria de la boca en el laboratorio. No encontramos ensayos en personas para la malaria, la disentería ni el cáncer.",
+            "en": "A leaf extract only slightly slowed one mouth bacterium in the laboratory. We found no trials in people for malaria, dysentery or cancer."
+          },
+          "sources": ["mathew-2016"]
+        }
+      ]
+    },
+    "copal": {
+      "findings": []
+    },
+    "copey": {
+      "findings": []
+    },
+    "guacimo": {
+      "findings": [
+        {
+          "kind": "people",
+          "note": {
+            "es": "En un ensayo con 40 personas con diabetes tipo 2, una mezcla de guácimo y sardinillo bajó el azúcar en 90 días. No se sabe cuál de las dos plantas actuó. No deje su tratamiento.",
+            "en": "In a trial of 40 people with type 2 diabetes, a mixture of guácimo and sardinillo lowered blood sugar over 90 days. It does not show which plant worked. Do not stop your treatment."
+          },
+          "sources": ["pascoe-2021"]
+        }
+      ]
+    },
+    "guanabana": {
+      "findings": [
+        {
+          "kind": "harm",
+          "note": {
+            "es": "La pulpa también contiene anonacina, una sustancia que daña neuronas en animales. Un estudio calculó unos 15 mg por fruta y 0,14 mg por taza de té de hojas.",
+            "en": "The pulp also contains annonacin, a substance that damages nerve cells in animals. One study estimated about 15 mg in a fruit and 0.14 mg in a cup of leaf tea."
+          },
+          "sources": ["champy-2005"]
+        },
+        {
+          "kind": "harm",
+          "note": {
+            "es": "En el Caribe, el consumo de la fruta y del té se ha relacionado con una forma atípica de parkinsonismo, y con síntomas más graves en personas que ya tienen párkinson. Es una asociación, no una prueba de causa.",
+            "en": "In the Caribbean, eating the fruit and drinking the tea has been linked to an atypical form of parkinsonism, and to worse symptoms in people who already have Parkinson’s disease. This is an association, not proof of cause."
+          },
+          "sources": [
+            "caparros-1999",
+            "lannuzel-2007",
+            "cleret-2022",
+            "ribeyron-2026"
+          ]
+        },
+        {
+          "kind": "people",
+          "note": {
+            "es": "Una revisión de 2020 consideró bien tolerado el extracto de hoja, y un ensayo lo comparó con placebo en 28 personas con cáncer colorrectal durante 8 semanas. Ninguno muestra que cure el cáncer, y son demasiado cortos para descartar un daño lento a los nervios.",
+            "en": "A 2020 review judged the leaf extract well tolerated, and one trial compared it with placebo in 28 people with colorectal cancer for 8 weeks. Neither shows that it cures cancer, and they are too short to rule out slow nerve damage."
+          },
+          "sources": ["chan-2020", "indrawati-2017"]
+        }
+      ]
+    },
+    "guanabana-cimarrona": {
+      "findings": [
+        {
+          "kind": "harm",
+          "note": {
+            "es": "El consumo frecuente de la fruta y del té de sus parientes, la guanábana y el anón, se ha relacionado en el Caribe con una forma atípica de parkinsonismo. La pulpa del anón contiene toxinas de este grupo. Es una asociación, no una prueba de causa.",
+            "en": "In the Caribbean, frequent use of the fruit and tea of its relatives, soursop and sugar apple, has been linked to an atypical form of parkinsonism. The pulp of sugar apple contains toxins of this group. This is an association, not proof of cause."
+          },
+          "sources": ["caparros-1999", "squamosa-2017"]
+        },
+        {
+          "kind": "harm",
+          "note": {
+            "es": "Sus semillas contienen acetogeninas, tóxicas para las células, como las de la guanábana.",
+            "en": "Its seeds contain acetogenins, which are toxic to cells, like those of soursop."
+          },
+          "sources": ["liaw-2005"]
+        }
+      ]
+    },
+    "guarumo": {
+      "findings": [
+        {
+          "kind": "people",
+          "note": {
+            "es": "En dos estudios pequeños (22 y 12 personas con diabetes tipo 2), la infusión o el extracto de hojas bajó el azúcar. En uno, volvió a subir al suspenderlo. Puede sumarse al efecto de sus medicinas: hable antes con su médico.",
+            "en": "In two small studies (22 and 12 people with type 2 diabetes), a leaf infusion or extract lowered blood sugar. In one, it rose again after stopping. It may add to the effect of your medicines, so talk to your doctor first."
+          },
+          "sources": ["herrera-2004", "revilla-2007"]
+        }
+      ]
+    },
+    "guayaba-chilena": {
+      "findings": [
+        {
+          "kind": "lab",
+          "note": {
+            "es": "Un extracto de la cáscara redujo señales de inflamación en células. No se probó el té de hojas ni a personas.",
+            "en": "A peel extract reduced signs of inflammation in cells. The leaf tea was not tested, and neither were people."
+          },
+          "sources": ["minello-2024"]
+        }
+      ]
+    },
+    "guayabo": {
+      "findings": [
+        {
+          "kind": "people",
+          "note": {
+            "es": "Dos ensayos pequeños con adultos: la decocción de hojas acortó la diarrea aguda, y unas cápsulas de extracto acortaron el dolor de estómago. Una revisión de 2024 pide más estudios. Tomar suero oral sigue siendo lo primero.",
+            "en": "Two small trials in adults: a leaf decoction shortened acute diarrhea, and capsules of leaf extract shortened the stomach pain. A 2024 review asks for more studies. Rehydration still comes first."
+          },
+          "sources": ["birdi-2020", "lozoya-2002", "garrido-2024"]
+        },
+        {
+          "kind": "people",
+          "note": {
+            "es": "Para el azúcar en la sangre no está claro: en un ensayo con personas sanas, comer 400 g de guayaba con cáscara al día la subió.",
+            "en": "For blood sugar the picture is unclear: in a trial with healthy people, eating 400 g of guava with its peel every day raised it."
+          },
+          "sources": ["kumari-2016"]
+        }
+      ]
+    },
+    "hoja-santa": {
+      "findings": [
+        {
+          "kind": "harm",
+          "note": {
+            "es": "Su aceite es rico en safrol, que ha dañado el hígado de ratas. En una prueba de laboratorio, el safrol no causó mutaciones. No se sabe cuánto té sería seguro.",
+            "en": "Its oil is rich in safrole, which has damaged the liver of rats. In one laboratory test, safrole caused no mutations. No one knows how much tea would be safe."
+          },
+          "sources": ["salleh-2021", "liu-1999", "munoz-2025"]
+        }
+      ]
+    },
+    "indio-desnudo": {
+      "findings": [
+        {
+          "kind": "lab",
+          "note": {
+            "es": "Los extractos redujeron la inflamación en animales y frenaron el virus del herpes en el laboratorio.",
+            "en": "Extracts reduced inflammation in animals and slowed the herpes virus in the laboratory."
+          },
+          "sources": ["noguera-2004", "alvarez-2015"]
+        }
+      ]
+    },
+    "jaboncillo": {
+      "findings": []
+    },
+    "jicaro": {
+      "findings": []
+    },
+    "jobo": {
+      "findings": [
+        {
+          "kind": "lab",
+          "note": {
+            "es": "Una fracción de la hoja redujo la diarrea en ratas. La página menciona la corteza, que no se probó.",
+            "en": "A leaf fraction reduced diarrhea in rats. The page mentions the bark, which was not tested."
+          },
+          "sources": ["ogunro-2023"]
+        },
+        {
+          "kind": "harm",
+          "note": {
+            "es": "Un extracto de la hoja hizo contraer el útero de ratas en el laboratorio. Evítelo en el embarazo.",
+            "en": "A leaf extract made rat uterus contract in the laboratory. Avoid it in pregnancy."
+          },
+          "sources": ["pakoussi-2018"]
+        }
+      ]
+    },
+    "lengua-de-vaca": {
+      "findings": []
+    },
+    "madero-negro": {
+      "findings": [
+        {
+          "kind": "people",
+          "note": {
+            "es": "En ensayos en Filipinas, una preparación para la piel funcionó de forma parecida al azufre al 5% contra la sarna. No se comparó con los tratamientos recomendados hoy.",
+            "en": "In trials in the Philippines, a skin preparation worked about as well as 5% sulfur against scabies. It was not compared with the treatments recommended today."
+          },
+          "sources": ["pasion-2025"]
+        }
+      ]
+    },
+    "mamon": {
+      "findings": [
+        {
+          "kind": "harm",
+          "note": {
+            "es": "No coma las semillas. Contienen hipoglicina A y MCPG, dos toxinas que en otras frutas de la familia se han relacionado con bajones peligrosos de azúcar y daño cerebral. No encontramos pruebas de que tostarlas las elimine.",
+            "en": "Do not eat the seeds. They contain hypoglycin A and MCPG, two toxins that, in other fruits of the family, have been linked to dangerous drops in blood sugar and brain illness. We found no evidence that roasting removes them."
+          },
+          "sources": ["sanford-2018"]
+        }
+      ]
+    },
+    "mamon-chino": {
+      "findings": [
+        {
+          "kind": "lab",
+          "note": {
+            "es": "Hay efectos sobre el azúcar en el laboratorio y en animales. No se han demostrado en personas.",
+            "en": "There are effects on blood sugar in laboratory and animal tests. They have not been shown in people."
+          },
+          "sources": ["tsong-2021"]
+        }
+      ]
+    },
+    "manu": {
+      "findings": [
+        {
+          "kind": "lab",
+          "note": {
+            "es": "Un extracto de las hojas actuó en el laboratorio contra el parásito de la leishmaniasis. La página menciona la corteza.",
+            "en": "A leaf extract acted in the laboratory against the leishmaniasis parasite. The page mentions the bark."
+          },
+          "sources": ["gachet-2010"]
+        }
+      ]
+    },
+    "nispero": {
+      "findings": []
+    },
+    "papaturro": {
+      "findings": []
+    },
+    "papaya": {
+      "findings": [
+        {
+          "kind": "people",
+          "note": {
+            "es": "En un estudio piloto con 60 niños en Nigeria, las semillas secas con miel eliminaron parásitos en 23 de 30, frente a 5 de 30 con miel sola. No se comparó con un antiparasitario.",
+            "en": "In a pilot study of 60 children in Nigeria, dried seeds with honey cleared parasites in 23 of 30, against 5 of 30 with honey alone. It was not compared with a deworming medicine."
+          },
+          "sources": ["okeniyi-2007"]
+        },
+        {
+          "kind": "harm",
+          "note": {
+            "es": "Evite la papaya verde en el embarazo: su látex causa contracciones del útero en ratas. La fruta madura no mostró ese efecto.",
+            "en": "Avoid unripe papaya in pregnancy: its latex causes contractions of the uterus in rats. Ripe fruit did not show this effect."
+          },
+          "sources": ["adebiyi-2002"]
+        }
+      ]
+    },
+    "papayillo": {
+      "findings": []
+    },
+    "peine-de-mico": {
+      "findings": []
+    },
+    "pochote-de-agua": {
+      "findings": []
+    },
+    "quina": {
+      "findings": [
+        {
+          "kind": "people",
+          "note": {
+            "es": "La quinina, la medicina que se extrae de la corteza, sí trata la malaria. Para la malaria grave, el artesunato salva más vidas. La malaria es una emergencia: vaya al hospital, no use la corteza.",
+            "en": "Quinine, the medicine extracted from the bark, does treat malaria. For severe malaria, artesunate saves more lives. Malaria is an emergency: go to a hospital, do not use the bark."
+          },
+          "sources": ["sinclair-2012"]
+        },
+        {
+          "kind": "harm",
+          "note": {
+            "es": "La quinina puede causar daño grave a los riñones, incluso la muerte. Una quina de esta especie es sospechosa en intoxicaciones que afectaron el corazón.",
+            "en": "Quinine can cause severe kidney damage and even death. This species is among the plants suspected in poisonings that affected the heart."
+          },
+          "sources": ["page-2017", "durasnel-2014"]
+        }
+      ]
+    },
+    "sardinillo": {
+      "findings": [
+        {
+          "kind": "people",
+          "note": {
+            "es": "En un ensayo con 40 personas con diabetes tipo 2, una mezcla de sardinillo y guácimo bajó el azúcar en 90 días. No se sabe cuál de las dos plantas actuó, y eso no valida el té. No deje su tratamiento.",
+            "en": "In a trial of 40 people with type 2 diabetes, a mixture of sardinillo and guácimo lowered blood sugar over 90 days. It does not show which plant worked, and it does not validate the tea. Do not stop your treatment."
+          },
+          "sources": ["pascoe-2021"]
+        }
+      ]
+    },
+    "sotacaballo": {
+      "findings": []
+    },
+    "tamarindo": {
+      "findings": [
+        {
+          "kind": "people",
+          "note": {
+            "es": "En un ensayo pequeño, 20 g de pulpa al día no cambiaron el peso, el azúcar, el colesterol ni la presión más que el grupo de control.",
+            "en": "In a small trial, 20 g of pulp a day did not change weight, blood sugar, cholesterol or blood pressure more than in the control group."
+          },
+          "sources": ["asgary-2020"]
+        },
+        {
+          "kind": "harm",
+          "note": {
+            "es": "Aumenta la cantidad de aspirina y de ibuprofeno que llega a la sangre. Tenga cuidado si los toma.",
+            "en": "It increases how much aspirin and ibuprofen reach the blood. Take care if you use them."
+          },
+          "sources": ["mustapha-1996", "garba-2003"]
+        }
+      ]
+    },
+    "targua": {
+      "findings": [
+        {
+          "kind": "lab",
+          "note": {
+            "es": "La savia frenó en el laboratorio una parte del sistema de defensa ligada a la inflamación.",
+            "en": "The sap slowed, in the laboratory, a part of the immune system linked to inflammation."
+          },
+          "sources": ["tsacheva-2004"]
+        },
+        {
+          "kind": "people",
+          "note": {
+            "es": "El crofelemer, una medicina purificada de otra especie (Croton lechleri), alivió la diarrea de personas con VIH. Eso no prueba la savia de este árbol.",
+            "en": "Crofelemer, a medicine purified from another species (Croton lechleri), eased diarrhea in people with HIV. That does not test the sap of this tree."
+          },
+          "sources": ["macarthur-2013"]
+        }
+      ]
+    }
+  }
+}

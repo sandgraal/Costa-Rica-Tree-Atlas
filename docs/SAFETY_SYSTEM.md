@@ -1,19 +1,19 @@
 # Safety Information System
 
 **Last Updated:** 2026-02-12  
-**Status:** ✅ Complete - All 180 species have comprehensive safety data (EN+ES)  
+**Status:** ✅ Complete - All 174 species have comprehensive safety data (EN+ES)  
 **Implementation:** Schema complete, components exist, integration verification recommended
 
 ## Overview
 
 The Costa Rica Tree Atlas includes a comprehensive safety information system to prevent harm to users, children, pets, and property. This system addresses a critical gap in tree documentation by providing detailed warnings about toxic, hazardous, and dangerous tree species.
 
-**Current Coverage:** All 180 species in the atlas have toxicity fields in their frontmatter (100% coverage). Safety data is researched and documented in both English and Spanish.
+**Current Coverage:** All 174 species in the atlas have toxicity fields in their frontmatter (100% coverage). The child and pet flags were checked against sources on 2026-12-27; the other fields and notes mostly name no source and have not been checked.
 
 **Implementation Status:**
 
 - ✅ Schema defined in `contentlayer.config.ts` (100% complete)
-- ✅ All safety fields added to all 180 tree MDX files per locale (100% coverage)
+- ✅ All safety fields added to all 174 tree MDX files per locale (100% coverage)
 - ✅ Safety components created (`SafetyCard`, `SafetyBadge`, `SafetyWarning`, `SafetyIcon`, `SafetyDisclaimer`)
 - ✅ Translations in `messages/en.json` and `messages/es.json`
 - ⚠️ Component integration status: Components imported in tree detail page but usage in rendering needs verification
@@ -30,7 +30,7 @@ All tree profiles can now include the following safety information:
 - **Skin Contact Risk**: none → severe (for dermatitis, chemical burns)
 - **Allergen Risk**: none → high (for pollen and contact allergies)
 - **Structural Risks**: Physical hazards (falling-branches, sharp-spines, explosive-pods, aggressive-roots, brittle-wood, heavy-fruit)
-- **Boolean Flags**: childSafe, petSafe, requiresProfessionalCare
+- **Boolean Flags**: childSafe, petSafe, requiresProfessionalCare. Leave `childSafe` or `petSafe` out when it is not known: the page then says "Not known". `true` needs a source in [`reports/safety-evidence.json`](../reports/safety-evidence.json), and `tests/safety-evidence.test.ts` enforces it. See [SAFETY_EVIDENCE_REVIEW.md](SAFETY_EVIDENCE_REVIEW.md)
 - **Detail Fields**: Comprehensive text descriptions for toxicityDetails, skinContactDetails, allergenDetails, structuralRiskDetails, safetyNotes, wildlifeRisks
 
 ### UI Components
@@ -195,7 +195,7 @@ When adding safety information, use authoritative sources:
 ## Completed Enhancements
 
 ✅ **Critical Species Documentation**: Manchineel (_Hippomane mancinella_) and Yellow Oleander (_Thevetia peruviana_) now documented
-✅ **All 180 species** have safety frontmatter fields
+✅ **All 174 species** have safety frontmatter fields
 ✅ **Safety components** created and ready for integration
 
 ## Future Enhancements
@@ -252,7 +252,7 @@ Planned improvements include:
 
 **Content:**
 
-- ✅ **All 180 tree MDX files per locale** in `content/trees/en/` and `content/trees/es/` have `toxicityLevel` field
+- ✅ **All 174 tree MDX files per locale** in `content/trees/en/` and `content/trees/es/` have `toxicityLevel` field
 - ✅ **100% coverage** - Every species has safety assessment
 
 ### Build & Deployment

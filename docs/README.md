@@ -34,6 +34,7 @@ Implementation and infrastructure documentation:
 - **[IMAGE_OPTIMIZATION.md](./IMAGE_OPTIMIZATION.md)** - Sharp-based optimization: 129 trees, 109 optimized, automated workflows
 - **[IMAGE_REVIEW_SYSTEM.md](./IMAGE_REVIEW_SYSTEM.md)** - 3-layer human-in-the-loop image quality control system (Priority 0.2)
 - **[SECURITY_SETUP.md](./SECURITY_SETUP.md)** - Security workflows, admin setup, MFA (⚠️ auth needs fixes - Priority 0.1)
+- **[REMEDY_EVIDENCE_REVIEW.md](./REMEDY_EVIDENCE_REVIEW.md)** - What studies say about the home remedies on 47 species pages
 - **[SAFETY_SYSTEM.md](./SAFETY_SYSTEM.md)** - 13 safety fields, 100% coverage, component verification pending (Priority 0.3)
 - **[PERFORMANCE_OPTIMIZATION.md](./PERFORMANCE_OPTIMIZATION.md)** - Lighthouse optimization: 99/100 desktop, 90/100 mobile (complete)
 
@@ -47,10 +48,10 @@ Roadmap and testing documentation:
 
 ### Content Metrics
 
-- ✅ **180 species** documented with bilingual content (EN+ES)
-- ✅ **100% safety coverage** - All 180 trees have complete 13-field safety data
+- ✅ **174 species** documented with bilingual content (EN+ES)
+- ✅ **100% safety coverage** - All 174 trees have complete 13-field safety data
 - ✅ **150 glossary terms** with inline tooltips
-- ✅ **180 species** with comprehensive care & cultivation guidance
+- ✅ **174 species** with comprehensive care & cultivation guidance
 - ✅ **20 comparison guides** (100% of 20 target)
 
 ### Technical Achievement
@@ -66,7 +67,7 @@ Roadmap and testing documentation:
 
 - 🚀 **v1.1 Production** - Core site complete, community features shipped
 - 🔄 **Remaining Work** - Render-blocking CSS, search analytics, offline enhancements
-- 🟡 **Coverage** - 180 of the 250-species Deep-250 target documented
+- 🟡 **Coverage** - 174 species documented; proving their facts comes before adding more
 
 ## 📦 Archive
 

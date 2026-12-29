@@ -565,17 +565,16 @@
   },
   "identify": {
     "title": "Identify a Tree",
-    "subtitle": "Upload a clear photo of a tree or leaf to find the closest matches in the atlas.",
+    "subtitle": "Take or upload a clear photo of a leaf, flower, fruit or bark to see the closest matches.",
     "uploadLabel": "Tree photo",
-    "uploadHelp": "JPG or PNG, up to 10MB.",
+    "uploadHelp": "One plant per photo, close up and in focus. Flowers and fruit work best.",
     "submit": "Identify tree",
     "loading": "Analyzing image...",
     "resultsTitle": "Best matches",
-    "noResults": "No matching trees found. Try another photo.",
-    "labelsTitle": "Detected labels",
-    "matchScore": "Match score: {score}%",
+    "noResults": "No plant recognised in this photo. Try another one, closer and in focus.",
+    "matchScore": "Pl@ntNet confidence: {score}%",
     "errorMissingFile": "Please select an image to upload.",
-    "errorFailed": "We couldn't identify that image. Please try another.",
+    "errorFailed": "Something went wrong and the photo was not identified. Try again.",
     "maintenanceTitle": "Feature Temporarily Unavailable",
     "maintenanceMessage": "We're working on making this feature both usable and secure. The tree identification tool will be available again soon.",
     "maintenanceNote": "In the meantime, you can browse our tree directory or use the search feature to find trees manually.",
@@ -583,7 +582,17 @@
     "metaTitle": "Identify Trees - Costa Rica Tree Atlas",
     "metaDescription": "Upload a photo of a tree and use AI to identify Costa Rican tree species.",
     "structuredName": "Costa Rica Tree Identifier",
-    "structuredDescription": "AI-powered tree identification tool."
+    "structuredDescription": "AI-powered tree identification tool.",
+    "previewAlt": "The photo you chose",
+    "privacy": "Your photo is sent to <link>Pl@ntNet</link>, which does the identification. We remove its location data first and do not store it.",
+    "safetyWarning": "A photo match can be wrong. Never eat, touch or use a plant as medicine because of this result. Some poisonous trees look like edible ones.",
+    "unsure": "We are not sure about this one. Try a sharper photo, or one of the flower or fruit.",
+    "inAtlas": "In the atlas:",
+    "genusOnly": "This species is not in the atlas. These pages cover the same genus, not this tree:",
+    "notInAtlas": "This species is not in the atlas.",
+    "errorUnreadable": "Your browser could not open that file as a photo. Try a JPG or PNG.",
+    "errorRateLimited": "Too many photos in a short time. Try again in an hour.",
+    "errorQuota": "Today's identifications have run out. Try again tomorrow."
   },
   "identificationKey": {
     "metaTitle": "Identification Key - Costa Rica Tree Atlas",
@@ -770,6 +779,8 @@
     "description": "Discover when Costa Rica's trees flower and fruit throughout the year. Plan your nature visits with our phenological calendar.",
     "pageTitle": "Seasonal Calendar",
     "pageDescription": "Discover when Costa Rica's trees are flowering and fruiting throughout the year. Includes local holidays and environmental events.",
+    "monthsUnverified": "Most of these months have not been verified. Each tree's page says which ones have a source.",
+    "unverified": "not verified",
     "climateTitle": "Costa Rica's Tropical Climate",
     "climateDescription": "Costa Rica has two main seasons that influence tree flowering and fruiting patterns. The dry season triggers many species to flower, while the wet season supports fruit development.",
     "drySeason": "Dry Season (Verano)",
@@ -870,6 +881,8 @@
     "requiresProfessionalCare": "Requires Professional Care",
     "yes": "Yes",
     "no": "No",
+    "notKnown": "Not known",
+    "notKnownExplained": "“Not known” means we found no reliable source, not that the tree is safe. The notes below may predate this review and may have no source. Watch children and pets.",
     "unknown": "Unknown",
     "levels": {
       "none": "None",
@@ -925,7 +938,7 @@
     "disclaimer": {
       "title": "Safety Information Disclaimer",
       "content": "Safety information is provided for educational purposes only. Individual reactions may vary significantly based on age, health status, amount of exposure, and individual sensitivity. Always supervise children around plants. Consult a medical professional or certified arborist for specific concerns. The Costa Rica Tree Atlas is not liable for injuries or damages resulting from interaction with trees described in this guide.",
-      "sources": "Information compiled from authoritative toxicology sources, scientific literature, and medical case reports.",
+      "sources": "Only the child and pet answers that link a source have been checked against it. Most other safety notes have not been checked yet.",
       "supervision": "Always supervise children around plants",
       "medical": "Consult medical professional if unsure",
       "emergency": "Seek immediate medical attention if poisoning occurs"
@@ -1061,7 +1074,6 @@
     "recordedDate": "Recorded",
     "readMore": "Read full story",
     "backToList": "Back to Oral Histories",
-    "noEntries": "No oral histories available yet.",
     "themeMedicine": "Medicine",
     "themeCeremony": "Ceremony",
     "themeFood": "Food",
@@ -2572,12 +2584,40 @@
     "questionLearn": "How to recognize it",
     "questionRecord": "See the photos on iNaturalist",
     "limitsTitle": "What this cannot tell you",
-    "limitSeasons": "The atlas’s fruiting months need review. Out of {records} dated photos of native trees in fruit, {inside}% fall in the months the atlas gives; chance alone would give {expected}%. That is why photographed months are shown separately, and why trees listed as fruiting all year count only in the months they were photographed. Photos counted on {date}.",
+    "limitSeasons": "The atlas’s fruiting months need review. Out of {records} dated photos of native trees in fruit, {inside}% fall in the months the atlas gives; chance alone would give {expected}%. That is why photographed months are shown separately, and why trees listed as fruiting all year count only in the months they were photographed. Photos counted on {date}. Some months were corrected with these photos in view, so this comparison is not an independent test.",
     "limitPhotos": "A photo marked as fruit may show unripe fruit or old pods. A month without photos may only mean nobody looked.",
     "limitEnough": "Three species in fruit do not guarantee enough food. Plant several of each: some trees skip years, and some need a partner nearby to bear fruit.",
     "limitClimate": "The climate estimate uses temperature alone, at 6 °C per 1,000 m. Rain, soil and wind matter too.",
     "limitCoverage": "The atlas covers a small part of the country’s trees. An empty month may be a gap in the atlas and not in the forest. Ask a local nursery before you plant.",
     "planHelpUnproven": "{count, plural, one {Add this species and} other {Add these # species and}} every month that can reach {goal} species in fruit will. A smaller group may exist.",
     "short": "Still under {goal} species: {months}. The atlas knows too few suitable trees here for that time."
+  },
+  "howWeKnow": {
+    "title": "How we know",
+    "unverified": "Not verified",
+    "unverifiedNote": "No source or field sighting has been matched to these yet.",
+    "seen": "seen by {name}, {date}",
+    "seenAt": "seen by {name} in {place}, {date}",
+    "facts": {
+      "nativeRegion": "Native region",
+      "maxHeight": "Maximum height",
+      "elevation": "Elevation",
+      "uses": "Uses",
+      "floweringSeason": "Flowering months",
+      "fruitingSeason": "Fruiting months"
+    }
+  },
+  "remedies": {
+    "title": "Home remedies: what studies say",
+    "intro": "This page describes traditional uses. A long tradition does not prove that a remedy works, or that it does not.",
+    "kinds": {
+      "harm": "Risk",
+      "people": "Studied in people",
+      "lab": "Laboratory or animals only"
+    },
+    "sources": "Sources",
+    "noTrials": "We found no study in people that tested these remedies. That does not mean that they work, that they do not work, or that they are safe.",
+    "advice": "This is not medical advice. Do not replace a treatment with a plant, and ask first if you are pregnant, take medicines, or the remedy is for a child.",
+    "reviewed": "PubMed searched: {date}."
   }
 }

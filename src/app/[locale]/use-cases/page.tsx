@@ -37,7 +37,6 @@ const USE_CASES = [
     tags: [],
     safetyFilter: {
       childSafe: true,
-      petSafe: true,
     },
   },
   {
@@ -182,9 +181,6 @@ function UseCaseCard({
   }
   if (useCase.safetyFilter?.childSafe) {
     searchParams.append("childSafe", "true");
-  }
-  if (useCase.safetyFilter?.petSafe) {
-    searchParams.append("petSafe", "true");
   }
 
   const searchUrl = `/trees?${searchParams.toString()}`;

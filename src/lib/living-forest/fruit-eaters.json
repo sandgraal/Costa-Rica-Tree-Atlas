@@ -1,13 +1,6 @@
 {
   "aguacatillo": {
-    "birds": "The Resplendent Quetzal can eat up to **50 Aguacatillo fruits per day** during the breeding season."
-  },
-  "ajo": {
-    "mammals": "Nutritious seeds feed agoutis, peccaries, and other wildlife"
-  },
-  "alcornoque": {
-    "birds": "Its abundant fruits attract tapirs, peccaries, agoutis, and large birds",
-    "mammals": "Its abundant fruits attract tapirs, peccaries, agoutis, and large birds"
+    "birds": "The Resplendent Quetzal eats the fruit of Aguacatillo and other wild avocado relatives."
   },
   "almendro": {
     "birds": "**Toucans**: Feed on fruits and nest in cavities",
@@ -17,12 +10,6 @@
   "anona": {
     "birds": "**Birds**: Eat pulp, spread seeds"
   },
-  "anona-colorada": {
-    "birds": "**Food source**: Fruits feed monkeys, bats, birds, coatis, agoutis",
-    "monkeys": "**Food source**: Fruits feed monkeys, bats, birds, coatis, agoutis",
-    "bats": "Fruit-eating bats",
-    "mammals": "**Food source**: Fruits feed monkeys, bats, birds, coatis, agoutis"
-  },
   "balsa": {
     "birds": "**Parrots**: Eat unripe seeds",
     "mammals": "**Squirrels**: Occasional seed consumers"
@@ -31,11 +18,6 @@
     "monkeys": "**Primates**: White-faced capuchins, spider monkeys (eat pod pulp)",
     "bats": "**Bats**: Fruit bats assist seed dispersal",
     "mammals": "**Agoutis**: Central American agoutis cache and disperse seeds"
-  },
-  "cachimbo": {
-    "birds": "**Wildlife Food Source**: The white arils surrounding the seeds are consumed by numerous bird species, primates, and other arboreal mammals.",
-    "monkeys": "**Mammals**: Howler monkeys, spider monkeys, kinkajous feed on seed arils",
-    "mammals": "**Mammals**: Howler monkeys, spider monkeys, kinkajous feed on seed arils"
   },
   "caimito": {
     "birds": "**Birds**: Many species eat ripe fruit",
@@ -53,7 +35,7 @@
     "mammals": "**Rodents**: Consume fallen seeds"
   },
   "canelo": {
-    "birds": "the Resplendent Quetzal, which swallows the fruit whole and later regurgitates the seed"
+    "birds": "resplendent quetzals are the main dispersers of its seeds"
   },
   "caoba": {
     "birds": "**Parrots**: Consume and destroy many seeds",
@@ -72,9 +54,6 @@
     "birds": "**Birds**: Eat ripe fallen fruit",
     "mammals": "**Small mammals**: Consume fruit"
   },
-  "cedro-macho": {
-    "mammals": "Pacas, squirrels, and peccaries also consume the seeds."
-  },
   "chicalaba": {
     "birds": "Wild animals adapted to oak-cloud forest, including squirrels and acorn-dependent birds, safely rely on acorns as a normal food source.",
     "mammals": "Wild animals adapted to oak-cloud forest, including squirrels and acorn-dependent birds, safely rely on acorns as a normal food source."
@@ -82,11 +61,8 @@
   "chilillo": {
     "birds": "Highland birds are documented consuming the ripe berries without reported ill effect, consistent with general frugivore use of fleshy-fruited cloud-forest trees."
   },
-  "ciprecillo": {
-    "birds": "**Resplendent Quetzal** (_Pharomachrus mocinno_) — Known to consume podocarp fruit in Costa Rica"
-  },
   "comenegro": {
-    "birds": "Fruits eaten by many bird species (toucans, guans, parrots, tanagers)"
+    "birds": "Birds eat the ripe fruits and spread the seeds"
   },
   "contra": {
     "birds": "fruits are consumed and dispersed by birds."
@@ -220,6 +196,12 @@
   "laurel": {
     "birds": "**Seeds**: Eaten by birds"
   },
+  "lechoso": {
+    "birds": "Toucans — Eat and disperse fruit",
+    "monkeys": "Spider monkeys — Major fruit consumers",
+    "bats": "Bats — Nocturnal fruit dispersers",
+    "mammals": "Agoutis — Cache fallen fruit"
+  },
   "lechoso-montanero": {
     "birds": "**Food source**: Fruits eaten by monkeys, bats, toucans, trogons, and other frugivores",
     "monkeys": "**Food source**: Fruits eaten by monkeys, bats, toucans, trogons, and other frugivores",
@@ -227,8 +209,9 @@
     "mammals": "**Wildlife Food Source**: The edible fruits provide important nutrition for frugivorous bats, monkeys, birds (especially toucans and trogons), and other forest mammals"
   },
   "lengua-de-vaca": {
-    "birds": "Its abundant small berries ripen over an extended season and attract dozens of bird species",
-    "bats": "**Seed rain catalyst**: Attracts fruit-eating birds and bats that deposit seeds of other forest species beneath the canopy"
+    "birds": "many birds and mammals, including squirrel monkeys and several tanagers",
+    "monkeys": "many birds and mammals, including squirrel monkeys and several tanagers",
+    "mammals": "many birds and mammals, including squirrel monkeys and several tanagers"
   },
   "lorito": {
     "birds": "Berries are important food source for montane birds"
@@ -238,11 +221,6 @@
   },
   "manu": {
     "birds": "Primarily by large frugivorous birds — toucans, guans, bellbirds"
-  },
-  "mastate": {
-    "monkeys": "During fruiting season (May-Sept), watch for monkeys feeding in crown",
-    "bats": "**Bats**: Fruit bats disperse seeds at night",
-    "mammals": "**Other Mammals**: Kinkajous, coatis, peccaries feed on fallen fruits"
   },
   "matapalo": {
     "birds": "Yet despite this seemingly sinister behavior, strangler figs are among the **most important trees in tropical ecosystems**—their figs feed hundreds of species of birds,",
@@ -274,10 +252,6 @@
     "bats": "**Bats**: Fruit and seed consumers",
     "mammals": "**Tapirs**: Eat fallen fruit and seeds"
   },
-  "palma-cacho-de-venado": {
-    "birds": "**Keystone food resource**: Fruits are consumed by an extraordinary diversity of mammals, birds, and fish — often ranked among the top 10 most important wildlife food",
-    "mammals": "**Keystone food resource**: Fruits are consumed by an extraordinary diversity of mammals, birds, and fish — often ranked among the top 10 most important wildlife food"
-  },
   "palma-de-escoba": {
     "birds": "**Seed dispersal network**: Fruits are consumed and dispersed by toucans, trogons, bellbirds, and other frugivorous birds."
   },
@@ -291,9 +265,6 @@
   "papaturro": {
     "bats": "**Bats**: Consume ripe fruit",
     "mammals": "**Coatis and raccoons**: Eat fallen fruit"
-  },
-  "papayillo": {
-    "birds": "**Birds**: Mountain thrushes, tanagers, and other fruit-eating birds feed on ripe fruit; the quetzal has been observed feeding on ripe Papayillo fruit"
   },
   "peine-de-mico": {
     "birds": "Scarlet Macaws feed on seeds here",

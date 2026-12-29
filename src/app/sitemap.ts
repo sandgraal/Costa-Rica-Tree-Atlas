@@ -41,11 +41,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Static section pages for both locales.
   //
-  // `/identify`, `/favorites`, `/api-docs`, `/contribute/photo`,
-  // `/oral-histories` and every `/education/*` sub-route were missing here
-  // despite being live and carrying full `alternates.languages` page metadata —
-  // including `/oral-histories`, which had no inbound link of any kind and was
-  // therefore reachable only by typing the URL.
+  // `/identify`, `/favorites`, `/api-docs`, `/contribute/photo` and every
+  // `/education/*` sub-route were missing here despite being live and carrying
+  // full `alternates.languages` page metadata.
+  //
+  // `/oral-histories` is left out on purpose: it has no entries and shows "not found"
+  // until one is published (docs/archive/oral-histories/README.md).
   const staticPages: MetadataRoute.Sitemap = [
     ...bilingualPages("", { changeFrequency: "weekly", priority: 1.0 }),
     ...bilingualPages("/trees", { changeFrequency: "weekly", priority: 0.9 }),
@@ -101,10 +102,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bilingualPages("/glossary", {
       changeFrequency: "monthly",
       priority: 0.7,
-    }),
-    ...bilingualPages("/oral-histories", {
-      changeFrequency: "monthly",
-      priority: 0.6,
     }),
     ...bilingualPages("/safety", { changeFrequency: "monthly", priority: 0.7 }),
     ...bilingualPages("/conservation", {

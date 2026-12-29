@@ -10,6 +10,7 @@ import type { NextConfig } from "next";
 import { withContentlayer } from "next-contentlayer2";
 import createNextIntlPlugin from "next-intl/plugin";
 import { validateEnv } from "./src/lib/env/schema";
+import { retiredTreeRedirects } from "./src/lib/trees/retired-slugs";
 
 // Validate environment variables at build time
 validateEnv();
@@ -70,6 +71,7 @@ const nextConfig: NextConfig = {
       destination: "https://costaricatreeatlas.org/:path*",
       permanent: true,
     },
+    ...retiredTreeRedirects(),
   ],
 
   // Security headers. CSP itself is set per-request in middleware.ts.

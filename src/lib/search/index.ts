@@ -407,17 +407,16 @@ export function filterTrees(trees: Tree[], filter: TreeFilter): Tree[] {
     }
 
     if (filter.nonToxic === true) {
-      // nonToxic means toxicityLevel is "none" or undefined
-      const toxicity = tree.toxicityLevel;
-      if (toxicity && toxicity !== "none") {
+      // nonToxic means toxicityLevel is "none"; an unverified tree is not known safe
+      if (tree.toxicityLevel !== "none") {
         return false;
       }
     }
 
     if (filter.lowRisk === true) {
-      // lowRisk means toxicityLevel is "none", "low", or undefined
+      // lowRisk means toxicityLevel is "none" or "low"; an unverified tree is excluded
       const toxicity = tree.toxicityLevel;
-      if (toxicity && toxicity !== "none" && toxicity !== "low") {
+      if (toxicity !== "none" && toxicity !== "low") {
         return false;
       }
     }

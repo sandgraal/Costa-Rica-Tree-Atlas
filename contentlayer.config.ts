@@ -583,7 +583,7 @@ export const OralHistory = defineDocumentType(() => ({
     narrator: {
       type: "string",
       description:
-        "Name of the person sharing the story (or 'Community Elder' etc.)",
+        "Name of the person sharing the story. Never a stand-in such as 'Community Elder'",
       required: true,
     },
     community: {

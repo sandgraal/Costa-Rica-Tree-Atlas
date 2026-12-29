@@ -18,16 +18,21 @@ import { TrackView } from "@/components/TrackView";
 import { SafeJsonLd } from "@/components/SafeJsonLd";
 import { SafeImage } from "@/components/SafeImage";
 import { ImageErrorBoundary } from "@/components/ImageErrorBoundary";
+import { RemedyEvidence } from "@/components/RemedyEvidence";
 import { SafetyCard } from "@/components/safety";
 import { SafetyDisclaimer } from "@/components/safety/SafetyDisclaimer";
 import { ContributeCTA } from "@/components/ContributeCTA";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MobileCollapsibleSection } from "@/components/MobileCollapsibleSection";
 import { TableOfContents } from "@/components/TableOfContents";
+import { HowWeKnow } from "@/components/HowWeKnow";
 import { IndigenousNames } from "@/components/IndigenousNames";
 import { getAlternateLocale, getOpenGraphLocale } from "@/lib/i18n";
 import { resolveImageSource } from "@/lib/image/image-resolver";
+import { getCoverCredit } from "@/lib/image/cover-credit";
 import { validateJsonLd, sanitizeJsonLd } from "@/lib/validation/json-ld";
+import { getFactFinding } from "@/lib/facts/status";
+import { getRemedyFindings } from "@/lib/remedies/evidence";
 import { getConservationLabel } from "@/lib/i18n/translations";
 import { citationMetaTags, datasetJsonLd } from "@/lib/citation";
 import { CitePage } from "@/components/CitePage";
@@ -155,6 +160,7 @@ export default async function TreePage({ params }: Props) {
   const t = await getTranslations("treeDetail");
   const navT = await getTranslations("nav");
   const tocT = await getTranslations("toc");
+  const remediesT = await getTranslations("remedies");
 
   const tree = allTrees.find((t2) => t2.locale === locale && t2.slug === slug);
 
@@ -164,6 +170,7 @@ export default async function TreePage({ params }: Props) {
 
   // Resolve image at build time
   const imageSource = resolveImageSource(slug, tree.featuredImage);
+  const coverCredit = getCoverCredit(slug);
 
   // Find alternate language version
   const otherLocale = getAlternateLocale(locale);
@@ -425,18 +432,35 @@ export default async function TreePage({ params }: Props) {
               {/* Featured Image */}
               {tree.featuredImage ? (
                 <ImageErrorBoundary>
-                  <div className="aspect-[4/3] rounded-xl overflow-hidden mb-12 bg-muted relative">
-                    <SafeImage
-                      src={imageSource.src}
-                      alt={tree.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 896px"
-                      priority
-                      quality={80}
-                      fallback="placeholder"
-                      className="object-contain"
-                    />
-                  </div>
+                  <figure className="mb-12">
+                    <div className="aspect-[4/3] rounded-xl overflow-hidden bg-muted relative">
+                      <SafeImage
+                        src={imageSource.src}
+                        alt={tree.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 896px"
+                        priority
+                        quality={80}
+                        fallback="placeholder"
+                        className="object-contain"
+                      />
+                    </div>
+                    {coverCredit && (
+                      <figcaption className="mt-2 text-xs text-muted-foreground">
+                        📷 {coverCredit.text}
+                        {coverCredit.sourceUrl && (
+                          <a
+                            href={coverCredit.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="ml-2 text-primary hover:underline"
+                          >
+                            {t("viewSource")}
+                          </a>
+                        )}
+                      </figcaption>
+                    )}
+                  </figure>
                 </ImageErrorBoundary>
               ) : (
                 <div className="aspect-[4/3] rounded-xl overflow-hidden mb-12 bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center">
@@ -487,6 +511,7 @@ export default async function TreePage({ params }: Props) {
                     </div>
                   )}
                 </div>
+                <HowWeKnow slug={tree.slug} facts={tree} />
               </section>
 
               {/* Indigenous Names */}
@@ -527,6 +552,17 @@ export default async function TreePage({ params }: Props) {
                 <SafetyCard tree={tree} />
               </section>
 
+              {/* Home remedies: only on pages that describe them */}
+              {getRemedyFindings(tree.slug) && (
+                <section
+                  id="remedies"
+                  data-toc={remediesT("title")}
+                  className="mb-12 scroll-mt-32"
+                >
+                  <RemedyEvidence slug={tree.slug} />
+                </section>
+              )}
+
               {/* Distribution Map */}
               <section
                 id="distribution"
@@ -549,6 +585,20 @@ export default async function TreePage({ params }: Props) {
                 <SeasonalInfo
                   floweringSeason={tree.floweringSeason}
                   fruitingSeason={tree.fruitingSeason}
+                  floweringUnverified={
+                    getFactFinding(
+                      tree.slug,
+                      "floweringSeason",
+                      tree.floweringSeason
+                    ).status === "unverified"
+                  }
+                  fruitingUnverified={
+                    getFactFinding(
+                      tree.slug,
+                      "fruitingSeason",
+                      tree.fruitingSeason
+                    ).status === "unverified"
+                  }
                   locale={locale}
                 />
               </section>
