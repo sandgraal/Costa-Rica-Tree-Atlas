@@ -664,7 +664,7 @@ The current implementation compares plaintext passwords directly (not storing ha
 
 - **CSRF Protection** - Origin validation for state-changing operations (POST, PUT, DELETE requests)
   - Validates `Origin` and `Referer` headers against allowed origins
-  - Default allowed origins: `https://costaricatreeatlas.org`, `https://www.costaricatreeatlas.org`
+  - Default allowed origins: `https://costaricatreeatlas.org`, `https://www.costaricatreeatlas.org`, `https://costa-rica-tree-atlas.vercel.app`
   - Additional origins configurable via `ALLOWED_ORIGINS` environment variable
   - Development mode allows configurable localhost origins via `DEV_ALLOWED_ORIGINS` (defaults to `localhost:3000`, `127.0.0.1:3000`, `localhost:3001`)
   - Returns 403 Forbidden for requests from unauthorized origins
