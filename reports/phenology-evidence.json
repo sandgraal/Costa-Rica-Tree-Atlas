@@ -6,31 +6,31 @@
   "overall": {
     "flowering": {
       "records": 696,
-      "insideShare": 0.654,
-      "expectedShare": 0.491,
-      "z": 9.1
+      "insideShare": 0.727,
+      "expectedShare": 0.539,
+      "z": 10.7
     },
     "fruiting": {
-      "records": 604,
-      "insideShare": 0.505,
-      "expectedShare": 0.411,
-      "z": 5.1
+      "records": 588,
+      "insideShare": 0.522,
+      "expectedShare": 0.419,
+      "z": 5.5
     }
   },
   "tally": {
     "flowering": {
-      "too-few-records": 115,
+      "too-few-records": 114,
       "supported": 14,
-      "untestable": 15,
+      "untestable": 16,
       "unclear": 19,
       "no-claim": 7,
       "taxon-not-found": 4
     },
     "fruiting": {
-      "too-few-records": 111,
+      "too-few-records": 106,
       "unclear": 23,
-      "untestable": 15,
-      "no-claim": 10,
+      "untestable": 16,
+      "no-claim": 14,
       "supported": 10,
       "taxon-not-found": 4,
       "contradicted": 1
@@ -2245,7 +2245,7 @@
         "records": 0
       },
       "fruiting": {
-        "verdict": "too-few-records",
+        "verdict": "no-claim",
         "records": 0
       }
     },
@@ -2261,7 +2261,7 @@
         "records": 1
       },
       "fruiting": {
-        "verdict": "too-few-records",
+        "verdict": "no-claim",
         "records": 4
       }
     },
@@ -2273,11 +2273,11 @@
       "flowers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       "fruits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       "flowering": {
-        "verdict": "too-few-records",
+        "verdict": "untestable",
         "records": 0
       },
       "fruiting": {
-        "verdict": "too-few-records",
+        "verdict": "untestable",
         "records": 0
       }
     },
@@ -2527,8 +2527,8 @@
       "flowering": {
         "verdict": "supported",
         "records": 41,
-        "insideShare": 0.78,
-        "expectedShare": 0.64
+        "insideShare": 0.88,
+        "expectedShare": 0.69
       },
       "fruiting": {
         "verdict": "too-few-records",
@@ -2627,8 +2627,8 @@
       "flowering": {
         "verdict": "supported",
         "records": 147,
-        "insideShare": 0.66,
-        "expectedShare": 0.55
+        "insideShare": 0.91,
+        "expectedShare": 0.68
       },
       "fruiting": {
         "verdict": "unclear",
@@ -2731,11 +2731,11 @@
       "flowering": {
         "verdict": "unclear",
         "records": 10,
-        "insideShare": 0.1,
-        "expectedShare": 0.2
+        "insideShare": 0.8,
+        "expectedShare": 0.75
       },
       "fruiting": {
-        "verdict": "too-few-records",
+        "verdict": "no-claim",
         "records": 7
       }
     },
@@ -2781,8 +2781,8 @@
       "flowering": {
         "verdict": "unclear",
         "records": 9,
-        "insideShare": 0.56,
-        "expectedShare": 0.5
+        "insideShare": 0.67,
+        "expectedShare": 0.73
       },
       "fruiting": {
         "verdict": "too-few-records",
@@ -2899,11 +2899,11 @@
       "flowering": {
         "verdict": "unclear",
         "records": 11,
-        "insideShare": 0.27,
-        "expectedShare": 0.18
+        "insideShare": 0.91,
+        "expectedShare": 0.71
       },
       "fruiting": {
-        "verdict": "too-few-records",
+        "verdict": "no-claim",
         "records": 5
       }
     }
