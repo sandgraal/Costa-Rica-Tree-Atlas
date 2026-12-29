@@ -4,6 +4,7 @@ import {
   Accordion,
   PropertiesGrid,
   PropertyCard,
+  QuickDecisionFlow,
   StatBar,
 } from "@/components/mdx/server-components";
 import { SafetyCard } from "@/components/safety/SafetyCard";
@@ -19,6 +20,17 @@ describe("boxes on tree pages show everything the page wrote", () => {
   it("names a card by its label or its title", () => {
     render(<PropertyCard title="Family" value="Fabaceae" />);
     expect(screen.getByText("Family")).toBeInTheDocument();
+  });
+
+  it("answers identification questions in Spanish on Spanish pages", () => {
+    render(
+      <QuickDecisionFlow
+        locale="es"
+        steps={[{ question: "¿Tiene espinas?", yesAnswer: "a", noAnswer: "b" }]}
+      />
+    );
+    expect(screen.getByText(/SÍ/)).toBeInTheDocument();
+    expect(screen.queryByText(/YES/)).toBeNull();
   });
 
   it("shows cards passed as items, and the heading", () => {

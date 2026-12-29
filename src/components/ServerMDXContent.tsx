@@ -187,6 +187,13 @@ export async function ServerMDXContent({
         ...props,
         locale: resolvedLocale,
       }),
+    QuickDecisionFlow: (
+      props: React.ComponentProps<typeof mdxServerComponents.QuickDecisionFlow>
+    ) =>
+      mdxServerComponents.QuickDecisionFlow({
+        ...props,
+        locale: resolvedLocale,
+      }),
     ConservationStatusBox: (
       props: React.ComponentProps<
         typeof mdxServerComponents.ConservationStatusBox
