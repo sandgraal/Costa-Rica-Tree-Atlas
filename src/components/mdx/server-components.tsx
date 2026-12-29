@@ -39,6 +39,9 @@ const translations = {
     },
     mdxChrome: {
       iNaturalistTitle: "iNaturalist Observations",
+      decisionTitle: "Quick identification guide",
+      decisionYes: "YES",
+      decisionNo: "NO",
       iNaturalistDescription: "Community-powered species data",
       observations: "Observations",
       observers: "Observers",
@@ -100,6 +103,9 @@ const translations = {
     },
     mdxChrome: {
       iNaturalistTitle: "Observaciones de iNaturalist",
+      decisionTitle: "Guía rápida de identificación",
+      decisionYes: "SÍ",
+      decisionNo: "NO",
       iNaturalistDescription: "Datos de especies impulsados por la comunidad",
       observations: "Observaciones",
       observers: "Observadores",
@@ -2120,19 +2126,23 @@ interface DecisionStep {
 interface QuickDecisionFlowProps {
   title?: string;
   steps?: DecisionStep[];
+  locale?: Locale;
 }
 
 export function QuickDecisionFlow({
-  title = "Quick Identification Guide",
+  title,
   steps,
+  locale = "en",
 }: QuickDecisionFlowProps) {
+  // eslint-disable-next-line security/detect-object-injection -- `locale` is constrained to "en" | "es".
+  const t = translations[locale].mdxChrome;
   const safeSteps = asArray(steps);
 
   return (
     <div className="my-8 bg-gradient-to-br from-primary/5 to-secondary/5 rounded-xl p-6 border border-border not-prose">
       <h4 className="text-lg font-semibold mb-4 flex items-center gap-2">
         <span>🔍</span>
-        {title}
+        {title ?? t.decisionTitle}
       </h4>
       <div className="space-y-4">
         {safeSteps.map((step, index) => (
@@ -2155,7 +2165,7 @@ export function QuickDecisionFlow({
                       }`}
                     >
                       <div className="text-xs font-semibold text-success mb-1">
-                        ✓ YES
+                        ✓ {t.decisionYes}
                       </div>
                       <p className="text-sm">{step.yesAnswer}</p>
                       {step.yesResult && (
@@ -2173,7 +2183,7 @@ export function QuickDecisionFlow({
                       }`}
                     >
                       <div className="text-xs font-semibold text-info mb-1">
-                        ✗ NO
+                        ✗ {t.decisionNo}
                       </div>
                       <p className="text-sm">{step.noAnswer}</p>
                       {step.noResult && (
