@@ -3,6 +3,9 @@ import { NextRequest } from "next/server";
 const DEFAULT_ALLOWED_ORIGINS = [
   "https://costaricatreeatlas.org",
   "https://www.costaricatreeatlas.org",
+  // The same production site at its Vercel address. Preview deployments have
+  // other hostnames and stay blocked.
+  "https://costa-rica-tree-atlas.vercel.app",
 ];
 
 // Cache allowed origins to avoid recomputing on every request

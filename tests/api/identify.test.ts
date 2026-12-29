@@ -19,7 +19,10 @@ function plant(name: string, score = 0.9) {
   };
 }
 
-async function identify(file?: File) {
+async function identify(
+  file?: File,
+  origin = "https://costaricatreeatlas.org"
+) {
   const { POST } = await import("@/app/api/identify/route");
   const body = new FormData();
   body.append(
@@ -28,9 +31,9 @@ async function identify(file?: File) {
   );
   body.append("locale", "es");
   return POST(
-    new NextRequest("https://costaricatreeatlas.org/api/identify", {
+    new NextRequest(`${origin}/api/identify`, {
       method: "POST",
-      headers: { origin: "https://costaricatreeatlas.org" },
+      headers: { origin },
       body,
     })
   );
@@ -83,6 +86,26 @@ describe("POST /api/identify", () => {
     const response = await identify();
     expect(response.status).toBe(502);
     expect(await response.text()).not.toContain("secret upstream detail");
+  });
+
+  it("works from the site's Vercel address", async () => {
+    fetchMock.mockResolvedValue(new Response("{}", { status: 404 }));
+    const response = await identify(
+      undefined,
+      "https://costa-rica-tree-atlas.vercel.app"
+    );
+    expect(response.status).toBe(200);
+  });
+
+  it.each([
+    "https://example.com",
+    "https://costa-rica-tree-atlas-copy.vercel.app",
+    "https://costa-rica-tree-atlas.vercel.app.example.com",
+  ])("refuses requests from %s", async (origin) => {
+    const response = await identify(undefined, origin);
+    expect(response.status).toBe(403);
+    expect((await response.json()).code).toBe("INVALID_ORIGIN");
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("rejects WebP, which Pl@ntNet does not accept", async () => {
