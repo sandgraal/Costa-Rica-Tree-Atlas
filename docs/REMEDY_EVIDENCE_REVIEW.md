@@ -52,6 +52,8 @@ The skin and dose lines of `targua` were softened after that, also with the main
 
 For the expert: `skinContactRisk` and `allergenRisk` are still "low". [Murillo et al. 2001, Rev Biol Trop](https://pubmed.ncbi.nlm.nih.gov/11795154/) isolated a phorbol ester from _Croton draco_ collected in Costa Rica. Some phorbol esters irritate skin. The abstract does not say which part of the tree held it, so the page does not mention it.
 
+The `targua` section on how the sap heals wounds had no source and presented each step as proven. With the maintainer's approval it now says what the studies tested: mice, rats and cells, with other _Croton_ species, plus one trial in 60 people of a cream with a _Croton lechleri_ extract (read in full). The taspine row of the compounds table was changed to match. The rows for the other compounds were not checked.
+
 ## Findings
 
 | Slug                | Kind                  | Finding                                                                                                                                                                                                                                                | Sources                                                                                                                                                                                                                                                                                                                         |
