@@ -2606,5 +2606,18 @@
       "floweringSeason": "Meses de floración",
       "fruitingSeason": "Meses de fructificación"
     }
+  },
+  "remedies": {
+    "title": "Remedios caseros: lo que dicen los estudios",
+    "intro": "Esta página describe usos tradicionales. Que un uso sea tradicional no prueba que funcione, ni que no funcione.",
+    "kinds": {
+      "harm": "Riesgo",
+      "people": "Estudiado en personas",
+      "lab": "Solo laboratorio o animales"
+    },
+    "sources": "Fuentes",
+    "noTrials": "No encontramos ningún estudio en personas que pruebe estos remedios. Eso no significa que funcionen, que no funcionen ni que sean seguros.",
+    "advice": "Esto no es consejo médico. No reemplace un tratamiento con una planta, y pregunte primero si está embarazada, toma medicinas o el remedio es para un niño.",
+    "reviewed": "Búsqueda en PubMed: {date}."
   }
 }
