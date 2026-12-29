@@ -35,3 +35,7 @@ several places it was rewritten short, and the old version is kept here under th
 Second wave: `copal`, `copey`, `cornizuelo`, `corozo`, `cortez-blanco`, `cortez-negro`, `corteza-amarilla`, `coyol`,
 `cristobal`, `cristobalito`, `espavel`, `eucalipto`, `flamboyan`, `flor-de-itabo`, `fruta-dorada`, `gallinazo`,
 `gavilan`, `granadillo`, `guaba-bejuco`, `guaba-machete`, `guachipelin`, `guacimo-molenillo`, `guarumbo-hembra`.
+
+Third wave: `ira-rosa`, `laurel-negro`, `lechoso-montanero`, `lorito`, `madrono`, `mangle-blanco`, `mangle-
+botoncillo`, `mangle-negro`, `mangle-pinuela`, `mangle-rojo`, `manu`, `matapalo`, `melina`, `mora`, `muneco`, `nance`,
+`nazareno`, `nispero`, `ojoche`, `olla-de-mono`, `orey`.

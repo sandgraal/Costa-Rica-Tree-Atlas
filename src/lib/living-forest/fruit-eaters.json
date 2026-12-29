@@ -169,10 +169,6 @@
   "indio-desnudo": {
     "birds": "**Attractiveness**: Birds love the fruits"
   },
-  "ira-rosa": {
-    "birds": "**Wildlife Food**: Seeds consumed by various mammals and birds",
-    "mammals": "**Agoutis and Pacas**: Feed on fallen pods and cache seeds"
-  },
   "jaboncillo": {
     "birds": "**Parrots**: Eat seeds",
     "bats": "**Bats**: Some fruit consumption",
@@ -187,7 +183,7 @@
   "jobo": {
     "birds": "**Parrots**: Eat unripe and ripe fruits",
     "bats": "**Bats**: Eat ripe fruit, disperse seeds",
-    "mammals": "**Deer**: Eat fruits in dry season"
+    "mammals": "**Deer**: Eat the fruits"
   },
   "jocote": {
     "mammals": "**Peccaries**: Consume fallen fruit"
@@ -202,10 +198,7 @@
     "mammals": "Agoutis — Cache fallen fruit"
   },
   "lechoso-montanero": {
-    "birds": "**Food source**: Fruits eaten by monkeys, bats, toucans, trogons, and other frugivores",
-    "monkeys": "**Food source**: Fruits eaten by monkeys, bats, toucans, trogons, and other frugivores",
-    "bats": "**Food source**: Fruits eaten by monkeys, bats, toucans, trogons, and other frugivores",
-    "mammals": "**Wildlife Food Source**: The edible fruits provide important nutrition for frugivorous bats, monkeys, birds (especially toucans and trogons), and other forest mammals"
+    "birds": "Birds eat the fruits"
   },
   "lengua-de-vaca": {
     "birds": "many birds and mammals, including squirrel monkeys and several tanagers",
