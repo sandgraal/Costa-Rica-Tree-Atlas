@@ -2606,5 +2606,18 @@
       "floweringSeason": "Flowering months",
       "fruitingSeason": "Fruiting months"
     }
+  },
+  "remedies": {
+    "title": "Home remedies: what studies say",
+    "intro": "This page describes traditional uses. A long tradition does not prove that a remedy works, or that it does not.",
+    "kinds": {
+      "harm": "Risk",
+      "people": "Studied in people",
+      "lab": "Laboratory or animals only"
+    },
+    "sources": "Sources",
+    "noTrials": "We found no study in people that tested these remedies. That does not mean that they work, that they do not work, or that they are safe.",
+    "advice": "This is not medical advice. Do not replace a treatment with a plant, and ask first if you are pregnant, take medicines, or the remedy is for a child.",
+    "reviewed": "PubMed searched: {date}."
   }
 }
