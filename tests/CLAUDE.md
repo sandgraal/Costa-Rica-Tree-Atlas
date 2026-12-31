@@ -1,6 +1,6 @@
 # tests/ — Agent Guide
 
-Vitest test suite (59 files: 50 here, the rest colocated in `src/`). Read the root [CLAUDE.md](../CLAUDE.md) first.
+Vitest test suite (60 files: 51 here, the rest colocated in `src/`). Read the root [CLAUDE.md](../CLAUDE.md) first.
 
 ## What each test family guards
 
@@ -21,6 +21,7 @@ Vitest test suite (59 files: 50 here, the rest colocated in `src/`). Read the ro
 | `server-mdx-content.test.tsx`              | Server MDX rendering                                                                                                                                                                                                                   |
 | `theme/`                                   | Dark mode / theme switching                                                                                                                                                                                                            |
 | `living-forest.test.ts`                    | Living Forest planner (checked against brute force), season evidence rules, fruit-eater quotes match their pages word for word                                                                                                         |
+| `tree-health.test.tsx`                     | Every sign on `/diagnose` shows its own causes in both languages; every cause has a source                                                                                                                                             |
 | `tree-display.test.ts`                     | Tree directory listing display logic                                                                                                                                                                                                   |
 | `image-review/`                            | Image proposal queue logic                                                                                                                                                                                                             |
 | `lib/`                                     | Unit tests for shared libraries (cloudinary, filters, reputation, etc.)                                                                                                                                                                |
