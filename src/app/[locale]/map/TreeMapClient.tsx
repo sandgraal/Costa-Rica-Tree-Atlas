@@ -33,6 +33,7 @@ import {
   getBiodiversityColor,
   getEcosystemLabel,
 } from "./map-data";
+import { topHeightMeters } from "@/lib/trees/traits";
 import { buildTreesProvinceHref } from "@/lib/query-contracts";
 import { CollectionCard } from "./CollectionCard";
 import { CollectionDetailView } from "./CollectionDetailView";
@@ -148,21 +149,27 @@ export default function TreeMapClient({ locale, trees }: TreeMapClientProps) {
       if (collection.filterFn === "filterByCurrentFlowering") {
         filtered = filtered.filter((tree) => {
           if (!tree.floweringSeason) return false;
-          return tree.floweringSeason.includes(currentMonth);
+          return (
+            tree.floweringSeason.includes(currentMonth) ||
+            tree.floweringSeason.includes("all-year")
+          );
         });
       }
 
       if (collection.filterFn === "filterByCurrentFruiting") {
         filtered = filtered.filter((tree) => {
           if (!tree.fruitingSeason) return false;
-          return tree.fruitingSeason.includes(currentMonth);
+          return (
+            tree.fruitingSeason.includes(currentMonth) ||
+            tree.fruitingSeason.includes("all-year")
+          );
         });
       }
 
       if (collection.filterFn === "filterByHeight") {
         filtered = filtered.sort((a, b) => {
-          const heightA = parseInt(a.maxHeight || "0");
-          const heightB = parseInt(b.maxHeight || "0");
+          const heightA = topHeightMeters(a.maxHeight) ?? 0;
+          const heightB = topHeightMeters(b.maxHeight) ?? 0;
           return heightB - heightA;
         });
       }

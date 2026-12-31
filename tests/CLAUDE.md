@@ -1,6 +1,6 @@
 # tests/ — Agent Guide
 
-Vitest test suite (60 files: 51 here, the rest colocated in `src/`). Read the root [CLAUDE.md](../CLAUDE.md) first.
+Vitest test suite (62 files: 53 here, the rest colocated in `src/`). Read the root [CLAUDE.md](../CLAUDE.md) first.
 
 ## What each test family guards
 
@@ -22,6 +22,8 @@ Vitest test suite (60 files: 51 here, the rest colocated in `src/`). Read the ro
 | `theme/`                                   | Dark mode / theme switching                                                                                                                                                                                                            |
 | `living-forest.test.ts`                    | Living Forest planner (checked against brute force), season evidence rules, fruit-eater quotes match their pages word for word                                                                                                         |
 | `tree-health.test.tsx`                     | Every sign on `/diagnose` shows its own causes in both languages; every cause has a source                                                                                                                                             |
+| `tools-answers.test.tsx`                   | Wizard, use cases, map game, scavenger hunt and calendar events answer from the tree data                                                                                                                                              |
+| `tree-explorer.test.tsx`                   | The tree directory opens its filters and every use-case link in both languages                                                                                                                                                         |
 | `tree-display.test.ts`                     | Tree directory listing display logic                                                                                                                                                                                                   |
 | `image-review/`                            | Image proposal queue logic                                                                                                                                                                                                             |
 | `lib/`                                     | Unit tests for shared libraries (cloudinary, filters, reputation, etc.)                                                                                                                                                                |

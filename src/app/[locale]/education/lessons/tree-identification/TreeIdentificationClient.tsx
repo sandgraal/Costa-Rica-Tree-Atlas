@@ -1,5 +1,6 @@
 "use client";
 
+import { topHeightMeters } from "@/lib/trees/traits";
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "@i18n/navigation";
 import Image from "next/image";
@@ -79,8 +80,7 @@ function TreeIdentificationContent({
     if (selectedFeature === "fruiting")
       return tree.fruitingSeason && tree.fruitingSeason.length > 0;
     if (selectedFeature === "tall") {
-      const height = parseInt(tree.maxHeight || "0");
-      return height >= 20;
+      return (topHeightMeters(tree.maxHeight) ?? 0) >= 20;
     }
     return true;
   });

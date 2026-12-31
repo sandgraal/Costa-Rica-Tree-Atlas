@@ -1,6 +1,8 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { allTrees } from "contentlayer/generated";
+import { isProvince } from "@/lib/geo";
+import type { Distribution, Province } from "@/types/tree";
 import MapGameClient from "./MapGameClient";
 
 type Props = {
@@ -33,8 +35,9 @@ export default async function MapGamePage({ params }: Props) {
       title: tr.title,
       scientificName: tr.scientificName,
       slug: tr.slug,
-      nativeRegion: tr.nativeRegion || undefined,
-      tags: tr.tags || [],
+      provinces: (tr.distribution ?? []).filter((d): d is Province =>
+        isProvince(d as Distribution)
+      ),
       featuredImage: tr.featuredImage || undefined,
     }));
 

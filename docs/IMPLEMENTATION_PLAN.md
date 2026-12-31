@@ -111,10 +111,10 @@ Bilingual documents: **348** species files across EN + ES.
 | L7          | AI-Agent Repo Hardening 🟡 STRONG FOUNDATION, MODERN POLISH NEXT           |      9 |      17 |     53% |
 | L8          | Field-Tool Foundations 🟡 PHOTO ID LIVE                                    |      1 |       6 |     17% |
 | L9          | Education Seeds 🟡 SCAFFOLD PRESENT                                        |      0 |       4 |      0% |
-| L10         | Trust & Safety 🟢 CRITICAL ITEMS DONE, A11Y NEXT                           |     10 |      20 |     50% |
+| L10         | Trust & Safety 🟢 CRITICAL ITEMS DONE, A11Y NEXT                           |     11 |      21 |     52% |
 | L11         | Performance & Search at Scale 🔴 NOT STARTED                               |      0 |       6 |      0% |
 | L12         | SEO / GEO & Discoverability 🟢 STRONG, ONE TYPE LEFT                       |      8 |      12 |     67% |
-| **Overall** |                                                                            | **51** | **114** | **45%** |
+| **Overall** |                                                                            | **52** | **115** | **45%** |
 
 <!-- AUTO-METRICS:END -->
 
@@ -273,6 +273,7 @@ Each lane has a status, a one-sentence "why now," and concrete deliverables. Lan
 - [x] **security.txt** at `public/.well-known/security.txt`
 - [x] **Husky pre-commit + commit-msg** hooks active
 - [x] **Child-safe and pet-safe flags need a source** (2026-12-27) — review in [`docs/SAFETY_EVIDENCE_REVIEW.md`](SAFETY_EVIDENCE_REVIEW.md), enforced by `tests/safety-evidence.test.ts`.
+- [x] **The interactive tools answer from the tree data** (2026-12-31) — shared rules in `src/lib/trees/traits.ts`, enforced by `tests/tools-answers.test.tsx` and `tests/tree-explorer.test.tsx`. Open: light and growth are on file for about half the species, so the wizard says "not on file" for the rest
 - [x] **The tree health guide answers each sign with sourced causes** (2026-12-31) — review in [`docs/TREE_HEALTH_REVIEW.md`](TREE_HEALTH_REVIEW.md), enforced by `tests/tree-health.test.tsx`. Open: reading by a plant pathologist and an arborist
 - [x] **Home remedies say what studies found** (2026-12-28) — review in [`docs/REMEDY_EVIDENCE_REVIEW.md`](REMEDY_EVIDENCE_REVIEW.md), enforced by `tests/remedy-evidence.test.ts`.
 - [ ] **Expert check of the remedy review** — a doctor, pharmacist or toxicologist should read the "Risk" and "Studied in people" rows.

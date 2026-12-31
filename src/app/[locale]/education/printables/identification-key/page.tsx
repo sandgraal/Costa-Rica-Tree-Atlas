@@ -35,7 +35,9 @@ export default async function IdentificationKeyPage({ params }: Props) {
   // Group trees by observable characteristics
   const deciduousTrees = trees.filter((tr) => tr.tags?.includes("deciduous"));
   const palmTrees = trees.filter((tr) => tr.family === "Arecaceae");
-  const coniferTrees = trees.filter((tr) => tr.family === "Cupressaceae");
+  const coniferTrees = trees.filter((tr) =>
+    ["Cupressaceae", "Pinaceae", "Podocarpaceae"].includes(tr.family)
+  );
   const nitrogenFixing = trees.filter((tr) =>
     tr.tags?.includes("nitrogen-fixing")
   );

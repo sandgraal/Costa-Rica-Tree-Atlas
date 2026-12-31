@@ -226,7 +226,74 @@
     "structuredDataName": "Costa Rica Tree Directory",
     "structuredDataDescription": "A comprehensive collection of native Costa Rican trees",
     "viewAllPhotos": "{count, plural, =1 {View 1 photo →} other {View all {count} photos →}}",
-    "clearSearch": "Clear search"
+    "clearSearch": "Clear search",
+    "purposes": {
+      "coffee-shade": {
+        "title": "Coffee and Cacao Shade",
+        "description": "Trees whose pages name shade for coffee or cacao"
+      },
+      "child-safe": {
+        "title": "No Known Harm to Children",
+        "description": "The few trees whose sources support this. For all the others it is not known, or there is a warning"
+      },
+      "shade": {
+        "title": "Shade",
+        "description": "Trees grown for their shade"
+      },
+      "fruit": {
+        "title": "Fruit for People",
+        "description": "Trees with fruit that people eat. Read the safety notes on each page first"
+      },
+      "ornamental": {
+        "title": "Ornamental",
+        "description": "Trees grown for their beauty"
+      },
+      "hedge": {
+        "title": "Living Fences and Hedges",
+        "description": "Trees used as living fences or hedges"
+      },
+      "wildlife": {
+        "title": "Wildlife",
+        "description": "Trees that feed or shelter wildlife"
+      },
+      "timber": {
+        "title": "Timber",
+        "description": "Trees used for their wood"
+      },
+      "windbreak": {
+        "title": "Windbreaks",
+        "description": "Trees whose pages name windbreaks as a use"
+      },
+      "soil": {
+        "title": "Soil Improvement",
+        "description": "Trees that fix nitrogen or help the soil"
+      },
+      "erosion": {
+        "title": "Erosion and Watersheds",
+        "description": "Trees used against erosion or to protect watersheds"
+      },
+      "reforestation": {
+        "title": "Reforestation",
+        "description": "Trees used to bring back forest"
+      },
+      "urban": {
+        "title": "Streets and Cities",
+        "description": "Trees used in streets, avenues and cities"
+      },
+      "dry-forest": {
+        "title": "Dry Forest",
+        "description": "Trees of the dry forest, as in Guanacaste"
+      },
+      "riparian": {
+        "title": "Riverbanks",
+        "description": "Trees whose pages name riverbanks as habitat or for restoration"
+      },
+      "medicinal": {
+        "title": "Traditional Medicine",
+        "description": "Trees with a traditional medicinal use on their page. This is not medical advice"
+      }
+    },
+    "removeFilter": "Remove filter: {label}"
   },
   "footer": {
     "description": "A privately maintained project dedicated to documenting the trees of Costa Rica.",
@@ -1943,14 +2010,14 @@
     "title": "Costa Rica Map Game",
     "subtitle": "Where do Costa Rica's trees grow?",
     "backToEducation": "← Back to Education",
-    "learnMode": "📚 Learn Regions",
+    "learnMode": "📚 Learn Provinces",
     "quizMode": "🎯 Play Quiz",
-    "selectRegion": "Click a region to learn more",
+    "selectRegion": "Click a province to learn more",
     "climate": "Climate",
     "treesFound": "Trees found here",
     "close": "Close",
     "question": "Question",
-    "whereGrows": "In which region does this tree grow?",
+    "whereGrows": "In which of these provinces does this tree grow?",
     "correct": "Correct!",
     "incorrect": "Incorrect",
     "theCorrectAnswer": "The correct answer is",
@@ -1967,11 +2034,11 @@
     "gamesPlayed": "games played",
     "hint": "Hint",
     "nativeRegion": "Native region",
-    "commonTrees": "Common trees",
-    "exploreAtlas": "Explore the atlas to discover trees from this region",
+    "commonTrees": "Trees recorded here",
     "seeResults": "See Results",
     "correctCount": "Correct",
-    "quizProgress": "Quiz progress"
+    "quizProgress": "Quiz progress",
+    "allProvinces": "The atlas lists it in:"
   },
   "classroom": {
     "metaTitle": "Classroom - Costa Rica Tree Atlas",
@@ -2129,7 +2196,7 @@
     "metaTitle": "Use Cases",
     "metaDescription": "Find Costa Rican trees organized by use case: shade for coffee, windbreaks, erosion control, gardens, and more.",
     "heading": "Find the Perfect Tree",
-    "subtitle": "Explore trees organized by common needs. Each category shows species specifically suited for that purpose.",
+    "subtitle": "Trees grouped by what their pages say they are used for.",
     "moreTools": "More Tools",
     "wizardTitle": "Tree Wizard",
     "wizardDesc": "Answer a few questions to get personalized recommendations",
@@ -2137,7 +2204,7 @@
     "browseDesc": "Explore the full directory with advanced filtering",
     "calendarTitle": "Seasonal Calendar",
     "calendarDesc": "Discover which trees flower and fruit each month",
-    "viewTrees": "View trees"
+    "viewTrees": "{count, plural, one {View # tree} other {View # trees}}"
   },
   "diagnose": {
     "metaTitle": "What Is Wrong with My Tree? - Costa Rica Tree Atlas",
@@ -2270,13 +2337,13 @@
     "of": "of",
     "progressBarLabel": "Wizard progress",
     "spaceQuestion": "How much space do you have?",
-    "spaceSmall": "Small (< 15 ft)",
+    "spaceSmall": "Small (up to 5 m)",
     "spaceSmallDesc": "Limited space, small yard or container",
-    "spaceMedium": "Medium (15-30 ft)",
+    "spaceMedium": "Medium (up to 10 m)",
     "spaceMediumDesc": "Typical residential yard",
-    "spaceLarge": "Large (30-50 ft)",
+    "spaceLarge": "Large (up to 15 m)",
     "spaceLargeDesc": "Large property or park",
-    "spaceVeryLarge": "Very Large (50+ ft)",
+    "spaceVeryLarge": "No height limit",
     "spaceVeryLargeDesc": "Estate, farm, or forest area",
     "sunlightQuestion": "How much sunlight does the location get?",
     "fullSun": "Full Sun",
@@ -2289,24 +2356,17 @@
     "purposeShade": "Shade",
     "purposeFruit": "Fruit Production",
     "purposeOrnamental": "Ornamental/Beauty",
-    "purposePrivacy": "Privacy Screen",
+    "purposePrivacy": "Living fence or hedge",
     "purposeWildlife": "Wildlife Habitat",
     "purposeTimber": "Timber/Wood",
     "purposeWindbreak": "Windbreak",
     "purposeSoil": "Soil Improvement",
     "safetyQuestion": "Safety considerations? (Select all that apply)",
-    "safetyChildren": "Safe for children",
-    "safetyPets": "Safe for pets",
+    "safetyChildren": "No known harm to children",
+    "safetyPets": "No known harm to pets",
     "safetyNonToxic": "Non-toxic",
-    "safetyLowRisk": "Low structural risk",
+    "safetyLowRisk": "No known falling or spine risk",
     "safetyNone": "No specific safety concerns",
-    "maintenanceQuestion": "How much maintenance can you provide?",
-    "maintenanceLow": "Low Maintenance",
-    "maintenanceLowDesc": "Minimal care, drought-tolerant",
-    "maintenanceModerate": "Moderate Maintenance",
-    "maintenanceModerateDesc": "Regular watering and occasional pruning",
-    "maintenanceHigh": "High Maintenance",
-    "maintenanceHighDesc": "Frequent care and attention",
     "growthQuestion": "How quickly do you want the tree to grow?",
     "growthSlow": "Slow Growth",
     "growthSlowDesc": "Patient, long-term investment",
@@ -2315,14 +2375,18 @@
     "growthFast": "Fast Growth",
     "growthFastDesc": "Quick results, shade sooner",
     "resultsTitle": "Your Recommended Trees",
-    "resultsSubtitle": "Based on your preferences, here are our top recommendations",
-    "resultsNone": "No trees match your exact criteria. Try adjusting your requirements.",
+    "resultsSubtitle": "These trees fit your answers, from what their pages say",
+    "resultsNone": "No tree in the atlas fits all of these answers. For most trees, safety for children and pets is not known. Try more space or fewer conditions.",
     "learnMore": "Learn More",
     "viewProfile": "View Tree Profile",
     "matchScore": "Match",
     "whyRecommended": "Why recommended:",
     "characteristics": "Characteristics:",
-    "browseAllTrees": "Browse All Trees"
+    "browseAllTrees": "Browse All Trees",
+    "heightUpTo": "Grows up to {meters} m",
+    "heightUnknown": "Height not known",
+    "growthMatch": "Grows at the speed you chose",
+    "lightUnknown": "Light needs not on file"
   },
   "quiz": {
     "metaTitle": "Tree Quiz - Costa Rica Tree Atlas",

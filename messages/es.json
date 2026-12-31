@@ -226,7 +226,74 @@
     "structuredDataName": "Directorio de Árboles de Costa Rica",
     "structuredDataDescription": "Una colección completa de árboles nativos de Costa Rica",
     "viewAllPhotos": "{count, plural, =1 {Ver 1 foto →} other {Ver todas las {count} fotos →}}",
-    "clearSearch": "Borrar búsqueda"
+    "clearSearch": "Borrar búsqueda",
+    "purposes": {
+      "coffee-shade": {
+        "title": "Sombra para Café y Cacao",
+        "description": "Árboles cuyas páginas mencionan sombra para café o cacao"
+      },
+      "child-safe": {
+        "title": "Sin Daño Conocido para Niños",
+        "description": "Los pocos árboles que tienen fuentes que lo respaldan. De los demás no se sabe, o hay una advertencia"
+      },
+      "shade": {
+        "title": "Sombra",
+        "description": "Árboles que se siembran por su sombra"
+      },
+      "fruit": {
+        "title": "Frutas para las Personas",
+        "description": "Árboles con frutas que la gente come. Lea primero las notas de seguridad de cada página"
+      },
+      "ornamental": {
+        "title": "Ornamentales",
+        "description": "Árboles que se siembran por su belleza"
+      },
+      "hedge": {
+        "title": "Cercas Vivas y Setos",
+        "description": "Árboles que se usan como cercas vivas o setos"
+      },
+      "wildlife": {
+        "title": "Fauna",
+        "description": "Árboles que dan alimento o refugio a la fauna"
+      },
+      "timber": {
+        "title": "Madera",
+        "description": "Árboles que se usan por su madera"
+      },
+      "windbreak": {
+        "title": "Cortavientos",
+        "description": "Árboles cuyas páginas mencionan el uso como cortavientos"
+      },
+      "soil": {
+        "title": "Mejora del Suelo",
+        "description": "Árboles que fijan nitrógeno o ayudan al suelo"
+      },
+      "erosion": {
+        "title": "Erosión y Cuencas",
+        "description": "Árboles que se usan contra la erosión o para proteger cuencas"
+      },
+      "reforestation": {
+        "title": "Reforestación",
+        "description": "Árboles que se usan para recuperar bosque"
+      },
+      "urban": {
+        "title": "Calles y Ciudades",
+        "description": "Árboles que se usan en calles, avenidas y ciudades"
+      },
+      "dry-forest": {
+        "title": "Bosque Seco",
+        "description": "Árboles del bosque seco, como el de Guanacaste"
+      },
+      "riparian": {
+        "title": "Riberas de Ríos",
+        "description": "Árboles cuyas páginas mencionan las riberas como hábitat o para restauración"
+      },
+      "medicinal": {
+        "title": "Medicina Tradicional",
+        "description": "Árboles con un uso medicinal tradicional en su página. No es un consejo médico"
+      }
+    },
+    "removeFilter": "Quitar filtro: {label}"
   },
   "footer": {
     "description": "Un proyecto mantenido de forma privada dedicado a documentar los árboles de Costa Rica.",
@@ -1943,14 +2010,14 @@
     "title": "Juego del Mapa de Costa Rica",
     "subtitle": "¿Dónde crecen los árboles de Costa Rica?",
     "backToEducation": "← Volver a Educación",
-    "learnMode": "📚 Aprender Regiones",
+    "learnMode": "📚 Aprender Provincias",
     "quizMode": "🎯 Jugar Quiz",
-    "selectRegion": "Haz clic en una región para aprender más",
+    "selectRegion": "Haz clic en una provincia para aprender más",
     "climate": "Clima",
     "treesFound": "Árboles encontrados aquí",
     "close": "Cerrar",
     "question": "Pregunta",
-    "whereGrows": "¿En qué región crece este árbol?",
+    "whereGrows": "¿En cuál de estas provincias crece este árbol?",
     "correct": "¡Correcto!",
     "incorrect": "Incorrecto",
     "theCorrectAnswer": "La respuesta correcta es",
@@ -1967,11 +2034,11 @@
     "gamesPlayed": "partidas jugadas",
     "hint": "Pista",
     "nativeRegion": "Región nativa",
-    "commonTrees": "Árboles comunes",
-    "exploreAtlas": "Explora el atlas para descubrir árboles de esta región",
+    "commonTrees": "Árboles registrados aquí",
     "seeResults": "Ver Resultados",
     "correctCount": "Correctas",
-    "quizProgress": "Progreso del cuestionario"
+    "quizProgress": "Progreso del cuestionario",
+    "allProvinces": "El atlas lo registra en:"
   },
   "classroom": {
     "metaTitle": "Aula Virtual - Atlas de Árboles de Costa Rica",
@@ -2129,7 +2196,7 @@
     "metaTitle": "Casos de Uso",
     "metaDescription": "Encuentra árboles de Costa Rica organizados por uso: sombra para café, cortavientos, control de erosión, jardines y más.",
     "heading": "Encuentra el Árbol Perfecto",
-    "subtitle": "Explora árboles organizados por necesidades comunes. Cada categoría muestra especies específicamente adecuadas para ese propósito.",
+    "subtitle": "Árboles agrupados según los usos que mencionan sus páginas.",
     "moreTools": "Más Herramientas",
     "wizardTitle": "Asistente de Selección",
     "wizardDesc": "Responde algunas preguntas para obtener recomendaciones personalizadas",
@@ -2137,7 +2204,7 @@
     "browseDesc": "Explora el directorio completo con filtros avanzados",
     "calendarTitle": "Calendario Estacional",
     "calendarDesc": "Descubre qué árboles florecen y fructifican cada mes",
-    "viewTrees": "Ver árboles"
+    "viewTrees": "{count, plural, one {Ver # árbol} other {Ver # árboles}}"
   },
   "diagnose": {
     "metaTitle": "¿Qué le pasa a mi árbol? - Atlas de Árboles de Costa Rica",
@@ -2270,13 +2337,13 @@
     "of": "de",
     "progressBarLabel": "Progreso del asistente",
     "spaceQuestion": "¿Cuánto espacio tienes disponible?",
-    "spaceSmall": "Pequeño (< 4.5 m)",
+    "spaceSmall": "Pequeño (hasta 5 m)",
     "spaceSmallDesc": "Espacio limitado, patio pequeño o contenedor",
-    "spaceMedium": "Mediano (4.5-9 m)",
+    "spaceMedium": "Mediano (hasta 10 m)",
     "spaceMediumDesc": "Patio residencial típico",
-    "spaceLarge": "Grande (9-15 m)",
+    "spaceLarge": "Grande (hasta 15 m)",
     "spaceLargeDesc": "Propiedad grande o parque",
-    "spaceVeryLarge": "Muy Grande (15+ m)",
+    "spaceVeryLarge": "Sin límite de altura",
     "spaceVeryLargeDesc": "Finca, granja o área forestal",
     "sunlightQuestion": "¿Cuánta luz solar recibe el lugar?",
     "fullSun": "Sol Pleno",
@@ -2289,24 +2356,17 @@
     "purposeShade": "Sombra",
     "purposeFruit": "Producción de Frutas",
     "purposeOrnamental": "Ornamental/Belleza",
-    "purposePrivacy": "Pantalla de Privacidad",
+    "purposePrivacy": "Cerca viva o seto",
     "purposeWildlife": "Hábitat de Vida Silvestre",
     "purposeTimber": "Madera",
     "purposeWindbreak": "Cortavientos",
     "purposeSoil": "Mejora del Suelo",
     "safetyQuestion": "¿Consideraciones de seguridad? (Selecciona todas las que apliquen)",
-    "safetyChildren": "Seguro para niños",
-    "safetyPets": "Seguro para mascotas",
+    "safetyChildren": "Sin daño conocido para niños",
+    "safetyPets": "Sin daño conocido para mascotas",
     "safetyNonToxic": "No tóxico",
-    "safetyLowRisk": "Bajo riesgo estructural",
+    "safetyLowRisk": "Sin riesgo conocido de caídas o espinas",
     "safetyNone": "Sin preocupaciones específicas de seguridad",
-    "maintenanceQuestion": "¿Cuánto mantenimiento puedes proporcionar?",
-    "maintenanceLow": "Bajo Mantenimiento",
-    "maintenanceLowDesc": "Cuidado mínimo, tolerante a la sequía",
-    "maintenanceModerate": "Mantenimiento Moderado",
-    "maintenanceModerateDesc": "Riego regular y poda ocasional",
-    "maintenanceHigh": "Alto Mantenimiento",
-    "maintenanceHighDesc": "Cuidado y atención frecuentes",
     "growthQuestion": "¿Qué tan rápido quieres que crezca el árbol?",
     "growthSlow": "Crecimiento Lento",
     "growthSlowDesc": "Paciente, inversión a largo plazo",
@@ -2315,14 +2375,18 @@
     "growthFast": "Crecimiento Rápido",
     "growthFastDesc": "Resultados rápidos, sombra más pronto",
     "resultsTitle": "Tus Árboles Recomendados",
-    "resultsSubtitle": "Basado en tus preferencias, aquí están nuestras mejores recomendaciones",
-    "resultsNone": "No hay árboles que coincidan exactamente con tus criterios. Intenta ajustar tus requisitos.",
+    "resultsSubtitle": "Estos árboles coinciden con tus respuestas, según lo que dicen sus páginas",
+    "resultsNone": "Ningún árbol del atlas cumple con todas estas respuestas. De la mayoría no se sabe si son seguros para niños o mascotas. Prueba con más espacio o menos condiciones.",
     "learnMore": "Aprender Más",
     "viewProfile": "Ver Perfil del Árbol",
     "matchScore": "Coincidencia",
     "whyRecommended": "Por qué se recomienda:",
     "characteristics": "Características:",
-    "browseAllTrees": "Explorar Todos los Árboles"
+    "browseAllTrees": "Explorar Todos los Árboles",
+    "heightUpTo": "Crece hasta {meters} m",
+    "heightUnknown": "Altura no conocida",
+    "growthMatch": "Crece a la velocidad que elegiste",
+    "lightUnknown": "Necesidad de luz sin registrar"
   },
   "quiz": {
     "metaTitle": "Cuestionario de Árboles - Atlas de Árboles de Costa Rica",

@@ -1,5 +1,6 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { allTrees } from "contentlayer/generated";
+import { getPurposesBySlug } from "@/lib/trees/traits";
 import { SafeJsonLd } from "@/components/SafeJsonLd";
 import { Link } from "@i18n/navigation";
 import dynamic from "next/dynamic";
@@ -71,7 +72,11 @@ export default async function TreesPage({ params }: Props) {
   // Strip heavy body/_raw fields before sending to the client component
   // These fields contain the full MDX source (~30 MB total) which TreeExplorer
   // never reads — removing them shrinks the RSC payload dramatically.
-  const trees = fullTrees.map(({ body: _body, _raw, ...rest }) => rest);
+  const purposes = getPurposesBySlug(allTrees);
+  const trees = fullTrees.map(({ body: _body, _raw, ...rest }) => ({
+    ...rest,
+    purposes: purposes.get(rest.slug),
+  }));
   const ambiguousCommonNames = getAmbiguousCommonNameSet(trees);
 
   // Generate ItemList structured data for SEO
