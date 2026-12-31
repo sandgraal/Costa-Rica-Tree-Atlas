@@ -273,6 +273,7 @@ Each lane has a status, a one-sentence "why now," and concrete deliverables. Lan
 - [x] **security.txt** at `public/.well-known/security.txt`
 - [x] **Husky pre-commit + commit-msg** hooks active
 - [x] **Child-safe and pet-safe flags need a source** (2026-12-27) — review in [`docs/SAFETY_EVIDENCE_REVIEW.md`](SAFETY_EVIDENCE_REVIEW.md), enforced by `tests/safety-evidence.test.ts`.
+- [x] **The tree health guide answers each sign with sourced causes** (2026-12-31) — review in [`docs/TREE_HEALTH_REVIEW.md`](TREE_HEALTH_REVIEW.md), enforced by `tests/tree-health.test.tsx`. Open: reading by a plant pathologist and an arborist
 - [x] **Home remedies say what studies found** (2026-12-28) — review in [`docs/REMEDY_EVIDENCE_REVIEW.md`](REMEDY_EVIDENCE_REVIEW.md), enforced by `tests/remedy-evidence.test.ts`.
 - [ ] **Expert check of the remedy review** — a doctor, pharmacist or toxicologist should read the "Risk" and "Studied in people" rows.
 - [ ] **Review the remaining safety fields** — toxicity levels, skin and allergy notes, and the "no" flags that were already there still lack sources. Needs a toxicologist or veterinarian.

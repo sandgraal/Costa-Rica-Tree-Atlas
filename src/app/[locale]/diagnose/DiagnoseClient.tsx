@@ -1,487 +1,139 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@i18n/navigation";
 import { useTranslations } from "next-intl";
-import { useLocale } from "next-intl";
-import type { Locale } from "@/types/tree";
+import {
+  TREE_PARTS,
+  type HealthCause,
+  type HealthGuide,
+  type TreePart,
+  type Urgency,
+} from "@/lib/tree-health/types";
 
-type SymptomCategory = "leaves" | "bark" | "branches" | "roots" | "whole-tree";
-type Symptom = string;
+const PARTS: Record<TreePart, { icon: string; label: string; desc: string }> = {
+  leaves: { icon: "🍃", label: "leaves", desc: "categoryLeavesDesc" },
+  bark: { icon: "🪵", label: "bark", desc: "categoryBarkDesc" },
+  branches: { icon: "🌿", label: "branches", desc: "categoryBranchesDesc" },
+  fruit: { icon: "🥭", label: "fruit", desc: "categoryFruitDesc" },
+  roots: { icon: "🌱", label: "roots", desc: "categoryRootsDesc" },
+  "whole-tree": {
+    icon: "🌳",
+    label: "wholeTree",
+    desc: "categoryWholeTreeDesc",
+  },
+};
 
-interface Diagnosis {
-  problem: string;
-  description: string;
-  causes: string[];
-  treatments: string[];
-  whenToCallProfessional: string;
-  severity: "low" | "moderate" | "high";
+const URGENCY: Record<Urgency, { label: string; className: string }> = {
+  danger: {
+    label: "urgencyDanger",
+    className:
+      "bg-red-50 dark:bg-red-900/20 border-red-500 text-red-700 dark:text-red-300",
+  },
+  report: {
+    label: "urgencyReport",
+    className:
+      "bg-red-50 dark:bg-red-900/20 border-red-500 text-red-700 dark:text-red-300",
+  },
+  act: {
+    label: "urgencyAct",
+    className:
+      "bg-yellow-50 dark:bg-yellow-900/20 border-yellow-500 text-yellow-700 dark:text-yellow-300",
+  },
+  watch: {
+    label: "urgencyWatch",
+    className:
+      "bg-green-50 dark:bg-green-900/20 border-green-500 text-green-700 dark:text-green-300",
+  },
+};
+
+function CauseCard({ cause }: { cause: HealthCause }) {
+  const t = useTranslations("diagnose");
+  const urgency = URGENCY[cause.urgency];
+
+  return (
+    <li className="bg-card rounded-xl border border-border overflow-hidden">
+      <p className={`px-6 py-2 border-b-2 font-semibold ${urgency.className}`}>
+        {t(urgency.label)}
+      </p>
+      <div className="p-6 space-y-4">
+        <h3 className="text-xl font-bold">{cause.name}</h3>
+        {cause.hosts.length > 0 && (
+          <p className="text-sm">
+            <span className="text-muted-foreground">{t("knownIn")} </span>
+            {cause.hosts.map(({ slug, name }, i) => (
+              <span key={slug}>
+                {i > 0 && ", "}
+                <Link
+                  href={`/trees/${slug}`}
+                  className="text-primary underline hover:text-primary-dark"
+                >
+                  {name}
+                </Link>
+              </span>
+            ))}
+          </p>
+        )}
+        <div>
+          <h4 className="text-sm font-semibold text-muted-foreground mb-1">
+            {t("signs")}
+          </h4>
+          <p>{cause.signs}</p>
+        </div>
+        <div>
+          <h4 className="text-sm font-semibold text-muted-foreground mb-1">
+            {t("action")}
+          </h4>
+          <p>{cause.action}</p>
+        </div>
+        <p className="text-sm text-muted-foreground">
+          {t("sources")}{" "}
+          {cause.sources.map(({ title, url }, i) => (
+            <span key={url}>
+              {i > 0 && "; "}
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-primary"
+              >
+                {title}
+              </a>
+            </span>
+          ))}
+        </p>
+      </div>
+    </li>
+  );
 }
 
-export default function DiagnoseClient() {
+export default function DiagnoseClient({ guide }: { guide: HealthGuide }) {
   const t = useTranslations("diagnose");
-  const locale = useLocale() as Locale;
-  const [step, setStep] = useState<"category" | "symptom" | "result">(
-    "category"
-  );
-  const [selectedCategory, setSelectedCategory] =
-    useState<SymptomCategory | null>(null);
-  const [_selectedSymptom, setSelectedSymptom] = useState<Symptom | null>(null);
-  const [diagnosis, setDiagnosis] = useState<Diagnosis | null>(null);
+  const [part, setPart] = useState<TreePart | null>(null);
+  const [symptomId, setSymptomId] = useState<string | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
 
-  const getCategories = () => {
-    return [
-      {
-        id: "leaves" as SymptomCategory,
-        label: t("leaves"),
-        icon: "🍃",
-        description: t("categoryLeavesDesc"),
-      },
-      {
-        id: "bark" as SymptomCategory,
-        label: t("bark"),
-        icon: "🪵",
-        description: t("categoryBarkDesc"),
-      },
-      {
-        id: "branches" as SymptomCategory,
-        label: t("branches"),
-        icon: "🌿",
-        description: t("categoryBranchesDesc"),
-      },
-      {
-        id: "roots" as SymptomCategory,
-        label: t("roots"),
-        icon: "🌱",
-        description: t("categoryRootsDesc"),
-      },
-      {
-        id: "whole-tree" as SymptomCategory,
-        label: t("wholeTree"),
-        icon: "🌳",
-        description: t("categoryWholeTreeDesc"),
-      },
-    ];
+  // eslint-disable-next-line security/detect-object-injection -- `part` is a strict `TreePart` union from controlled UI state.
+  const symptoms = part ? guide[part] : [];
+  const symptom = symptoms.find(({ id }) => id === symptomId);
+
+  // The clicked button is gone after each step: move focus to the new heading.
+  useEffect(() => {
+    if (moved.current) heading.current?.focus();
+  }, [part, symptomId]);
+
+  const go = (nextPart: TreePart | null, nextSymptom: string | null) => {
+    moved.current = true;
+    setPart(nextPart);
+    setSymptomId(nextSymptom);
   };
 
-  const getSymptoms = (category: SymptomCategory) => {
-    const symptoms: Record<SymptomCategory, Record<Locale, string[]>> = {
-      leaves: {
-        en: [
-          "Yellow leaves (chlorosis)",
-          "Brown or black spots",
-          "Wilting or drooping leaves",
-          "Chewed or holes in leaves",
-          "Curled or deformed leaves",
-          "Premature leaf drop",
-        ],
-        es: [
-          "Hojas amarillas (clorosis)",
-          "Manchas marrones o negras",
-          "Hojas marchitas o caídas",
-          "Hojas masticadas o con agujeros",
-          "Hojas enrolladas o deformadas",
-          "Caída prematura de hojas",
-        ],
-      },
-      bark: {
-        en: [
-          "Cracked or peeling bark",
-          "Sap oozing",
-          "Holes in bark",
-          "Fungi or mold on trunk",
-          "Loose or falling bark",
-          "Dark patches on bark",
-        ],
-        es: [
-          "Corteza agrietada o pelada",
-          "Supuración de savia",
-          "Agujeros en la corteza",
-          "Hongos o moho en el tronco",
-          "Corteza suelta o desprendida",
-          "Manchas oscuras en la corteza",
-        ],
-      },
-      branches: {
-        en: [
-          "Dead or dry branches",
-          "Brittle branches",
-          "Abnormal growth",
-          "Weak or drooping branches",
-          "Cracked branches",
-        ],
-        es: [
-          "Ramas muertas o secas",
-          "Ramas quebradizas",
-          "Crecimiento anormal",
-          "Ramas débiles o colgantes",
-          "Ramas con grietas",
-        ],
-      },
-      roots: {
-        en: [
-          "Exposed roots",
-          "Root rot",
-          "Fungi near base",
-          "Leaning tree",
-          "Raised soil",
-        ],
-        es: [
-          "Raíces expuestas",
-          "Pudrición de raíces",
-          "Hongos cerca de la base",
-          "Árbol inclinado",
-          "Suelo levantado",
-        ],
-      },
-      "whole-tree": {
-        en: [
-          "Slow or stunted growth",
-          "Tree leaning",
-          "General loss of vigor",
-          "No leaves in season",
-          "Visible pest infestation",
-        ],
-        es: [
-          "Crecimiento lento o atrofiado",
-          "Árbol inclinado",
-          "Pérdida general de vigor",
-          "Sin hojas en temporada",
-          "Infestación de plagas visible",
-        ],
-      },
-    };
-    // eslint-disable-next-line security/detect-object-injection -- `category` is a strict `SymptomCategory` union from controlled UI state.
-    return symptoms[category]?.[locale] || [];
-  };
-
-  const getDiagnosis = (
-    category: SymptomCategory,
-    symptom: Symptom
-  ): Diagnosis => {
-    // Simplified diagnosis database - in production, this would be much more comprehensive
-    const diagnoses: Record<string, Record<Locale, Diagnosis>> = {
-      "leaves-yellow": {
-        en: {
-          problem: "Chlorosis (Leaf Yellowing)",
-          description:
-            "Leaves turn yellow due to lack of chlorophyll, while veins remain green.",
-          causes: [
-            "Iron or nitrogen deficiency",
-            "Improper soil pH",
-            "Overwatering or poor drainage",
-            "Root damage",
-          ],
-          treatments: [
-            "Test soil pH (ideal 6.0-7.0)",
-            "Apply chelated iron fertilizer",
-            "Improve soil drainage",
-            "Reduce watering frequency",
-            "Add organic compost",
-          ],
-          whenToCallProfessional:
-            "If yellowing spreads rapidly, affects entire tree, or persists after treatment.",
-          severity: "moderate",
-        },
-        es: {
-          problem: "Clorosis (Amarillamiento de Hojas)",
-          description:
-            "Las hojas se vuelven amarillas debido a la falta de clorofila, manteniendo las venas verdes.",
-          causes: [
-            "Deficiencia de hierro o nitrógeno",
-            "pH del suelo inadecuado",
-            "Riego excesivo o drenaje pobre",
-            "Daño a las raíces",
-          ],
-          treatments: [
-            "Probar el pH del suelo (ideal 6.0-7.0)",
-            "Aplicar fertilizante con hierro quelado",
-            "Mejorar el drenaje del suelo",
-            "Reducir la frecuencia de riego",
-            "Agregar compost orgánico",
-          ],
-          whenToCallProfessional:
-            "Si el amarillamiento se extiende rápidamente, afecta todo el árbol, o persiste después del tratamiento.",
-          severity: "moderate",
-        },
-      },
-      "leaves-spots": {
-        en: {
-          problem: "Fungal Leaf Disease",
-          description:
-            "Brown, black, or yellow spots caused by fungal infections.",
-          causes: [
-            "High humidity",
-            "Poor air circulation",
-            "Wet foliage",
-            "Prolonged rainy weather",
-          ],
-          treatments: [
-            "Remove infected leaves and dispose",
-            "Improve air circulation through pruning",
-            "Avoid watering foliage",
-            "Apply organic fungicide if severe",
-            "Keep area clean of leaf litter",
-          ],
-          whenToCallProfessional:
-            "If infection is extensive, spreading rapidly, or tree is valuable.",
-          severity: "moderate",
-        },
-        es: {
-          problem: "Enfermedad Fúngica de las Hojas",
-          description:
-            "Manchas marrones, negras o amarillas causadas por infecciones fúngicas.",
-          causes: [
-            "Alta humedad",
-            "Mala circulación de aire",
-            "Follaje mojado",
-            "Clima lluvioso prolongado",
-          ],
-          treatments: [
-            "Remover hojas infectadas y desecharlas",
-            "Mejorar la circulación de aire mediante poda",
-            "Evitar regar el follaje",
-            "Aplicar fungicida orgánico si es severo",
-            "Mantener el área limpia de hojarasca",
-          ],
-          whenToCallProfessional:
-            "Si la infección es extensa, se propaga rápidamente, o el árbol es valioso.",
-          severity: "moderate",
-        },
-      },
-      "bark-cracks": {
-        en: {
-          problem: "Bark Cracking",
-          description: "Cracks or splits in tree bark.",
-          causes: [
-            "Sudden temperature changes",
-            "Sunscald damage",
-            "Rapid growth",
-            "Mechanical damage",
-            "Drought stress",
-          ],
-          treatments: [
-            "Usually no treatment needed",
-            "Protect from further damage",
-            "Maintain consistent watering",
-            "Apply mulch around base",
-            "Monitor for infection",
-          ],
-          whenToCallProfessional:
-            "If cracks are deep, oozing sap, or showing signs of infection or insects.",
-          severity: "low",
-        },
-        es: {
-          problem: "Grietas en la Corteza",
-          description: "Grietas o hendiduras en la corteza del árbol.",
-          causes: [
-            "Cambios bruscos de temperatura",
-            "Daño por escaldadura solar",
-            "Crecimiento rápido",
-            "Daño mecánico",
-            "Estrés por sequía",
-          ],
-          treatments: [
-            "Normalmente no requiere tratamiento",
-            "Proteger del daño adicional",
-            "Mantener el riego consistente",
-            "Aplicar mantillo alrededor de la base",
-            "Monitorear infecciones",
-          ],
-          whenToCallProfessional:
-            "Si las grietas son profundas, supuran savia, o muestran signos de infección o insectos.",
-          severity: "low",
-        },
-      },
-      "branches-dead": {
-        en: {
-          problem: "Dead or Dying Branches",
-          description: "Branches that have died or are dying.",
-          causes: [
-            "Natural aging",
-            "Disease",
-            "Insect infestation",
-            "Storm damage",
-            "Water stress",
-          ],
-          treatments: [
-            "Prune dead branches immediately",
-            "Make clean cuts just outside branch collar",
-            "Disinfect pruning tools between cuts",
-            "Improve overall tree care",
-            "Check watering patterns",
-          ],
-          whenToCallProfessional:
-            "If branches are large, over structures, or if branch death is extensive.",
-          severity: "high",
-        },
-        es: {
-          problem: "Ramas Muertas o Moribundas",
-          description: "Ramas que han muerto o están muriendo.",
-          causes: [
-            "Envejecimiento natural",
-            "Enfermedad",
-            "Infestación de insectos",
-            "Daño por tormenta",
-            "Estrés hídrico",
-          ],
-          treatments: [
-            "Podar ramas muertas inmediatamente",
-            "Hacer cortes limpios justo fuera del collar de la rama",
-            "Desinfectar herramientas de poda entre cortes",
-            "Mejorar el cuidado general del árbol",
-            "Verificar patrones de riego",
-          ],
-          whenToCallProfessional:
-            "Si las ramas son grandes, están sobre estructuras, o si la muerte de ramas es extensa.",
-          severity: "high",
-        },
-      },
-      "roots-exposed": {
-        en: {
-          problem: "Exposed Roots",
-          description: "Roots visible above soil surface.",
-          causes: [
-            "Soil erosion",
-            "Soil compaction",
-            "Limited root space",
-            "Tree age",
-          ],
-          treatments: [
-            "Add 2-3 inches of organic mulch",
-            "Do not add more than 3 inches of soil",
-            "Protect roots from mechanical damage",
-            "Improve drainage",
-            "Avoid compacting soil around roots",
-          ],
-          whenToCallProfessional:
-            "If roots are damaged, tree is unstable, or roots are lifting structures.",
-          severity: "moderate",
-        },
-        es: {
-          problem: "Raíces Expuestas",
-          description: "Raíces visibles sobre la superficie del suelo.",
-          causes: [
-            "Erosión del suelo",
-            "Compactación del suelo",
-            "Espacio de raíz limitado",
-            "Edad del árbol",
-          ],
-          treatments: [
-            "Agregar 2-3 pulgadas de mantillo orgánico",
-            "No agregar más de 3 pulgadas de suelo",
-            "Proteger raíces de daño mecánico",
-            "Mejorar el drenaje",
-            "Evitar compactar el suelo alrededor",
-          ],
-          whenToCallProfessional:
-            "Si las raíces están dañadas, el árbol está inestable, o las raíces están levantando estructuras.",
-          severity: "moderate",
-        },
-      },
-      "whole-stunted": {
-        en: {
-          problem: "Slow or Stunted Growth",
-          description: "Tree not growing as expected.",
-          causes: [
-            "Poor soil nutrition",
-            "Soil compaction",
-            "Improper soil pH",
-            "Insufficient watering",
-            "Root competition",
-          ],
-          treatments: [
-            "Conduct soil test",
-            "Apply balanced fertilizer",
-            "Improve soil structure with compost",
-            "Check watering patterns",
-            "Loosen compacted soil",
-          ],
-          whenToCallProfessional:
-            "If stunting is severe, or if tree is young and not responding to treatment.",
-          severity: "moderate",
-        },
-        es: {
-          problem: "Crecimiento Lento o Atrofiado",
-          description: "El árbol no crece como se espera.",
-          causes: [
-            "Nutrición del suelo pobre",
-            "Compactación del suelo",
-            "pH del suelo inadecuado",
-            "Riego insuficiente",
-            "Competencia de raíces",
-          ],
-          treatments: [
-            "Hacer análisis de suelo",
-            "Aplicar fertilizante balanceado",
-            "Mejorar la estructura del suelo con compost",
-            "Verificar patrones de riego",
-            "Aflojar el suelo compactado",
-          ],
-          whenToCallProfessional:
-            "Si el atrofiamiento es severo, o si el árbol es joven y no responde al tratamiento.",
-          severity: "moderate",
-        },
-      },
-    };
-
-    // Map symptoms to diagnosis keys using stable, non-localized symptom IDs
-    const normalizedSymptomId = symptom.toLowerCase();
-    const diagnosisKey = `${category}-${normalizedSymptomId}`;
-
-    const entry = diagnoses[diagnosisKey] ?? diagnoses["leaves-yellow"];
-    return entry[locale];
-  };
-
-  const handleCategorySelect = (category: SymptomCategory) => {
-    setSelectedCategory(category);
-    setStep("symptom");
-  };
-
-  const handleSymptomSelect = (symptom: Symptom) => {
-    setSelectedSymptom(symptom);
-    if (selectedCategory) {
-      const result = getDiagnosis(selectedCategory, symptom);
-      setDiagnosis(result);
-      setStep("result");
-    }
-  };
-
-  const handleRestart = () => {
-    setStep("category");
-    setSelectedCategory(null);
-    setSelectedSymptom(null);
-    setDiagnosis(null);
-  };
-
-  const handleBack = () => {
-    if (step === "symptom") {
-      setStep("category");
-      setSelectedCategory(null);
-    } else if (step === "result") {
-      setStep("symptom");
-      setSelectedSymptom(null);
-      setDiagnosis(null);
-    }
-  };
-
-  const getSeverityColor = (severity: string) => {
-    switch (severity) {
-      case "low":
-        return "bg-green-50 dark:bg-green-900/20 border-green-500 text-green-700 dark:text-green-300";
-      case "moderate":
-        return "bg-yellow-50 dark:bg-yellow-900/20 border-yellow-500 text-yellow-700 dark:text-yellow-300";
-      case "high":
-        return "bg-red-50 dark:bg-red-900/20 border-red-500 text-red-700 dark:text-red-300";
-      default:
-        return "bg-muted border-border";
-    }
-  };
+  const headingClass = "text-2xl font-semibold text-center mb-6 outline-none";
 
   return (
     <div className="min-h-screen py-12 px-4">
       <div className="container mx-auto max-w-4xl">
-        {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-primary-dark dark:text-primary-light mb-4">
             {t("title")}
@@ -489,175 +141,131 @@ export default function DiagnoseClient() {
           <p className="text-xl text-muted-foreground">{t("subtitle")}</p>
         </div>
 
-        {/* Category Selection */}
-        {step === "category" && (
-          <div>
-            <h2 className="text-2xl font-semibold text-center mb-6">
+        {part && (
+          <button
+            type="button"
+            onClick={() => {
+              go(symptom ? part : null, null);
+            }}
+            className="mb-6 py-1 text-primary hover:text-primary-dark"
+          >
+            {t("back")}
+          </button>
+        )}
+
+        {!part && (
+          <section>
+            <h2 ref={heading} tabIndex={-1} className={headingClass}>
               {t("selectCategory")}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {getCategories().map((category) => (
-                <button
-                  key={category.id}
-                  onClick={() => {
-                    handleCategorySelect(category.id);
-                  }}
-                  className="p-6 bg-card rounded-xl border-2 border-border hover:border-primary transition-all text-left group"
-                >
-                  <div className="text-4xl mb-3">{category.icon}</div>
-                  <h3 className="text-xl font-semibold mb-2 group-hover:text-primary">
-                    {category.label}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    {category.description}
-                  </p>
-                </button>
-              ))}
+              {TREE_PARTS.map((id) => {
+                // eslint-disable-next-line security/detect-object-injection -- `id` comes from the TREE_PARTS constant.
+                const { icon, label, desc } = PARTS[id];
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => {
+                      go(id, null);
+                    }}
+                    className="p-6 bg-card rounded-xl border-2 border-border hover:border-primary transition-all text-left group"
+                  >
+                    <div className="text-4xl mb-3" aria-hidden="true">
+                      {icon}
+                    </div>
+                    <h3 className="text-xl font-semibold mb-2 group-hover:text-primary">
+                      {t(label)}
+                    </h3>
+                    <p className="text-sm text-muted-foreground">{t(desc)}</p>
+                  </button>
+                );
+              })}
             </div>
-
-            <div className="mt-8 text-center">
-              <Link
-                href="/trees"
-                className="text-primary hover:text-primary-dark underline"
-              >
-                {t("exploreTrees")}
-              </Link>
-            </div>
-          </div>
+          </section>
         )}
 
-        {/* Symptom Selection */}
-        {step === "symptom" && selectedCategory && (
-          <div>
-            <button
-              onClick={handleBack}
-              className="mb-6 text-primary hover:text-primary-dark"
-            >
-              {t("back")}
-            </button>
-
-            <h2 className="text-2xl font-semibold text-center mb-6">
+        {part && !symptom && (
+          <section>
+            <h2 ref={heading} tabIndex={-1} className={headingClass}>
               {t("selectSymptom")}
             </h2>
             <div className="space-y-3">
-              {getSymptoms(selectedCategory).map((symptom) => (
+              {symptoms.map(({ id, label }) => (
                 <button
-                  key={symptom}
+                  key={id}
+                  type="button"
                   onClick={() => {
-                    handleSymptomSelect(symptom);
+                    go(part, id);
                   }}
-                  className="w-full p-4 bg-card rounded-lg border-2 border-border hover:border-primary transition-all text-left"
+                  className="w-full p-4 bg-card rounded-lg border-2 border-border hover:border-primary transition-all text-left font-medium"
                 >
-                  <span className="font-medium">{symptom}</span>
+                  {label}
                 </button>
               ))}
             </div>
-          </div>
+          </section>
         )}
 
-        {/* Diagnosis Result */}
-        {step === "result" && diagnosis && (
-          <div>
-            <button
-              onClick={handleBack}
-              className="mb-6 text-primary hover:text-primary-dark"
-            >
-              {t("back")}
-            </button>
+        {symptom && (
+          <section>
+            <h2 ref={heading} tabIndex={-1} className={headingClass}>
+              {symptom.label}
+            </h2>
+            {symptom.causes.length > 0 ? (
+              <>
+                <p className="mb-6 text-center">{t("possibleCauses")}</p>
+                <ul className="space-y-6">
+                  {symptom.causes.map((cause) => (
+                    <CauseCard key={cause.id} cause={cause} />
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p className="p-6 bg-card rounded-xl border border-border">
+                {t("notKnown")}
+              </p>
+            )}
 
-            <div className="bg-card rounded-xl border border-border overflow-hidden">
-              {/* Severity Badge */}
-              <div
-                className={`p-4 border-b-2 ${getSeverityColor(diagnosis.severity)}`}
-              >
-                <div className="font-semibold text-center">
-                  {diagnosis.severity === "low" && t("severityLow")}
-                  {diagnosis.severity === "moderate" && t("severityModerate")}
-                  {diagnosis.severity === "high" && t("severityHigh")}
-                </div>
-              </div>
-
-              <div className="p-8">
-                {/* Problem */}
-                <div className="mb-6">
-                  <h3 className="text-sm font-semibold text-muted-foreground mb-2">
-                    {t("problem")}
-                  </h3>
-                  <p className="text-2xl font-bold">{diagnosis.problem}</p>
-                </div>
-
-                {/* Description */}
-                <div className="mb-6">
-                  <h3 className="text-sm font-semibold text-muted-foreground mb-2">
-                    {t("description")}
-                  </h3>
-                  <p className="text-base">{diagnosis.description}</p>
-                </div>
-
-                {/* Causes */}
-                <div className="mb-6">
-                  <h3 className="text-sm font-semibold text-muted-foreground mb-2">
-                    {t("causes")}
-                  </h3>
-                  <ul className="list-disc list-inside space-y-1">
-                    {diagnosis.causes.map((cause, i) => (
-                      <li key={i} className="text-base">
-                        {cause}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Treatments */}
-                <div className="mb-6">
-                  <h3 className="text-sm font-semibold text-muted-foreground mb-2">
-                    {t("treatments")}
-                  </h3>
-                  <ol className="list-decimal list-inside space-y-1">
-                    {diagnosis.treatments.map((treatment, i) => (
-                      <li key={i} className="text-base">
-                        {treatment}
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-
-                {/* When to call professional */}
-                <div className="mb-6 p-4 bg-muted rounded-lg">
-                  <h3 className="text-sm font-semibold text-muted-foreground mb-2">
-                    {t("professional")}
-                  </h3>
-                  <p className="text-base">
-                    {diagnosis.whenToCallProfessional}
-                  </p>
-                </div>
-
-                {/* Actions */}
-                <div className="flex gap-3">
-                  <button
-                    onClick={handleRestart}
-                    className="flex-1 px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors"
-                  >
-                    {t("restart")}
-                  </button>
-                  <Link
-                    href="/trees"
-                    className="flex-1 px-6 py-3 text-center border-2 border-border rounded-lg hover:border-primary transition-colors"
-                  >
-                    {t("exploreTrees")}
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Disclaimer */}
-            <div className="mt-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-500 rounded-lg">
-              <p className="text-sm text-yellow-700 dark:text-yellow-300">
-                ⚠️ {t("disclaimer")}
+            <div className="mt-6 p-6 bg-muted rounded-lg space-y-2">
+              <h3 className="font-semibold">{t("reportTitle")}</h3>
+              <p>{t("reportText")}</p>
+              <p>
+                <a
+                  href="https://www.sfe.go.cr/SitePages/Contactenos.aspx"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline hover:text-primary-dark"
+                >
+                  {t("reportLink")}
+                </a>
               </p>
             </div>
-          </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                go(null, null);
+              }}
+              className="mt-6 w-full px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors"
+            >
+              {t("restart")}
+            </button>
+          </section>
         )}
+
+        <p className="mt-6 p-4 text-sm bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-500 rounded-lg text-yellow-700 dark:text-yellow-300">
+          <span aria-hidden="true">⚠️ </span>
+          {t("disclaimer")}
+        </p>
+        <p className="mt-6 text-center">
+          <Link
+            href="/trees"
+            className="text-primary hover:text-primary-dark underline"
+          >
+            {t("exploreTrees")}
+          </Link>
+        </p>
       </div>
     </div>
   );

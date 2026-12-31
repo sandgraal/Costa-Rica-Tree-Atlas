@@ -1,0 +1,1076 @@
+{
+  "reviewedAt": "2026-12-31",
+  "scope": "Possible causes for the signs on /diagnose. Each source keeps a sentence or term found word for word on its page. Written with AI help; not yet read by a plant pathologist.",
+  "sources": {
+    "usda": {
+      "title": "USDA Forest Service: How to Recognize Hazardous Defects in Trees",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-A13-PURL-gpo36394/pdf/GOVPUB-A13-PURL-gpo36394.pdf",
+      "quote": "A tree is leaning with recent root exposure, soil movement, or soil mounding near the base of the tree."
+    },
+    "uf-nutrients": {
+      "title": "UF/IFAS: Nutrient Deficiency Symptoms of Woody Ornamental Plants",
+      "url": "https://edis.ifas.ufl.edu/publication/EP362/pdf",
+      "quote": "Iron deficiency is common on trees and shrubs growing on alkaline or poorly drained soils."
+    },
+    "psu-root-rot": {
+      "title": "Penn State Extension: Root Rot in Woody Ornamentals",
+      "url": "https://extension.psu.edu/root-rot-in-woody-ornamentals",
+      "quote": "early symptoms include wilting leaves (similar to drought stress) and the death of twigs and small branches."
+    },
+    "umd-water": {
+      "title": "University of Maryland Extension: Tree Problems Caused by Excess Water",
+      "url": "https://extension.umd.edu/resource/excess-water-problems-trees",
+      "quote": "Excess soil moisture can reduce oxygen in the soil, damage fine root hairs, and render the root system unable to absorb water."
+    },
+    "umd-spots": {
+      "title": "University of Maryland Extension: Fungal Leaf Spots on Shrubs",
+      "url": "https://extension.umd.edu/resource/fungal-leaf-spots-shrubs",
+      "quote": "most fungal leaf spots are not threatening to the health of the plant"
+    },
+    "uc-drought": {
+      "title": "UC ANR: Drought or Root Rot?",
+      "url": "https://ucanr.edu/blog/topics-subtropics/article/drought-or-root-rot-12-steps",
+      "quote": "Either a lack of water or a lack of roots."
+    },
+    "psu-stress": {
+      "title": "Penn State Extension: Abiotic Urban Tree Stressors",
+      "url": "https://extension.psu.edu/abiotic-urban-tree-stressors",
+      "quote": "Drought is a primary contributing factor to tree decline."
+    },
+    "arguedas-melina": {
+      "title": "Arguedas 2004, Kurú: plagas y enfermedades de la melina",
+      "url": "https://dialnet.unirioja.es/descarga/articulo/5123192.pdf",
+      "quote": "Las defoliaciones son generalmente muy severas y pueden causar la muerte de árboles recién establecidos"
+    },
+    "uc-aphids": {
+      "title": "UC IPM: Aphids",
+      "url": "https://ipm.ucanr.edu/home-and-landscape/aphids/",
+      "quote": "Most established plants can tolerate aphid feeding"
+    },
+    "umd-herbicide": {
+      "title": "University of Maryland Extension: Herbicide Damage to Trees and Shrubs",
+      "url": "https://extension.umd.edu/resource/herbicide-damage-trees-and-shrubs",
+      "quote": "Twisted and deformed shoots, leaves, and petioles"
+    },
+    "rbt-dry": {
+      "title": "Revista de Biología Tropical 2008: Bonellia nervosa",
+      "url": "https://scielo.sa.cr/j/rbt/a/VGnHqxQ9FRQJ73yppQVp6jk/?lang=en",
+      "quote": "most woody plants become deciduous during the dry season"
+    },
+    "iowa-bark": {
+      "title": "Iowa State Extension: Shedding, Peeling, and Splitting Bark",
+      "url": "https://yardandgarden.extension.iastate.edu/how-to/shedding-peeling-and-splitting-bark-shade-trees",
+      "quote": "Bark cracking from normal growth and development does not require any management."
+    },
+    "iowa-gum": {
+      "title": "Iowa State Extension: Gummosis",
+      "url": "https://yardandgarden.extension.iastate.edu/encyclopedia/gummosis",
+      "quote": "Gummosis can result from disease, insect infestation, or some type of mechanical injury."
+    },
+    "psu-wetwood": {
+      "title": "Penn State Extension: Bacterial Wetwood or Slime Flux",
+      "url": "https://extension.psu.edu/bacterial-wetwood-or-slime-flux",
+      "quote": "affected trees generally survive well without any treatment"
+    },
+    "uc-borers": {
+      "title": "UC IPM: Tree Borers",
+      "url": "https://ipm.ucanr.edu/QT/treeborerscard.html",
+      "quote": "Many tiny holes in tree trunks and branches may indicate bark beetles"
+    },
+    "umd-lichen": {
+      "title": "University of Maryland Extension: Lichen, Algae, and Moss on Trees",
+      "url": "https://extension.umd.edu/resource/lichens",
+      "quote": "grow harmlessly on tree trunks and no control is necessary"
+    },
+    "psu-pruning": {
+      "title": "Penn State Extension: Pruning Landscape Trees",
+      "url": "https://extension.psu.edu/pruning-landscape-trees",
+      "quote": "Cuts placed just outside the branch collar, not flush cuts"
+    },
+    "uf-brooms": {
+      "title": "UF/IFAS Escambia County: Witches' Brooms",
+      "url": "https://blogs.ifas.ufl.edu/escambiaco/2025/03/12/weekly-what-is-it-witches-brooms/",
+      "quote": "may be triggered in several ways, including pest, fungus, or mistletoe infestation"
+    },
+    "lobo-2003": {
+      "title": "Lobo 2003, Lankesteriana: hospederos de Loranthaceae en Costa Rica",
+      "url": "https://revistas.ucr.ac.cr/index.php/lankesteriana/article/download/23083/23311/55811",
+      "quote": "La lista incluye 58 familias de hospederos y 47 especies de hemiparásitas"
+    },
+    "uf-mistletoe": {
+      "title": "UF/IFAS Pinellas County: Mistletoe",
+      "url": "https://blogs.ifas.ufl.edu/pinellasco/files/2018/03/Mistletoe.pdf",
+      "quote": "Infected branches need to be cut at least one foot below the point of mistletoe attachment"
+    },
+    "iowa-roots": {
+      "title": "Iowa State Extension: Large surface roots",
+      "url": "https://yardandgarden.extension.iastate.edu/faq/can-i-cover-large-surface-roots-around-my-shade-tree",
+      "quote": "they are normal for many trees"
+    },
+    "psu-roots": {
+      "title": "Penn State Extension: Underplanting Trees",
+      "url": "https://extension.psu.edu/underplanting-trees-respect-the-roots",
+      "quote": "Do not cut exposed roots with an ax, which could make a tree unstable."
+    },
+    "psu-hazards": {
+      "title": "Penn State Extension: Tree Diseases that Create Hazards",
+      "url": "https://extension.psu.edu/tree-diseases-that-create-hazards",
+      "quote": "In the case of root rot, the entire tree may topple in a wind storm."
+    },
+    "uf-roots": {
+      "title": "UF/IFAS Gardening Solutions: Tree Root Problems",
+      "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/tree-root-problems/",
+      "quote": "or if the root flare is covered with soil, the entire tree will suffer"
+    },
+    "umd-scale": {
+      "title": "University of Maryland Extension: Introduction to Scale Insects",
+      "url": "https://extension.umd.edu/resource/introduction-scale-insects",
+      "quote": "High populations can cause plant damage, such as leaf yellowing, plant stunting, or branch dieback."
+    },
+    "uf-myths": {
+      "title": "UF/IFAS: Dispelling Misperceptions About Trees",
+      "url": "https://edis.ifas.ufl.edu/publication/MG089/pdf",
+      "quote": "Never remove soil from or add soil to the area within the dripline of a tree that is to be saved."
+    },
+    "hilje-2020": {
+      "title": "Hilje 2020, Revista de Ciencias Ambientales: Hypsipyla grandella",
+      "url": "https://www.revistas.una.ac.cr/index.php/ambientales/article/view/14049",
+      "quote": "con que apenas una larva barrene el brote principal de un árbol, se provoca la deformación y ramificación de su tronco"
+    },
+    "uc-avocado": {
+      "title": "UC IPM: Avocado Root Rot",
+      "url": "https://ipm.ucanr.edu/home-and-landscape/avocado-root-rot-or-phytophthora-root-rot/",
+      "quote": "The leaves wilt and develop brown necrotic tips even when the soil under the tree is well irrigated and wet."
+    },
+    "eppo-phytophthora": {
+      "title": "EPPO: Phytophthora cinnamomi in Costa Rica",
+      "url": "https://gd.eppo.int/taxon/PHYTCN/distribution/CR",
+      "quote": "Present, no details"
+    },
+    "catie-cacao": {
+      "title": "CATIE 2009: Catálogo de enfermedades del cacao",
+      "url": "https://repositorio.catie.ac.cr/bitstream/handle/11554/702/Catalogo_enfermedades_del_cacao_en_centroamerica.pdf?sequence=1",
+      "quote": "Cada 8 días durante el período de formación y crecimiento de las mazorcas."
+    },
+    "arguedas-teca": {
+      "title": "Arguedas 2004, Kurú: la roya de la teca",
+      "url": "https://revistas.tec.ac.cr/index.php/kuru/article/download/600/2818/8361",
+      "quote": "no se recomiendan intervenciones directas para el control de la roya"
+    },
+    "mendez-2023": {
+      "title": "Méndez-Álvarez et al. 2023, Agronomía Mesoamericana: Ceratocystis en melina",
+      "url": "https://revistas.ucr.ac.cr/index.php/ragromeso/article/view/4179",
+      "quote": "an incidence of nearly 40 % has been reported"
+    },
+    "sfe-list": {
+      "title": "SFE 2024: Lista de plagas reglamentadas de Costa Rica",
+      "url": "https://assets.ippc.int/static/media/files/reportingobligation/2024/07/12/Lista_de_Plagas_Reglamentadas_de_Costa_Rica_2024.pdf",
+      "quote": "no hay registros de la plaga"
+    },
+    "uf-hlb": {
+      "title": "UF/IFAS: Citrus Greening (HLB) Symptoms",
+      "url": "https://ask.ifas.ufl.edu/publication/CG086/pdf",
+      "quote": "The blotchy mottle of the leaf is the most diagnostic symptom of the disease"
+    },
+    "uf-ly": {
+      "title": "UF/IFAS: Lethal Yellowing of Palm",
+      "url": "https://edis.ifas.ufl.edu/publication/PP146/pdf",
+      "quote": "The first obvious symptom on mature palms (those able to produce fruit) is a premature drop of most or all fruits."
+    },
+    "uf-redring": {
+      "title": "UF/IFAS: Red Ring Nematode",
+      "url": "https://edis.ifas.ufl.edu/publication/IN392/pdf",
+      "quote": "early removal and destruction of red-ring infested palms"
+    },
+    "barquero-2013": {
+      "title": "Barquero et al. 2013, Agronomía Costarricense: antracnosis en mango",
+      "url": "https://revistas.ucr.ac.cr/index.php/ragrocost/article/view/17372",
+      "quote": "todos los aislamientos de Costa Rica fueron"
+    },
+    "uf-mango": {
+      "title": "UF/IFAS: Mango Growing in the Florida Home Landscape",
+      "url": "https://edis.ifas.ufl.edu/publication/MG216/pdf",
+      "quote": "anthracnose"
+    },
+    "uf-laurel-wilt": {
+      "title": "UF/IFAS: Marchitez del laurel",
+      "url": "https://edis.ifas.ufl.edu/publication/HS1384/pdf",
+      "quote": "Las hojas muertas, secas cuelgan de los árboles, no se caen"
+    },
+    "eppo-laurel-wilt": {
+      "title": "EPPO: Harringtonia lauricola, distribución",
+      "url": "https://gd.eppo.int/taxon/RAFFLA/distribution",
+      "quote": "United States of America"
+    }
+  },
+  "causes": {
+    "nutrients": {
+      "urgency": "watch",
+      "name": {
+        "es": "Falta de hierro, manganeso o magnesio",
+        "en": "Lack of iron, manganese or magnesium"
+      },
+      "signs": {
+        "es": "Hojas amarillas con las venas todavía verdes. En hojas nuevas apunta a hierro o manganeso; en hojas viejas, a magnesio. Las raíces enfermas dan la misma señal.",
+        "en": "Yellow leaves with the veins still green. On new leaves it points to iron or manganese; on old leaves, to magnesium. Sick roots give the same sign."
+      },
+      "action": {
+        "es": "Revise primero el drenaje y las raíces. Haga un análisis de suelo o de hojas antes de abonar.",
+        "en": "Check drainage and roots first. Get a soil or leaf test before you fertilize."
+      },
+      "sources": ["uf-nutrients"]
+    },
+    "wet-roots": {
+      "urgency": "act",
+      "name": {
+        "es": "Raíces ahogadas o podridas por exceso de agua",
+        "en": "Roots drowned or rotted by too much water"
+      },
+      "signs": {
+        "es": "Hojas marchitas aunque el suelo esté mojado; luego mueren ramitas. Se parece a la falta de agua.",
+        "en": "Leaves wilt although the soil is wet; then small twigs die. It looks like drought."
+      },
+      "action": {
+        "es": "Toque el suelo antes de regar. Si está mojado, no riegue más y mejore el drenaje. Un árbol grande con raíces podridas puede caerse: pida una revisión profesional.",
+        "en": "Feel the soil before you water. If it is wet, stop watering and improve drainage. A large tree with rotten roots can fall: ask a professional to look at it."
+      },
+      "sources": ["psu-root-rot", "umd-water", "psu-hazards"]
+    },
+    "drought": {
+      "urgency": "act",
+      "name": {
+        "es": "Falta de agua o de raíces sanas",
+        "en": "Lack of water or of healthy roots"
+      },
+      "signs": {
+        "es": "Hojas marchitas o que se caen, con el suelo seco. La sequía repetida debilita todo el árbol.",
+        "en": "Leaves wilt or fall and the soil is dry. Repeated drought weakens the whole tree."
+      },
+      "action": {
+        "es": "Confirme que el suelo está seco también más abajo y riegue a fondo. Ponga cobertura de hojas o astillas sin que toque el tronco.",
+        "en": "Check that the soil is dry deeper down too, and water deeply. Add a mulch of leaves or chips that does not touch the trunk."
+      },
+      "sources": ["uc-drought", "psu-stress"]
+    },
+    "leaf-spot": {
+      "urgency": "watch",
+      "name": {
+        "es": "Manchas causadas por hongos",
+        "en": "Leaf spots caused by fungi"
+      },
+      "signs": {
+        "es": "Manchas marrones o negras en las hojas, más comunes con humedad.",
+        "en": "Brown or black spots on the leaves, more common in wet weather."
+      },
+      "action": {
+        "es": "Casi nunca amenazan la vida del árbol. Recoja las hojas enfermas del suelo.",
+        "en": "They rarely threaten the tree. Rake up the sick leaves from the ground."
+      },
+      "sources": ["umd-spots"]
+    },
+    "teak-rust": {
+      "urgency": "watch",
+      "name": {
+        "es": "Roya de la teca",
+        "en": "Teak rust"
+      },
+      "signs": {
+        "es": "Polvo anaranjado debajo de las hojas viejas; luego manchas secas y caída de hojas.",
+        "en": "Orange powder under older leaves; then dead patches and leaf fall."
+      },
+      "action": {
+        "es": "En árboles ya establecidos no se recomienda un control directo. Revise la poda, el raleo y el sitio.",
+        "en": "No direct control is advised for established trees. Check pruning, thinning and the site."
+      },
+      "hosts": ["teca"],
+      "sources": ["arguedas-teca"]
+    },
+    "mango-anthracnose": {
+      "urgency": "act",
+      "name": {
+        "es": "Antracnosis del mango",
+        "en": "Mango anthracnose"
+      },
+      "signs": {
+        "es": "Manchas negras algo hundidas en hojas y frutos, flores quemadas y pudrición de la fruta.",
+        "en": "Black, slightly sunken spots on leaves and fruit, blighted flowers and fruit rot."
+      },
+      "action": {
+        "es": "Consulte a una persona agrónoma antes de aplicar cualquier producto.",
+        "en": "Ask an agronomist before you apply any product."
+      },
+      "hosts": ["mango"],
+      "sources": ["barquero-2013", "uf-mango"]
+    },
+    "leafcutters": {
+      "urgency": "act",
+      "name": {
+        "es": "Zompopas (hormigas cortadoras)",
+        "en": "Leafcutter ants"
+      },
+      "signs": {
+        "es": "Cortes en media luna, pérdida rápida de hojas y montículos de tierra en la entrada del nido.",
+        "en": "Half-moon cuts, fast loss of leaves and mounds of soil at the nest entrance."
+      },
+      "action": {
+        "es": "Siga el camino de las hormigas hasta el nido. Proteja primero los árboles recién sembrados: pueden morir. Pida consejo en una agencia de extensión del MAG.",
+        "en": "Follow the ant trail to the nest. Protect newly planted trees first: they can die. Ask a MAG extension office for advice."
+      },
+      "sources": ["arguedas-melina"]
+    },
+    "aphids": {
+      "urgency": "watch",
+      "name": {
+        "es": "Áfidos (pulgones)",
+        "en": "Aphids"
+      },
+      "signs": {
+        "es": "Hojas enrolladas y pegajosas, con insectos pequeños por debajo.",
+        "en": "Curled, sticky leaves with small insects underneath."
+      },
+      "action": {
+        "es": "La mayoría de las plantas establecidas los tolera. Identifique el insecto antes de aplicar algo.",
+        "en": "Most established plants tolerate them. Identify the insect before you apply anything."
+      },
+      "sources": ["uc-aphids"]
+    },
+    "herbicide": {
+      "urgency": "watch",
+      "name": {
+        "es": "Deriva de herbicida",
+        "en": "Herbicide drift"
+      },
+      "signs": {
+        "es": "Hojas y brotes torcidos o deformes, a menudo después de fumigar cerca.",
+        "en": "Twisted or deformed leaves and shoots, often after spraying nearby."
+      },
+      "action": {
+        "es": "Averigüe si alguien aplicó herbicida cerca. Evite nuevas aplicaciones alrededor del árbol.",
+        "en": "Find out whether somebody sprayed weedkiller nearby. Avoid more spraying around the tree."
+      },
+      "sources": ["umd-herbicide"]
+    },
+    "dry-season": {
+      "urgency": "watch",
+      "name": {
+        "es": "Puede ser normal: la estación seca",
+        "en": "It may be normal: the dry season"
+      },
+      "signs": {
+        "es": "En el bosque seco de Guanacaste la mayoría de los árboles bota las hojas en la estación seca y las repone con las lluvias.",
+        "en": "In the dry forest of Guanacaste most trees drop their leaves in the dry season and grow new ones with the rains."
+      },
+      "action": {
+        "es": "Averigüe si su especie bota las hojas en esta época. Si las lluvias ya empezaron y no rebrota, busque ayuda.",
+        "en": "Find out whether your species drops its leaves at this time. If the rains have started and it does not resprout, get help."
+      },
+      "sources": ["rbt-dry"]
+    },
+    "deep-crack": {
+      "urgency": "danger",
+      "name": {
+        "es": "Grieta profunda en la madera",
+        "en": "Deep crack in the wood"
+      },
+      "signs": {
+        "es": "La grieta entra en la madera, no solo en la corteza.",
+        "en": "The crack goes into the wood, not only the bark."
+      },
+      "action": {
+        "es": "No se quede debajo y no deje que otros se acerquen. Llame a un profesional: la grieta indica que el árbol ya está fallando.",
+        "en": "Do not stand under it, and keep others away. Call a professional: the crack means the tree is already failing."
+      },
+      "sources": ["usda"]
+    },
+    "normal-bark": {
+      "urgency": "watch",
+      "name": {
+        "es": "Puede ser normal: la corteza crece y se desprende",
+        "en": "It may be normal: bark grows and sheds"
+      },
+      "signs": {
+        "es": "Grietas superficiales o placas que se sueltan, con corteza sana debajo.",
+        "en": "Shallow cracks or flakes that come loose, with healthy bark underneath."
+      },
+      "action": {
+        "es": "No hace falta tratarlo.",
+        "en": "It needs no treatment."
+      },
+      "sources": ["iowa-bark"]
+    },
+    "lightning": {
+      "urgency": "danger",
+      "name": {
+        "es": "Daño por rayo",
+        "en": "Lightning damage"
+      },
+      "signs": {
+        "es": "Una franja de corteza arrancada o abierta después de una tormenta.",
+        "en": "A strip of bark torn off or split after a storm."
+      },
+      "action": {
+        "es": "Manténgase lejos hasta que un profesional revise el árbol.",
+        "en": "Stay away until a professional has checked the tree."
+      },
+      "sources": ["iowa-bark"]
+    },
+    "wetwood": {
+      "urgency": "watch",
+      "name": {
+        "es": "Exudado bacteriano",
+        "en": "Bacterial slime flux"
+      },
+      "signs": {
+        "es": "Líquido que sale de una herida o grieta y deja vetas claras u oscuras hacia abajo.",
+        "en": "Liquid that seeps from a wound or crack and leaves light or dark streaks below it."
+      },
+      "action": {
+        "es": "No perfore el tronco para drenarlo. El árbol suele vivir bien sin tratamiento.",
+        "en": "Do not drill the trunk to drain it. The tree usually lives well without treatment."
+      },
+      "sources": ["psu-wetwood"]
+    },
+    "gum": {
+      "urgency": "watch",
+      "name": {
+        "es": "Savia o goma por una herida, insectos o enfermedad",
+        "en": "Sap or gum from a wound, insects or disease"
+      },
+      "signs": {
+        "es": "Gotas pegajosas en el tronco o las ramas.",
+        "en": "Sticky drops on the trunk or branches."
+      },
+      "action": {
+        "es": "Busque una herida, aserrín o corteza hundida. La goma sola no dice la causa.",
+        "en": "Look for a wound, sawdust or sunken bark. Gum alone does not tell you the cause."
+      },
+      "sources": ["iowa-gum"]
+    },
+    "borers": {
+      "urgency": "act",
+      "name": {
+        "es": "Insectos barrenadores",
+        "en": "Wood-boring insects"
+      },
+      "signs": {
+        "es": "Muchos huecos pequeños, o túneles con aserrín.",
+        "en": "Many small holes, or tunnels with sawdust."
+      },
+      "action": {
+        "es": "Muestre una foto de los huecos y del aserrín a una persona agrónoma o forestal.",
+        "en": "Show a photo of the holes and the sawdust to an agronomist or forester."
+      },
+      "sources": ["uc-borers"]
+    },
+    "decay": {
+      "urgency": "danger",
+      "name": {
+        "es": "Pudrición por dentro",
+        "en": "Decay inside the tree"
+      },
+      "signs": {
+        "es": "Hongos en el tronco, en la base o en las raíces visibles. Son señal de pudrición avanzada.",
+        "en": "Fungi on the trunk, the base or the visible roots. They are a sign of advanced decay."
+      },
+      "action": {
+        "es": "No se quede debajo. Pida una revisión profesional pronto; quitar el hongo no quita la pudrición.",
+        "en": "Do not stand under it. Get a professional check soon; removing the fungus does not remove the decay."
+      },
+      "sources": ["usda", "psu-hazards"]
+    },
+    "canker": {
+      "urgency": "danger",
+      "name": {
+        "es": "Cancro: corteza muerta o hundida",
+        "en": "Canker: dead or sunken bark"
+      },
+      "signs": {
+        "es": "Una zona hundida u oscura. Es más peligrosa si rodea más de la mitad del tronco.",
+        "en": "A sunken or dark area. It is more dangerous if it goes around more than half of the trunk."
+      },
+      "action": {
+        "es": "Si es grande, aléjese y llame a un profesional.",
+        "en": "If it is large, keep away and call a professional."
+      },
+      "sources": ["usda"]
+    },
+    "lichen": {
+      "urgency": "watch",
+      "name": {
+        "es": "Puede ser normal: líquenes, algas o musgo",
+        "en": "It may be normal: lichens, algae or moss"
+      },
+      "signs": {
+        "es": "Costras o manchas grises, verdes o anaranjadas sobre la corteza.",
+        "en": "Grey, green or orange crusts or patches on the bark."
+      },
+      "action": {
+        "es": "No hacen daño. No los raspe.",
+        "en": "They do no harm. Do not scrape them off."
+      },
+      "sources": ["umd-lichen"]
+    },
+    "dead-wood": {
+      "urgency": "danger",
+      "name": {
+        "es": "Madera muerta",
+        "en": "Dead wood"
+      },
+      "signs": {
+        "es": "Ramas secas, sin hojas y quebradizas.",
+        "en": "Dry, leafless, brittle branches."
+      },
+      "action": {
+        "es": "Pueden caer en cualquier momento: no se quede debajo. Las grandes las debe quitar un profesional. Al podar, corte justo fuera del cuello de la rama y no pinte la herida.",
+        "en": "They can fall at any time: do not stand under them. A professional should remove large ones. When you prune, cut just outside the branch collar and do not paint the wound."
+      },
+      "sources": ["usda", "psu-pruning"]
+    },
+    "broom": {
+      "urgency": "watch",
+      "name": {
+        "es": "Escoba de bruja o agallas",
+        "en": "Witches' broom or galls"
+      },
+      "signs": {
+        "es": "Un manojo denso de ramitas en un solo punto, o bultos.",
+        "en": "A dense bunch of twigs at one point, or lumps."
+      },
+      "action": {
+        "es": "Hay muchas causas: insectos, hongos o plantas parásitas. Lleve una muestra o foto a una persona agrónoma.",
+        "en": "It has many causes: insects, fungi or parasitic plants. Take a sample or photo to an agronomist."
+      },
+      "sources": ["uf-brooms"]
+    },
+    "mistletoe": {
+      "urgency": "act",
+      "name": {
+        "es": "Matapalo o muérdago",
+        "en": "Mistletoe"
+      },
+      "signs": {
+        "es": "Un mechón de hojas distintas a las del árbol, prendido de una rama. En Costa Rica hay 47 especies.",
+        "en": "A clump of leaves unlike the tree's own, attached to a branch. Costa Rica has 47 species."
+      },
+      "action": {
+        "es": "Si alcanza la rama desde el suelo, córtela unos 30 cm por debajo de la planta. Si no, contrate ayuda.",
+        "en": "If you can reach the branch from the ground, cut it about 30 cm below the plant. If not, hire help."
+      },
+      "sources": ["lobo-2003", "uf-mistletoe"]
+    },
+    "shoot-borer": {
+      "urgency": "act",
+      "name": {
+        "es": "Barrenador de los brotes (Hypsipyla grandella)",
+        "en": "Shoot borer (Hypsipyla grandella)"
+      },
+      "signs": {
+        "es": "El brote principal muere y el árbol joven se bifurca o queda torcido.",
+        "en": "The main shoot dies and the young tree forks or grows crooked."
+      },
+      "action": {
+        "es": "Deje el rebrote más fuerte y corte los demás. No es una cura.",
+        "en": "Keep the strongest new shoot and cut the others. It is not a cure."
+      },
+      "hosts": ["caoba", "cedro-amargo"],
+      "sources": ["hilje-2020"]
+    },
+    "cracked-branch": {
+      "urgency": "danger",
+      "name": {
+        "es": "Rama rajada",
+        "en": "Cracked branch"
+      },
+      "signs": {
+        "es": "Una rajadura visible, sobre todo donde la rama se une al tronco.",
+        "en": "A visible split, above all where the branch joins the trunk."
+      },
+      "action": {
+        "es": "Aleje a las personas y llame a un profesional. No suba al árbol.",
+        "en": "Keep people away and call a professional. Do not climb the tree."
+      },
+      "sources": ["usda"]
+    },
+    "surface-roots": {
+      "urgency": "watch",
+      "name": {
+        "es": "Puede ser normal: raíces superficiales",
+        "en": "It may be normal: surface roots"
+      },
+      "signs": {
+        "es": "Raíces a la vista desde hace años, con el árbol firme.",
+        "en": "Roots that have been visible for years, with the tree standing firm."
+      },
+      "action": {
+        "es": "No las corte: el árbol puede perder estabilidad. No las cubra con una capa gruesa de tierra.",
+        "en": "Do not cut them: the tree can become unstable. Do not cover them with a thick layer of soil."
+      },
+      "sources": ["iowa-roots", "psu-roots"]
+    },
+    "recent-lean": {
+      "urgency": "danger",
+      "name": {
+        "es": "Árbol que se está cayendo",
+        "en": "Tree that is starting to fall"
+      },
+      "signs": {
+        "es": "Se inclinó hace poco, o la tierra de la base se levantó o se agrietó, o aparecieron raíces.",
+        "en": "It began to lean recently, or the soil at the base rose or cracked, or roots appeared."
+      },
+      "action": {
+        "es": "Aléjese ya, aleje a las demás personas y llame a un profesional. No trate de enderezarlo.",
+        "en": "Move away now, keep others away and call a professional. Do not try to straighten it."
+      },
+      "sources": ["usda"]
+    },
+    "old-lean": {
+      "urgency": "watch",
+      "name": {
+        "es": "Inclinación de muchos años",
+        "en": "A lean many years old"
+      },
+      "signs": {
+        "es": "Siempre ha estado inclinado y la tierra de la base no ha cambiado.",
+        "en": "It has always leaned and the soil at the base has not changed."
+      },
+      "action": {
+        "es": "No todos los árboles inclinados son peligrosos. Si le preocupa, pida una revisión profesional.",
+        "en": "Not all leaning trees are dangerous. If it worries you, ask for a professional check."
+      },
+      "sources": ["usda"]
+    },
+    "buried-base": {
+      "urgency": "act",
+      "name": {
+        "es": "Sembrado muy hondo o con tierra contra el tronco",
+        "en": "Planted too deep, or soil against the trunk"
+      },
+      "signs": {
+        "es": "El tronco entra recto en el suelo, sin ensancharse en la base.",
+        "en": "The trunk goes straight into the soil without widening at the base."
+      },
+      "action": {
+        "es": "Descubra la base con cuidado y a mano, sin cortar raíces.",
+        "en": "Uncover the base with care and by hand, without cutting roots."
+      },
+      "sources": ["uf-roots"]
+    },
+    "scale": {
+      "urgency": "watch",
+      "name": {
+        "es": "Cochinillas o escamas",
+        "en": "Scale insects"
+      },
+      "signs": {
+        "es": "Bultitos quietos en ramas y hojas; si son muchos, hojas amarillas y poco crecimiento.",
+        "en": "Small still bumps on branches and leaves; if there are many, yellow leaves and little growth."
+      },
+      "action": {
+        "es": "Identifique el insecto antes de aplicar algo.",
+        "en": "Identify the insect before you apply anything."
+      },
+      "sources": ["umd-scale"]
+    },
+    "soil-damage": {
+      "urgency": "act",
+      "name": {
+        "es": "Daño a las raíces por obras o cambios del suelo",
+        "en": "Root damage from building work or soil changes"
+      },
+      "signs": {
+        "es": "El árbol decae después de una construcción, un relleno o el paso de vehículos.",
+        "en": "The tree declines after building work, added soil or passing vehicles."
+      },
+      "action": {
+        "es": "No quite ni agregue tierra bajo la copa. Evite que pasen vehículos.",
+        "en": "Do not remove or add soil under the crown. Keep vehicles off."
+      },
+      "sources": ["uf-myths", "psu-stress"]
+    },
+    "avocado-root-rot": {
+      "urgency": "act",
+      "name": {
+        "es": "Pudrición de raíz del aguacate (Phytophthora cinnamomi)",
+        "en": "Avocado root rot (Phytophthora cinnamomi)"
+      },
+      "signs": {
+        "es": "Hojas pálidas y marchitas con puntas marrones, aunque el suelo esté mojado; raíces finas negras y quebradizas.",
+        "en": "Pale, wilted leaves with brown tips although the soil is wet; fine roots black and brittle."
+      },
+      "action": {
+        "es": "No riegue de más, mejore el drenaje y mantenga la cobertura lejos del tronco. Compre plantas sanas.",
+        "en": "Do not overwater, improve drainage and keep mulch away from the trunk. Buy healthy plants."
+      },
+      "hosts": ["aguacate"],
+      "sources": ["uc-avocado", "eppo-phytophthora"]
+    },
+    "melina-canker": {
+      "urgency": "act",
+      "name": {
+        "es": "Marchitez y cancro de la melina (Ceratocystis)",
+        "en": "Melina wilt and canker (Ceratocystis)"
+      },
+      "signs": {
+        "es": "Marchitez, caída de hojas, corteza hundida y savia que sale de los cortes de poda y se vuelve negra.",
+        "en": "Wilting, leaf loss, sunken bark and sap that weeps from pruning cuts and turns black."
+      },
+      "action": {
+        "es": "Desinfecte las herramientas entre árboles y evite heridas. Consulte a un profesional forestal.",
+        "en": "Disinfect tools between trees and avoid wounds. Ask a forester."
+      },
+      "hosts": ["melina"],
+      "sources": ["mendez-2023", "arguedas-melina"]
+    },
+    "red-ring": {
+      "urgency": "act",
+      "name": {
+        "es": "Anillo rojo de las palmas",
+        "en": "Red ring of palms"
+      },
+      "signs": {
+        "es": "Las hojas viejas pasan de amarillo a marrón rojizo. Un corte del tronco muestra un anillo rojo.",
+        "en": "Older leaves turn from yellow to reddish brown. A cut through the trunk shows a red ring."
+      },
+      "action": {
+        "es": "Pida que un profesional lo confirme. Las palmas enfermas se quitan y se destruyen pronto. Evite heridas en el tronco.",
+        "en": "Ask a professional to confirm it. Sick palms are removed and destroyed early. Avoid wounds on the trunk."
+      },
+      "hosts": ["coco"],
+      "sources": ["uf-redring"]
+    },
+    "cacao-monilia": {
+      "urgency": "act",
+      "name": {
+        "es": "Moniliasis del cacao",
+        "en": "Frosty pod rot of cacao"
+      },
+      "signs": {
+        "es": "Mazorcas con bultos, que maduran antes de tiempo, con manchas marrones y luego un polvo blanco.",
+        "en": "Pods with bumps that ripen too early, with brown patches and then a white powder."
+      },
+      "action": {
+        "es": "Quite las mazorcas enfermas cada 8 días mientras crecen, temprano en la mañana, para no regar el polvo. Mejore la ventilación y el drenaje.",
+        "en": "Remove sick pods every 8 days while pods are growing, early in the morning, so the powder does not spread. Improve airflow and drainage."
+      },
+      "hosts": ["cacao"],
+      "sources": ["catie-cacao"]
+    },
+    "hlb": {
+      "urgency": "report",
+      "name": {
+        "es": "Dragón amarillo (HLB) de los cítricos",
+        "en": "Citrus greening (HLB)"
+      },
+      "signs": {
+        "es": "En limón, naranja o mandarina: una rama amarilla, manchas distintas a cada lado de la hoja, y frutos pequeños, torcidos y amargos.",
+        "en": "On lemon, orange or mandarin: one yellow branch, blotches that differ on each side of the leaf, and small, lopsided, bitter fruit."
+      },
+      "action": {
+        "es": "Está en Costa Rica bajo control oficial. Avise al SFE; solo un laboratorio lo confirma. No regale ni mueva ramas o plantas.",
+        "en": "It is in Costa Rica under official control. Tell the SFE; only a laboratory can confirm it. Do not give away or move branches or plants."
+      },
+      "sources": ["sfe-list", "uf-hlb"]
+    },
+    "lethal-yellowing": {
+      "urgency": "report",
+      "name": {
+        "es": "Amarillamiento letal del cocotero",
+        "en": "Lethal yellowing of coconut"
+      },
+      "signs": {
+        "es": "Caen casi todos los cocos, con la parte de arriba marrón o negra; las flores se ponen negras y después las hojas se amarillan de abajo hacia arriba. La falta de boro también bota cocos, pero sin esa mancha.",
+        "en": "Nearly all coconuts fall, brown or black at the stem end; the flowers turn black and then the leaves yellow from the bottom up. Lack of boron also drops coconuts, but without that stain."
+      },
+      "action": {
+        "es": "La lista oficial de 2024 lo da como ausente de Costa Rica. Si lo sospecha, no mueva la planta y avise al SFE.",
+        "en": "The official 2024 list gives it as absent from Costa Rica. If you suspect it, do not move the plant and tell the SFE."
+      },
+      "hosts": ["coco"],
+      "sources": ["sfe-list", "uf-ly"]
+    },
+    "laurel-wilt": {
+      "urgency": "report",
+      "name": {
+        "es": "Marchitez del laurel en aguacate (Harringtonia lauricola)",
+        "en": "Laurel wilt of avocado (Harringtonia lauricola)"
+      },
+      "signs": {
+        "es": "El árbol se marchita rápido, las hojas secas quedan colgando y la madera bajo la corteza tiene vetas oscuras.",
+        "en": "The tree wilts fast, the dead leaves stay hanging and the wood under the bark has dark streaks."
+      },
+      "action": {
+        "es": "No encontramos registros en Costa Rica. Si lo sospecha, no mueva leña ni ramas y avise al SFE.",
+        "en": "We found no records of it in Costa Rica. If you suspect it, do not move firewood or branches and tell the SFE."
+      },
+      "hosts": ["aguacate"],
+      "sources": ["uf-laurel-wilt", "eppo-laurel-wilt"]
+    }
+  },
+  "symptoms": {
+    "leaves": [
+      {
+        "id": "yellow",
+        "label": {
+          "es": "Hojas amarillas",
+          "en": "Yellow leaves"
+        },
+        "causes": [
+          "nutrients",
+          "wet-roots",
+          "avocado-root-rot",
+          "hlb",
+          "red-ring",
+          "lethal-yellowing"
+        ]
+      },
+      {
+        "id": "spots",
+        "label": {
+          "es": "Manchas marrones o negras",
+          "en": "Brown or black spots"
+        },
+        "causes": ["leaf-spot", "teak-rust", "mango-anthracnose"]
+      },
+      {
+        "id": "wilting",
+        "label": {
+          "es": "Hojas marchitas",
+          "en": "Wilting leaves"
+        },
+        "causes": [
+          "wet-roots",
+          "drought",
+          "avocado-root-rot",
+          "melina-canker",
+          "laurel-wilt"
+        ]
+      },
+      {
+        "id": "chewed",
+        "label": {
+          "es": "Hojas mordidas o cortadas",
+          "en": "Chewed or cut leaves"
+        },
+        "causes": ["leafcutters"]
+      },
+      {
+        "id": "curled",
+        "label": {
+          "es": "Hojas enrolladas o deformes",
+          "en": "Curled or deformed leaves"
+        },
+        "causes": ["aphids", "herbicide"]
+      },
+      {
+        "id": "dropping",
+        "label": {
+          "es": "Caída de hojas",
+          "en": "Falling leaves"
+        },
+        "causes": ["dry-season", "drought", "teak-rust", "melina-canker"]
+      }
+    ],
+    "bark": [
+      {
+        "id": "cracks",
+        "label": {
+          "es": "Corteza agrietada",
+          "en": "Cracked bark"
+        },
+        "causes": ["deep-crack", "lightning", "normal-bark"]
+      },
+      {
+        "id": "sap",
+        "label": {
+          "es": "Savia, goma o líquido que sale",
+          "en": "Sap, gum or liquid coming out"
+        },
+        "causes": ["gum", "wetwood", "melina-canker"]
+      },
+      {
+        "id": "holes",
+        "label": {
+          "es": "Huecos en la corteza",
+          "en": "Holes in the bark"
+        },
+        "causes": ["borers"]
+      },
+      {
+        "id": "fungi",
+        "label": {
+          "es": "Hongos en el tronco",
+          "en": "Fungi on the trunk"
+        },
+        "causes": ["decay"]
+      },
+      {
+        "id": "loose",
+        "label": {
+          "es": "Corteza suelta o que se cae",
+          "en": "Loose or falling bark"
+        },
+        "causes": ["normal-bark", "lightning"]
+      },
+      {
+        "id": "dark",
+        "label": {
+          "es": "Manchas en la corteza",
+          "en": "Patches on the bark"
+        },
+        "causes": ["canker", "wetwood", "lichen"]
+      }
+    ],
+    "branches": [
+      {
+        "id": "dead",
+        "label": {
+          "es": "Ramas secas",
+          "en": "Dead branches"
+        },
+        "causes": ["dead-wood", "avocado-root-rot", "laurel-wilt"]
+      },
+      {
+        "id": "brittle",
+        "label": {
+          "es": "Ramas que se quiebran fácil",
+          "en": "Branches that break easily"
+        },
+        "causes": ["dead-wood"]
+      },
+      {
+        "id": "abnormal",
+        "label": {
+          "es": "Crecimiento raro o plantas prendidas",
+          "en": "Odd growth or attached plants"
+        },
+        "causes": ["broom", "mistletoe", "shoot-borer"]
+      },
+      {
+        "id": "drooping",
+        "label": {
+          "es": "Ramas colgantes",
+          "en": "Drooping branches"
+        },
+        "causes": []
+      },
+      {
+        "id": "cracked",
+        "label": {
+          "es": "Ramas rajadas",
+          "en": "Cracked branches"
+        },
+        "causes": ["cracked-branch"]
+      }
+    ],
+    "fruit": [
+      {
+        "id": "rotting",
+        "label": {
+          "es": "Frutos con manchas o podridos",
+          "en": "Spotted or rotting fruit"
+        },
+        "causes": ["cacao-monilia", "mango-anthracnose"]
+      },
+      {
+        "id": "misshapen",
+        "label": {
+          "es": "Cítricos pequeños o torcidos",
+          "en": "Small or lopsided citrus fruit"
+        },
+        "causes": ["hlb"]
+      },
+      {
+        "id": "falling",
+        "label": {
+          "es": "Cocos que caen antes de tiempo",
+          "en": "Coconuts falling too early"
+        },
+        "causes": ["lethal-yellowing"]
+      }
+    ],
+    "roots": [
+      {
+        "id": "exposed",
+        "label": {
+          "es": "Raíces a la vista",
+          "en": "Exposed roots"
+        },
+        "causes": ["recent-lean", "surface-roots"]
+      },
+      {
+        "id": "rotten",
+        "label": {
+          "es": "Raíces podridas",
+          "en": "Rotten roots"
+        },
+        "causes": ["decay", "wet-roots", "avocado-root-rot"]
+      },
+      {
+        "id": "mushrooms",
+        "label": {
+          "es": "Hongos cerca de la base",
+          "en": "Mushrooms near the base"
+        },
+        "causes": ["decay"]
+      },
+      {
+        "id": "leaning",
+        "label": {
+          "es": "Árbol inclinado",
+          "en": "Leaning tree"
+        },
+        "causes": ["recent-lean", "old-lean"]
+      },
+      {
+        "id": "raised-soil",
+        "label": {
+          "es": "Tierra levantada o agrietada en la base",
+          "en": "Raised or cracked soil at the base"
+        },
+        "causes": ["recent-lean"]
+      }
+    ],
+    "whole-tree": [
+      {
+        "id": "stunted",
+        "label": {
+          "es": "Crece poco",
+          "en": "Slow growth"
+        },
+        "causes": ["buried-base", "scale", "nutrients"]
+      },
+      {
+        "id": "leaning",
+        "label": {
+          "es": "Árbol inclinado",
+          "en": "Leaning tree"
+        },
+        "causes": ["recent-lean", "old-lean"]
+      },
+      {
+        "id": "decline",
+        "label": {
+          "es": "Se ve cada vez más débil",
+          "en": "It looks weaker and weaker"
+        },
+        "causes": ["soil-damage", "drought", "wet-roots"]
+      },
+      {
+        "id": "bare",
+        "label": {
+          "es": "No tiene hojas",
+          "en": "It has no leaves"
+        },
+        "causes": ["dead-wood", "dry-season"]
+      },
+      {
+        "id": "insects",
+        "label": {
+          "es": "Insectos a la vista",
+          "en": "Visible insects"
+        },
+        "causes": ["leafcutters", "aphids", "scale", "borers"]
+      }
+    ]
+  }
+}
