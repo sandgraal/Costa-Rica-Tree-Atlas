@@ -6,21 +6,15 @@ import { useTranslations } from "next-intl";
 import { Link } from "@i18n/navigation";
 import { ProgressBar } from "@/components/ProgressBar";
 import Image from "next/image";
+import {
+  recommendTrees,
+  type WizardAnswers,
+  type WizardTree,
+} from "@/lib/trees/recommend";
+import type { Purpose } from "@/lib/trees/traits";
 
-interface Tree {
-  title: string;
+interface Tree extends WizardTree {
   scientificName: string;
-  slug: string;
-  family: string;
-  tags: string[];
-  uses: string[];
-  matureSize?: string;
-  lightRequirements?: string;
-  waterNeeds?: string;
-  growthRate?: string;
-  childSafe?: boolean;
-  petSafe?: boolean;
-  toxicityLevel?: string;
   featuredImage?: string;
   description: string;
 }
@@ -29,27 +23,31 @@ interface WizardClientProps {
   trees: Tree[];
 }
 
-interface Answers {
-  space?: "small" | "medium" | "large" | "very-large";
-  sunlight?: "full-sun" | "partial-shade" | "shade-tolerant";
-  purpose?: string[];
-  safety?: string[];
-  maintenance?: "low" | "moderate" | "high";
-  growthSpeed?: "slow" | "moderate" | "fast";
-}
+const STEPS = 5;
+
+const PURPOSE_LABELS: Partial<Record<Purpose, string>> = {
+  shade: "purposeShade",
+  fruit: "purposeFruit",
+  ornamental: "purposeOrnamental",
+  hedge: "purposePrivacy",
+  wildlife: "purposeWildlife",
+  timber: "purposeTimber",
+  windbreak: "purposeWindbreak",
+  soil: "purposeSoil",
+};
 
 export default function WizardClient({ trees }: WizardClientProps) {
   const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<Answers>({});
-  const [recommendations, setRecommendations] = useState<Tree[]>([]);
+  const [answers, setAnswers] = useState<WizardAnswers>({});
+  const recommendations = step === STEPS ? recommendTrees(trees, answers) : [];
 
   const t = useTranslations("wizard");
 
-  const handleAnswer = (key: keyof Answers, value: unknown) => {
+  const handleAnswer = (key: keyof WizardAnswers, value: unknown) => {
     setAnswers((prev) => ({ ...prev, [key]: value }));
   };
 
-  const handleMultiSelect = (key: keyof Answers, value: string) => {
+  const handleMultiSelect = (key: keyof WizardAnswers, value: string) => {
     setAnswers((prev) => {
       const current = (prev[key] as string[]) || [];
       const newValue = current.includes(value)
@@ -57,73 +55,6 @@ export default function WizardClient({ trees }: WizardClientProps) {
         : [...current, value];
       return { ...prev, [key]: newValue.length > 0 ? newValue : undefined };
     });
-  };
-
-  const calculateRecommendations = () => {
-    const filtered = trees.filter((tree) => {
-      let score = 0;
-
-      // Filter by safety requirements
-      if (answers.safety?.includes("children") && !tree.childSafe) return false;
-      if (answers.safety?.includes("pets") && !tree.petSafe) return false;
-      if (
-        answers.safety?.includes("non-toxic") &&
-        !["none", "low"].includes(tree.toxicityLevel ?? "")
-      )
-        return false;
-
-      // Score by space (based on tags)
-      if (answers.space === "small" && tree.tags.includes("small")) score += 3;
-      if (
-        answers.space === "medium" &&
-        (tree.tags.includes("medium") || !tree.tags.includes("large"))
-      )
-        score += 2;
-
-      // Score by light requirements
-      if (answers.sunlight === tree.lightRequirements) score += 3;
-
-      // Score by purpose
-      if (answers.purpose) {
-        answers.purpose.forEach((purpose) => {
-          if (purpose === "shade" && tree.uses.includes("shade")) score += 2;
-          if (purpose === "fruit" && tree.uses.includes("edible")) score += 3;
-          if (purpose === "ornamental" && tree.uses.includes("ornamental"))
-            score += 2;
-          if (purpose === "timber" && tree.uses.includes("timber")) score += 2;
-          if (
-            purpose === "wildlife" &&
-            (tree.uses.includes("wildlife") || tree.tags.includes("wildlife"))
-          )
-            score += 2;
-        });
-      }
-
-      // Score by growth rate
-      if (answers.growthSpeed === tree.growthRate) score += 2;
-
-      // Minimum score threshold
-      return score >= 2;
-    });
-
-    // Sort by score (approximate by matching criteria)
-    const sorted = filtered.sort((a, b) => {
-      let scoreA = 0;
-      let scoreB = 0;
-
-      // Prioritize native trees
-      if (a.tags.includes("native")) scoreA += 1;
-      if (b.tags.includes("native")) scoreB += 1;
-
-      // Prioritize trees with images
-      if (a.featuredImage) scoreA += 1;
-      if (b.featuredImage) scoreB += 1;
-
-      return scoreB - scoreA;
-    });
-
-    setRecommendations(sorted.slice(0, 10));
-    setStep(6);
   };
 
   const steps = [
@@ -235,7 +166,7 @@ export default function WizardClient({ trees }: WizardClientProps) {
           { id: "shade", label: t("purposeShade"), icon: "☂️" },
           { id: "fruit", label: t("purposeFruit"), icon: "🍎" },
           { id: "ornamental", label: t("purposeOrnamental"), icon: "🌸" },
-          { id: "privacy", label: t("purposePrivacy"), icon: "🚪" },
+          { id: "hedge", label: t("purposePrivacy"), icon: "🚪" },
           { id: "wildlife", label: t("purposeWildlife"), icon: "🦜" },
           { id: "timber", label: t("purposeTimber"), icon: "🪵" },
           { id: "windbreak", label: t("purposeWindbreak"), icon: "💨" },
@@ -307,53 +238,7 @@ export default function WizardClient({ trees }: WizardClientProps) {
       </button>
     </div>,
 
-    // Step 4: Maintenance
-    <div key="maintenance" className="space-y-4">
-      <h2 className="text-2xl font-semibold mb-6 text-center">
-        {t("maintenanceQuestion")}
-      </h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {[
-          {
-            id: "low",
-            label: t("maintenanceLow"),
-            desc: t("maintenanceLowDesc"),
-            icon: "😌",
-          },
-          {
-            id: "moderate",
-            label: t("maintenanceModerate"),
-            desc: t("maintenanceModerateDesc"),
-            icon: "🛠️",
-          },
-          {
-            id: "high",
-            label: t("maintenanceHigh"),
-            desc: t("maintenanceHighDesc"),
-            icon: "🚜",
-          },
-        ].map((option) => (
-          <button
-            key={option.id}
-            onClick={() => {
-              handleAnswer("maintenance", option.id);
-              setStep(5);
-            }}
-            className={`p-6 rounded-xl border-2 transition-all text-left ${
-              answers.maintenance === option.id
-                ? "border-primary bg-primary/10"
-                : "border-border hover:border-primary/50"
-            }`}
-          >
-            <div className="text-4xl mb-2">{option.icon}</div>
-            <h3 className="text-lg font-semibold mb-1">{option.label}</h3>
-            <p className="text-sm text-muted-foreground">{option.desc}</p>
-          </button>
-        ))}
-      </div>
-    </div>,
-
-    // Step 5: Growth Speed
+    // Step 4: Growth Speed
     <div key="growth" className="space-y-4">
       <h2 className="text-2xl font-semibold mb-6 text-center">
         {t("growthQuestion")}
@@ -383,7 +268,7 @@ export default function WizardClient({ trees }: WizardClientProps) {
             key={option.id}
             onClick={() => {
               handleAnswer("growthSpeed", option.id);
-              calculateRecommendations();
+              setStep(STEPS);
             }}
             className={`p-6 rounded-xl border-2 transition-all text-left ${
               answers.growthSpeed === option.id
@@ -400,7 +285,7 @@ export default function WizardClient({ trees }: WizardClientProps) {
     </div>,
   ];
 
-  if (step === 6) {
+  if (step === STEPS) {
     // Results page
     return (
       <div className="min-h-screen py-12 px-4">
@@ -423,7 +308,6 @@ export default function WizardClient({ trees }: WizardClientProps) {
                 onClick={() => {
                   setStep(0);
                   setAnswers({});
-                  setRecommendations([]);
                 }}
                 className="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors"
               >
@@ -433,41 +317,62 @@ export default function WizardClient({ trees }: WizardClientProps) {
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-                {recommendations.map((tree) => (
-                  <div
-                    key={tree.slug}
-                    className="bg-card rounded-xl border border-border overflow-hidden hover:border-primary transition-all"
-                  >
-                    {tree.featuredImage && (
-                      <div className="relative w-full h-48 bg-muted">
-                        <Image
-                          src={tree.featuredImage}
-                          alt={tree.title}
-                          fill
-                          className="object-cover"
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        />
+                {recommendations.map(
+                  ({ tree, purposes, lightKnown, growthMatches }) => (
+                    <div
+                      key={tree.slug}
+                      className="bg-card rounded-xl border border-border overflow-hidden hover:border-primary transition-all"
+                    >
+                      {tree.featuredImage && (
+                        <div className="relative w-full h-48 bg-muted">
+                          <Image
+                            src={tree.featuredImage}
+                            alt={tree.title}
+                            fill
+                            className="object-cover"
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          />
+                        </div>
+                      )}
+                      <div className="p-6">
+                        <h3 className="text-xl font-semibold mb-1">
+                          {tree.title}
+                        </h3>
+                        <p className="text-sm italic text-muted-foreground mb-3">
+                          {tree.scientificName}
+                        </p>
+                        <p className="text-sm mb-4 line-clamp-2">
+                          {tree.description}
+                        </p>
+                        <h4 className="text-sm font-semibold">
+                          {t("whyRecommended")}
+                        </h4>
+                        <ul className="mb-4 list-disc pl-5 text-sm text-muted-foreground">
+                          <li>
+                            {tree.height === undefined
+                              ? t("heightUnknown")
+                              : t("heightUpTo", { meters: tree.height })}
+                          </li>
+                          <li>
+                            {purposes
+                              .map((p) =>
+                                t(PURPOSE_LABELS[p] ?? "purposeShade")
+                              )
+                              .join(", ")}
+                          </li>
+                          {growthMatches && <li>{t("growthMatch")}</li>}
+                          {!lightKnown && <li>{t("lightUnknown")}</li>}
+                        </ul>
+                        <Link
+                          href={`/trees/${tree.slug}`}
+                          className="inline-block px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors text-sm"
+                        >
+                          {t("viewProfile")} →
+                        </Link>
                       </div>
-                    )}
-                    <div className="p-6">
-                      <h3 className="text-xl font-semibold mb-1">
-                        {tree.title}
-                      </h3>
-                      <p className="text-sm italic text-muted-foreground mb-3">
-                        {tree.scientificName}
-                      </p>
-                      <p className="text-sm mb-4 line-clamp-2">
-                        {tree.description}
-                      </p>
-                      <Link
-                        href={`/trees/${tree.slug}`}
-                        className="inline-block px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors text-sm"
-                      >
-                        {t("viewProfile")} →
-                      </Link>
                     </div>
-                  </div>
-                ))}
+                  )
+                )}
               </div>
 
               <div className="text-center">
@@ -475,7 +380,6 @@ export default function WizardClient({ trees }: WizardClientProps) {
                   onClick={() => {
                     setStep(0);
                     setAnswers({});
-                    setRecommendations([]);
                   }}
                   className="px-6 py-3 border-2 border-border rounded-lg hover:border-primary transition-colors"
                 >
@@ -502,12 +406,12 @@ export default function WizardClient({ trees }: WizardClientProps) {
           {/* Progress */}
           <div className="flex items-center justify-center gap-2 mb-6">
             <span className="text-sm text-muted-foreground">
-              {t("step")} {step + 1} {t("of")} 6
+              {t("step")} {step + 1} {t("of")} {STEPS}
             </span>
           </div>
           <div className="w-full max-w-md mx-auto">
             <ProgressBar
-              value={((step + 1) / 6) * 100}
+              value={((step + 1) / STEPS) * 100}
               barClassName="bg-primary"
               label={t("progressBarLabel")}
             />

@@ -10,6 +10,7 @@ import type {
 } from "./scavenger-hunt-data";
 import {
   MISSION_VALIDATORS,
+  isWinnable,
   STORAGE_KEY,
   AVATARS,
   TEAM_COLORS,
@@ -403,8 +404,9 @@ export default function ScavengerHuntClient({
     // Filter missions by difficulty
     const availableMissions = missions.filter(
       (m) =>
-        state.setup.difficulty === "mixed" ||
-        m.difficulty === state.setup.difficulty
+        isWinnable(m.id, trees) &&
+        (state.setup.difficulty === "mixed" ||
+          m.difficulty === state.setup.difficulty)
     );
 
     // Randomly select missions

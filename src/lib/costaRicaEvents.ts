@@ -44,7 +44,7 @@ export const COSTA_RICA_EVENTS: CostaRicaEvent[] = [
     month: "january",
     type: "environmental",
     icon: "☀️",
-    relatedTrees: ["guayacan", "cortez-amarillo", "roble-sabana"],
+    relatedTrees: ["guayacan-real", "corteza-amarilla", "roble-de-sabana"],
   },
   {
     id: "high-season-peak",
@@ -89,7 +89,7 @@ export const COSTA_RICA_EVENTS: CostaRicaEvent[] = [
     month: "february",
     type: "environmental",
     icon: "🌸",
-    relatedTrees: ["cortez-amarillo", "roble-sabana", "poró"],
+    relatedTrees: ["corteza-amarilla", "roble-de-sabana", "poro"],
   },
   {
     id: "school-year-start",
@@ -507,7 +507,6 @@ export const COSTA_RICA_EVENTS: CostaRicaEvent[] = [
     month: "november",
     type: "agricultural",
     icon: "🌸",
-    relatedTrees: ["cafe"],
   },
   {
     id: "school-exams-final",
@@ -548,18 +547,10 @@ export const COSTA_RICA_EVENTS: CostaRicaEvent[] = [
     isOfficial: true,
   },
   {
-    id: "malinche-bloom",
-    month: "december",
-    type: "environmental",
-    icon: "🔴",
-    relatedTrees: ["malinche"],
-  },
-  {
     id: "coffee-harvest",
     month: "december",
     type: "agricultural",
     icon: "☕",
-    relatedTrees: ["cafe"],
   },
   {
     id: "dry-season-begins",
@@ -1010,26 +1001,11 @@ export const EVENT_TRANSLATIONS: Record<
     en: {
       name: "Christmas",
       description: "Holiday season with traditional Costa Rican celebrations",
-      tip: "The Malinche tree blooms red during Christmas - nature's decoration!",
     },
     es: {
       name: "Navidad",
       description:
         "Temporada festiva con celebraciones tradicionales costarricenses",
-      tip: "¡El árbol de Malinche florece rojo durante Navidad - decoración natural!",
-    },
-  },
-  "malinche-bloom": {
-    en: {
-      name: "Malinche Blooming",
-      description: "The flame tree (Malinche) produces spectacular red flowers",
-      tip: "Look for red-flowering trees in urban and rural areas",
-    },
-    es: {
-      name: "Floración del Malinche",
-      description:
-        "El árbol de fuego (Malinche) produce espectaculares flores rojas",
-      tip: "Busca árboles con flores rojas en áreas urbanas y rurales",
     },
   },
   "coffee-harvest": {

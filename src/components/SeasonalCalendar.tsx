@@ -62,6 +62,11 @@ export function SeasonalCalendar({
 
   const t = useTranslations("seasonal");
 
+  const treeNames = useMemo(
+    () => new Map(trees.map((tree) => [tree.slug, tree.title])),
+    [trees]
+  );
+
   // Filter trees with seasonal data
   const treesWithSeasonData = useMemo(
     () =>
@@ -471,6 +476,7 @@ export function SeasonalCalendar({
                   <EventCard
                     key={event.id}
                     event={event}
+                    treeNames={treeNames}
                     locale={locale}
                     shareTooltip={shareTooltip}
                     onShare={handleShareEvent}
@@ -558,11 +564,13 @@ export function SeasonalCalendar({
 // Event Card Component
 function EventCard({
   event,
+  treeNames,
   locale,
   shareTooltip,
   onShare,
 }: {
   event: CostaRicaEvent;
+  treeNames: ReadonlyMap<string, string>;
   locale: string;
   shareTooltip: string | null;
   onShare: (event: CostaRicaEvent) => void;
@@ -618,7 +626,7 @@ function EventCard({
                   href={`/trees/${treeSlug}`}
                   className="text-xs px-2 py-0.5 rounded-full bg-green-200 dark:bg-green-900/50 text-green-800 dark:text-green-300 hover:bg-green-300 dark:hover:bg-green-800/50 transition-colors"
                 >
-                  🌳 {treeSlug}
+                  🌳 {treeNames.get(treeSlug) ?? treeSlug}
                 </Link>
               ))}
             </div>

@@ -355,7 +355,6 @@ export const DISCOVERY_COLLECTIONS: DiscoveryCollection[] = [
       "cartago",
     ],
     icon: "🌸",
-    tags: ["flowering"],
     filterFn: "filterByCurrentFlowering",
     featured: true,
   },
@@ -390,7 +389,6 @@ export const DISCOVERY_COLLECTIONS: DiscoveryCollection[] = [
       "cartago",
     ],
     icon: "🍎",
-    tags: ["fruit-bearing", "wildlife-food"],
     filterFn: "filterByCurrentFruiting",
   },
   {

@@ -397,6 +397,11 @@ export function filterTrees(trees: Tree[], filter: TreeFilter): Tree[] {
       }
     }
 
+    if (filter.purpose) {
+      const { purposes } = tree as Tree & { purposes?: string[] };
+      if (!purposes?.includes(filter.purpose)) return false;
+    }
+
     // Safety filters
     if (filter.childSafe !== undefined && tree.childSafe !== filter.childSafe) {
       return false;

@@ -25,6 +25,7 @@ import {
   ORDERED_MONTHS,
 } from "@/lib/i18n";
 import { isProvince } from "@/lib/geo";
+import { PURPOSES } from "@/lib/trees/traits";
 import { useStore } from "@/lib/store";
 import {
   getAmbiguousCommonNameSet,
@@ -150,6 +151,8 @@ function parseFilterFromParams(params: URLSearchParams): TreeFilter {
       ) as UseCategory[];
     if (uses.length > 0) filter.useCategory = uses;
   }
+  const purpose = PURPOSES.find((p) => p === params.get("purpose"));
+  if (purpose) filter.purpose = purpose;
   if (params.get("childSafe") === "true") filter.childSafe = true;
   if (params.get("petSafe") === "true") filter.petSafe = true;
   return filter;
@@ -240,7 +243,9 @@ export function TreeExplorer({ trees }: TreeExplorerProps) {
       searchParams.has("province") ||
       searchParams.has("tags") ||
       searchParams.has("height") ||
-      searchParams.has("use");
+      searchParams.has("use") ||
+      searchParams.has("purpose") ||
+      searchParams.has("childSafe");
     return hasParams;
   });
   const [displayLimit, setDisplayLimit] = useState(INITIAL_LOAD_COUNT);
@@ -271,6 +276,9 @@ export function TreeExplorer({ trees }: TreeExplorerProps) {
       params.set("height", filter.heightRange.join(","));
     if (filter.useCategory?.length)
       params.set("use", filter.useCategory.join(","));
+    if (filter.purpose) params.set("purpose", filter.purpose);
+    if (filter.childSafe) params.set("childSafe", "true");
+    if (filter.petSafe) params.set("petSafe", "true");
     if (sort.field !== "title") params.set("sort", sort.field);
     if (viewMode !== "grid") params.set("view", viewMode);
 
@@ -289,7 +297,10 @@ export function TreeExplorer({ trees }: TreeExplorerProps) {
       conservationStatuses: allFacets.conservationStatuses.filter(
         (s) => s.count >= MIN_COUNT
       ),
-      tags: allFacets.tags.filter((t) => t.count >= MIN_COUNT),
+      // Tags without a label in both languages are not offered
+      tags: allFacets.tags.filter(
+        (t) => t.count >= MIN_COUNT && getTagDefinition(t.value)
+      ),
       distributions: allFacets.distributions.filter(
         (d) => d.count >= MIN_COUNT
       ),
@@ -1451,6 +1462,15 @@ function ActiveFilterChips({
       key: `use-${category}`,
       label: t(`useCategories.${category}`),
       onRemove: () => onRemoveUseCategory(category),
+    });
+  }
+
+  // Purpose chip
+  if (filter.purpose) {
+    chips.push({
+      key: "purpose",
+      label: t(`purposes.${filter.purpose}.title`),
+      onRemove: () => onRemoveSafety("purpose"),
     });
   }
 

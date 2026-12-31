@@ -4,6 +4,7 @@
  */
 
 import type { Tree as ContentlayerTree } from "contentlayer/generated";
+import type { Purpose } from "@/lib/trees/traits";
 
 /** Indigenous name entry for a tree species */
 export interface IndigenousName {
@@ -14,7 +15,10 @@ export interface IndigenousName {
 }
 
 /** Tree data without the heavy body/_raw fields that are never used in cards/lists */
-export type LightTree = Omit<ContentlayerTree, "body" | "_raw">;
+export type LightTree = Omit<ContentlayerTree, "body" | "_raw"> & {
+  /** What its English page says it is planted or used for. */
+  purposes?: Purpose[];
+};
 
 export type Locale = "en" | "es";
 
@@ -45,21 +49,10 @@ export type UseCategory =
   | "crafts";
 
 export type ConservationCategory =
-  | "EX"
-  | "EW"
-  | "CR"
-  | "EN"
-  | "VU"
-  | "NT"
-  | "LC"
-  | "DD"
-  | "NE";
+  "EX" | "EW" | "CR" | "EN" | "VU" | "NT" | "LC" | "DD" | "NE";
 
 export type PopulationTrend =
-  | "decreasing"
-  | "stable"
-  | "increasing"
-  | "unknown";
+  "decreasing" | "stable" | "increasing" | "unknown";
 
 export type Province =
   | "guanacaste"
@@ -71,10 +64,7 @@ export type Province =
   | "limon";
 
 export type Region =
-  | "pacific-coast"
-  | "caribbean-coast"
-  | "central-valley"
-  | "northern-zone";
+  "pacific-coast" | "caribbean-coast" | "central-valley" | "northern-zone";
 
 export type Distribution = Province | Region;
 
@@ -104,14 +94,7 @@ export type RiskLevel = "none" | "low" | "moderate" | "high" | "severe";
 export type AllergenRisk = "none" | "low" | "moderate" | "high";
 
 export type ToxicPart =
-  | "seeds"
-  | "sap"
-  | "leaves"
-  | "bark"
-  | "all"
-  | "fruit"
-  | "flowers"
-  | "roots";
+  "seeds" | "sap" | "leaves" | "bark" | "all" | "fruit" | "flowers" | "roots";
 
 export type StructuralRisk =
   | "falling-branches"
@@ -219,6 +202,8 @@ export interface TreeFilter {
   month?: Month;
   heightRange?: HeightRange[];
   useCategory?: UseCategory[];
+  /** From a use-case link: see lib/trees/traits.ts */
+  purpose?: Purpose;
   // Safety filters
   childSafe?: boolean;
   petSafe?: boolean;

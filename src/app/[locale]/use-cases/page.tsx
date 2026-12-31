@@ -2,6 +2,8 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Link } from "@i18n/navigation";
 import { PageShell } from "@/components/PageShell";
 import { PageHeader } from "@/components/PageHeader";
+import { allTrees } from "contentlayer/generated";
+import { getPurposesBySlug, type Purpose } from "@/lib/trees/traits";
 import type { Metadata } from "next";
 
 type Props = {
@@ -24,71 +26,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Define use case scenarios with search criteria
-const USE_CASES = [
-  {
-    id: "shade-coffee",
-    icon: "☕",
-    tags: ["native", "nitrogen-fixer", "shade-tree"],
-  },
-  {
-    id: "playground",
-    icon: "🎡",
-    tags: [],
-    safetyFilter: {
-      childSafe: true,
-    },
-  },
-  {
-    id: "erosion-control",
-    icon: "🌊",
-    tags: ["erosion-control", "native", "pioneer", "fast-growing"],
-  },
-  {
-    id: "windbreak",
-    icon: "💨",
-    tags: ["windbreak", "native", "evergreen", "fast-growing"],
-  },
-  {
-    id: "urban-street",
-    icon: "🏙️",
-    tags: ["urban-tolerant", "drought-tolerant", "compact-crown", "native"],
-  },
-  {
-    id: "wildlife-habitat",
-    icon: "🦜",
-    tags: ["native", "fruit-bearing", "flowering", "wildlife-food"],
-  },
-  {
-    id: "reforestation",
-    icon: "🌳",
-    tags: ["native", "pioneer", "fast-growing", "nitrogen-fixer"],
-  },
-  {
-    id: "timber-production",
-    icon: "🪵",
-    tags: ["timber", "hardwood", "native"],
-  },
-  {
-    id: "edible-fruit",
-    icon: "🍎",
-    tags: ["fruit-bearing", "edible"],
-  },
-  {
-    id: "drought-tolerant",
-    icon: "☀️",
-    tags: ["drought-tolerant", "native", "xerophytic"],
-  },
-  {
-    id: "riparian-restoration",
-    icon: "💧",
-    tags: ["riparian", "native", "erosion-control"],
-  },
-  {
-    id: "medicinal",
-    icon: "🩺",
-    tags: ["medicinal", "native"],
-  },
+const USE_CASES: { id: Purpose | "child-safe"; icon: string }[] = [
+  { id: "coffee-shade", icon: "☕" },
+  { id: "child-safe", icon: "🎡" },
+  { id: "erosion", icon: "🌊" },
+  { id: "windbreak", icon: "💨" },
+  { id: "urban", icon: "🏙️" },
+  { id: "wildlife", icon: "🦜" },
+  { id: "reforestation", icon: "🌳" },
+  { id: "timber", icon: "🪵" },
+  { id: "fruit", icon: "🍎" },
+  { id: "dry-forest", icon: "☀️" },
+  { id: "riparian", icon: "💧" },
+  { id: "medicinal", icon: "🩺" },
 ];
 
 export default async function UseCasesPage({ params }: Props) {
@@ -97,7 +47,11 @@ export default async function UseCasesPage({ params }: Props) {
 
   const t = await getTranslations({ locale, namespace: "useCases" });
 
-  const viewTreesLabel = t("viewTrees");
+  const tTrees = await getTranslations({ locale, namespace: "trees" });
+  const purposes = [...getPurposesBySlug(allTrees).values()];
+  const childSafe = allTrees.filter(
+    (tree) => tree.locale === locale && tree.childSafe === true
+  ).length;
 
   return (
     <PageShell maxWidth="7xl">
@@ -109,12 +63,23 @@ export default async function UseCasesPage({ params }: Props) {
 
       {/* Use Case Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {USE_CASES.map((useCase) => (
+        {USE_CASES.map(({ id, icon }) => (
           <UseCaseCard
-            key={useCase.id}
-            useCase={useCase}
-            locale={locale}
-            viewTreesLabel={viewTreesLabel}
+            key={id}
+            href={
+              id === "child-safe"
+                ? "/trees?childSafe=true"
+                : `/trees?purpose=${id}`
+            }
+            icon={icon}
+            title={tTrees(`purposes.${id}.title`)}
+            description={tTrees(`purposes.${id}.description`)}
+            viewTreesLabel={t("viewTrees", {
+              count:
+                id === "child-safe"
+                  ? childSafe
+                  : purposes.filter((list) => list.includes(id)).length,
+            })}
           />
         ))}
       </div>
@@ -164,138 +129,24 @@ export default async function UseCasesPage({ params }: Props) {
 }
 
 function UseCaseCard({
-  useCase,
-  locale,
+  href,
+  icon,
+  title,
+  description,
   viewTreesLabel,
 }: {
-  useCase: (typeof USE_CASES)[0];
-  locale: string;
+  href: string;
+  icon: string;
+  title: string;
+  description: string;
   viewTreesLabel: string;
 }) {
-  // Build search URL with tags
-  const searchParams = new URLSearchParams();
-  if (useCase.tags.length > 0) {
-    useCase.tags.forEach((tag) => {
-      searchParams.append("tag", tag);
-    });
-  }
-  if (useCase.safetyFilter?.childSafe) {
-    searchParams.append("childSafe", "true");
-  }
-
-  const searchUrl = `/trees?${searchParams.toString()}`;
-
-  const titles: Record<string, { en: string; es: string }> = {
-    "shade-coffee": {
-      en: "Coffee Shade Trees",
-      es: "Árboles de Sombra para Café",
-    },
-    playground: {
-      en: "Safe for Playgrounds",
-      es: "Seguros para Patios de Juego",
-    },
-    "erosion-control": {
-      en: "Erosion Control",
-      es: "Control de Erosión",
-    },
-    windbreak: {
-      en: "Windbreaks",
-      es: "Cortavientos",
-    },
-    "urban-street": {
-      en: "Urban Street Trees",
-      es: "Árboles Urbanos",
-    },
-    "wildlife-habitat": {
-      en: "Wildlife Habitat",
-      es: "Hábitat para Fauna",
-    },
-    reforestation: {
-      en: "Reforestation",
-      es: "Reforestación",
-    },
-    "timber-production": {
-      en: "Timber Production",
-      es: "Producción Maderera",
-    },
-    "edible-fruit": {
-      en: "Edible Fruits",
-      es: "Frutas Comestibles",
-    },
-    "drought-tolerant": {
-      en: "Drought Tolerant",
-      es: "Tolerantes a Sequía",
-    },
-    "riparian-restoration": {
-      en: "Riparian Restoration",
-      es: "Restauración Ribereña",
-    },
-    medicinal: {
-      en: "Medicinal Uses",
-      es: "Usos Medicinales",
-    },
-  };
-
-  const descriptions: Record<string, { en: string; es: string }> = {
-    "shade-coffee": {
-      en: "Trees that provide ideal canopy for coffee cultivation while fixing nitrogen and protecting soil",
-      es: "Árboles que proporcionan dosel ideal para cultivo de café mientras fijan nitrógeno y protegen el suelo",
-    },
-    playground: {
-      en: "Non-toxic trees safe for children and pets, without hazardous spines or falling branches",
-      es: "Árboles no tóxicos seguros para niños y mascotas, sin espinas peligrosas ni ramas que caigan",
-    },
-    "erosion-control": {
-      en: "Fast-growing species with strong root systems that stabilize slopes and prevent soil loss",
-      es: "Especies de crecimiento rápido con sistemas radiculares fuertes que estabilizan pendientes y previenen pérdida de suelo",
-    },
-    windbreak: {
-      en: "Tall, dense trees that provide wind protection for crops, homes, and sensitive areas",
-      es: "Árboles altos y densos que proporcionan protección contra viento para cultivos, hogares y áreas sensibles",
-    },
-    "urban-street": {
-      en: "Compact, low-maintenance trees suitable for streets, parks, and urban landscapes",
-      es: "Árboles compactos de bajo mantenimiento adecuados para calles, parques y paisajes urbanos",
-    },
-    "wildlife-habitat": {
-      en: "Native species that provide food, shelter, and nesting sites for birds and wildlife",
-      es: "Especies nativas que proporcionan alimento, refugio y sitios de anidación para aves y fauna",
-    },
-    reforestation: {
-      en: "Pioneer species ideal for restoring degraded lands and establishing forest succession",
-      es: "Especies pioneras ideales para restaurar tierras degradadas y establecer sucesión forestal",
-    },
-    "timber-production": {
-      en: "Valuable hardwood species for sustainable timber production and agroforestry",
-      es: "Especies de madera dura valiosa para producción maderera sostenible y agroforestería",
-    },
-    "edible-fruit": {
-      en: "Trees producing safe, edible fruits for human consumption and food security",
-      es: "Árboles que producen frutas seguras y comestibles para consumo humano y seguridad alimentaria",
-    },
-    "drought-tolerant": {
-      en: "Species adapted to dry seasons and water scarcity, ideal for Guanacaste and Pacific regions",
-      es: "Especies adaptadas a estaciones secas y escasez de agua, ideales para Guanacaste y regiones del Pacífico",
-    },
-    "riparian-restoration": {
-      en: "Trees suited for riverbanks and wetlands that filter water and prevent erosion",
-      es: "Árboles adecuados para riberas de ríos y humedales que filtran agua y previenen erosión",
-    },
-    medicinal: {
-      en: "Species with documented traditional medicinal properties used in Costa Rican folk medicine",
-      es: "Especies con propiedades medicinales tradicionales documentadas usadas en medicina popular costarricense",
-    },
-  };
-
-  const title = titles[useCase.id][locale as "en" | "es"] || useCase.id;
-  const description = descriptions[useCase.id][locale as "en" | "es"] || "";
-
   return (
     <Link
-      href={searchUrl}
+      href={href}
       className="group bg-card border border-border rounded-xl p-6 hover:border-primary/50 hover:shadow-lg transition-all"
     >
-      <div className="text-4xl mb-4">{useCase.icon}</div>
+      <div className="text-4xl mb-4">{icon}</div>
       <h3 className="text-xl font-semibold mb-2 text-primary-dark dark:text-primary-light group-hover:text-primary transition-colors">
         {title}
       </h3>

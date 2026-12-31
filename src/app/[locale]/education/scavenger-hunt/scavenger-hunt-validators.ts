@@ -3,6 +3,8 @@
  * Separated from ScavengerHuntClient to reduce file size and improve modularity.
  */
 
+import { topHeightMeters } from "@/lib/trees/traits";
+
 export interface ScavengerHuntTree {
   title: string;
   scientificName: string;
@@ -30,10 +32,7 @@ type MissionValidator = (
  */
 export const MISSION_VALIDATORS: Record<string, MissionValidator> = {
   "tall-tree": (trees) =>
-    trees.filter((t) => {
-      const height = parseInt(t.maxHeight || "0");
-      return height >= 30;
-    }),
+    trees.filter((t) => (topHeightMeters(t.maxHeight) ?? 0) > 30),
   "flowering-tree": (trees) => {
     const month = new Date().getMonth() + 1;
     const monthNames = [
@@ -52,7 +51,7 @@ export const MISSION_VALIDATORS: Record<string, MissionValidator> = {
     ];
     const currentMonth = monthNames[month - 1];
     return trees.filter((t) =>
-      t.floweringSeason?.some((s) => s.toLowerCase().includes(currentMonth))
+      t.floweringSeason?.some((s) => s === currentMonth || s === "all-year")
     );
   },
   "fruit-tree": (trees) =>
@@ -95,15 +94,28 @@ export const MISSION_VALIDATORS: Record<string, MissionValidator> = {
   "compound-leaves": (trees) =>
     trees.filter((t) => t.tags?.includes("compound-leaves")),
   "buttress-roots": (trees) =>
-    trees.filter((t) => t.tags?.includes("buttress-roots")),
+    trees.filter((t) => t.tags?.includes("buttressed")),
   "dry-forest": (trees) => trees.filter((t) => t.tags?.includes("dry-forest")),
   "fast-growing": (trees) =>
     trees.filter(
       (t) => t.tags?.includes("fast-growing") || t.tags?.includes("pioneer")
     ),
   "nitrogen-fixer": (trees) =>
-    trees.filter((t) => t.tags?.includes("nitrogen-fixing")),
+    trees.filter(
+      (t) =>
+        t.tags?.includes("nitrogen-fixing") ||
+        t.tags?.includes("nitrogen-fixer")
+    ),
 };
+
+/** A mission no tree can answer is not offered. */
+export function isWinnable(missionId: string, trees: ScavengerHuntTree[]) {
+  const validator = Object.hasOwn(MISSION_VALIDATORS, missionId)
+    ? // eslint-disable-next-line security/detect-object-injection -- own key, checked above
+      MISSION_VALIDATORS[missionId]
+    : undefined;
+  return (validator?.(trees).length ?? 0) > 0;
+}
 
 export const STORAGE_KEY = "costa-rica-tree-atlas-scavenger-hunt";
 

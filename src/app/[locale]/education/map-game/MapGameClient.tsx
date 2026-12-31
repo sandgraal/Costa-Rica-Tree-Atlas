@@ -6,104 +6,30 @@ import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@i18n/navigation";
 import { ProgressBar } from "@/components/ProgressBar";
 import Image from "next/image";
-
-interface Tree {
-  title: string;
-  scientificName: string;
-  slug: string;
-  nativeRegion?: string;
-  tags?: string[];
-  featuredImage?: string;
-}
+import { COUNTRY_OUTLINE, MAP_VIEWBOX, PROVINCES } from "@/lib/geo";
+import {
+  buildMapGame,
+  getTreesOfProvince,
+  type MapGameQuestion,
+  type MapGameTree,
+} from "@/lib/education/map-game";
+import type { Province } from "@/types/tree";
 
 interface MapGameClientProps {
-  trees: Tree[];
+  trees: MapGameTree[];
 }
 
-interface Region {
-  id: string;
-  name: { en: string; es: string };
-  path: string;
-  color: string;
-  description: { en: string; es: string };
-  climate: { en: string; es: string };
-  icon: string;
-}
+const COLORS: Record<Province, string> = {
+  guanacaste: "#f59e0b",
+  alajuela: "#8b5cf6",
+  heredia: "#ec4899",
+  "san-jose": "#22c55e",
+  cartago: "#64748b",
+  limon: "#0ea5e9",
+  puntarenas: "#14b8a6",
+};
 
-const REGIONS: Region[] = [
-  {
-    id: "central-valley",
-    name: { en: "Central Valley", es: "Valle Central" },
-    path: "M 180 180 L 220 170 L 250 185 L 240 215 L 200 220 L 175 200 Z",
-    color: "#22c55e",
-    description: {
-      en: "Temperate highland climate with major cities",
-      es: "Clima templado de tierras altas con ciudades principales",
-    },
-    climate: { en: "Temperate", es: "Templado" },
-    icon: "🏔️",
-  },
-  {
-    id: "caribbean",
-    name: { en: "Caribbean Lowlands", es: "Llanuras del Caribe" },
-    path: "M 250 100 L 350 80 L 380 150 L 350 200 L 280 190 L 250 150 Z",
-    color: "#0ea5e9",
-    description: {
-      en: "Hot and humid rainforest region",
-      es: "Región de selva tropical caliente y húmeda",
-    },
-    climate: { en: "Tropical Wet", es: "Tropical Húmedo" },
-    icon: "🌴",
-  },
-  {
-    id: "north-pacific",
-    name: { en: "North Pacific", es: "Pacífico Norte" },
-    path: "M 50 100 L 150 80 L 180 150 L 150 190 L 80 180 L 40 140 Z",
-    color: "#f59e0b",
-    description: {
-      en: "Dry tropical forest with distinct seasons",
-      es: "Bosque tropical seco con estaciones marcadas",
-    },
-    climate: { en: "Tropical Dry", es: "Tropical Seco" },
-    icon: "🌵",
-  },
-  {
-    id: "central-pacific",
-    name: { en: "Central Pacific", es: "Pacífico Central" },
-    path: "M 80 200 L 150 190 L 180 230 L 160 280 L 100 270 L 60 230 Z",
-    color: "#84cc16",
-    description: {
-      en: "Coastal rainforest with beaches",
-      es: "Selva costera con playas",
-    },
-    climate: { en: "Tropical Moist", es: "Tropical Húmedo" },
-    icon: "🏖️",
-  },
-  {
-    id: "south-pacific",
-    name: { en: "South Pacific", es: "Pacífico Sur" },
-    path: "M 160 280 L 220 260 L 280 300 L 260 350 L 180 340 L 140 310 Z",
-    color: "#14b8a6",
-    description: {
-      en: "Pristine rainforests and Osa Peninsula",
-      es: "Selvas vírgenes y Península de Osa",
-    },
-    climate: { en: "Tropical Very Wet", es: "Tropical Muy Húmedo" },
-    icon: "🦜",
-  },
-  {
-    id: "northern-zone",
-    name: { en: "Northern Zone", es: "Zona Norte" },
-    path: "M 150 60 L 250 50 L 280 100 L 250 140 L 180 130 L 140 90 Z",
-    color: "#8b5cf6",
-    description: {
-      en: "Volcanic highlands and cloud forests",
-      es: "Tierras altas volcánicas y bosques nubosos",
-    },
-    climate: { en: "Tropical Highland", es: "Tropical de Altura" },
-    icon: "🌋",
-  },
-];
+const PROVINCE_LIST = Object.values(PROVINCES);
 
 const MAP_GAME_STORAGE_KEY = "costa-rica-tree-atlas-map-game";
 
@@ -113,14 +39,14 @@ export default function MapGameClient({ trees }: MapGameClientProps) {
   const [gameMode, setGameMode] = useState<"learn" | "quiz" | "results">(
     "learn"
   );
-  const [selectedRegion, setSelectedRegion] = useState<Region | null>(null);
+  const [selectedRegion, setSelectedRegion] = useState<Province | null>(null);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
-  const [questions, setQuestions] = useState<
-    { tree: Tree; correctRegion: Region; options: Region[] }[]
-  >([]);
-  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+  const [questions, setQuestions] = useState<MapGameQuestion[]>([]);
+  const [correctCount, setCorrectCount] = useState(0);
+  const [isNewHighScore, setIsNewHighScore] = useState(false);
+  const [selectedAnswer, setSelectedAnswer] = useState<Province | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
   const [highScore, setHighScore] = useState(0);
   const [totalGames, setTotalGames] = useState(0);
@@ -141,93 +67,9 @@ export default function MapGameClient({ trees }: MapGameClientProps) {
     }
   }, []);
 
-  // Map trees to regions based on their nativeRegion tag
-  const getTreesForRegion = (regionId: string): Tree[] => {
-    const regionKeywords: Record<string, string[]> = {
-      "central-valley": [
-        "central",
-        "valle",
-        "valley",
-        "highlands",
-        "altiplano",
-      ],
-      caribbean: ["caribbean", "caribe", "atlantic", "atlántico", "lowlands"],
-      "north-pacific": ["guanacaste", "pacific", "pacífico", "dry", "seco"],
-      "central-pacific": ["pacific", "pacífico", "coastal", "costero"],
-      "south-pacific": ["osa", "south", "sur", "pacific", "pacífico"],
-      "northern-zone": ["northern", "norte", "volcanic", "volcánico", "cloud"],
-    };
-
-    const keywords = regionKeywords[regionId] || [];
-    return trees.filter((tree) => {
-      const region = (tree.nativeRegion || "").toLowerCase();
-      const tags = (tree.tags || []).map((tag) => tag.toLowerCase());
-      return keywords.some(
-        (kw) => region.includes(kw) || tags.some((tag) => tag.includes(kw))
-      );
-    });
-  };
-
-  const generateQuestions = () => {
-    // Create questions for trees that have region data
-    const questionsData: {
-      tree: Tree;
-      correctRegion: Region;
-      options: Region[];
-    }[] = [];
-
-    REGIONS.forEach((region) => {
-      const regionTrees = getTreesForRegion(region.id);
-      regionTrees.slice(0, 2).forEach((tree) => {
-        // Get 3 wrong options
-        const wrongOptions = REGIONS.filter((r) => r.id !== region.id)
-          .sort(() => Math.random() - 0.5)
-          .slice(0, 3);
-
-        // Combine with correct answer and shuffle
-        const options = [...wrongOptions, region].sort(
-          () => Math.random() - 0.5
-        );
-
-        questionsData.push({
-          tree,
-          correctRegion: region,
-          options,
-        });
-      });
-    });
-
-    // If not enough region-specific trees, add generic questions
-    if (questionsData.length < 10) {
-      const genericTrees = trees
-        .filter((tr) => tr.featuredImage)
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 10 - questionsData.length);
-
-      genericTrees.forEach((tree) => {
-        const randomRegion =
-          REGIONS[Math.floor(Math.random() * REGIONS.length)];
-        const wrongOptions = REGIONS.filter((r) => r.id !== randomRegion.id)
-          .sort(() => Math.random() - 0.5)
-          .slice(0, 3);
-        const options = [...wrongOptions, randomRegion].sort(
-          () => Math.random() - 0.5
-        );
-
-        questionsData.push({
-          tree,
-          correctRegion: randomRegion,
-          options,
-        });
-      });
-    }
-
-    // Shuffle and limit to 10 questions
-    return questionsData.sort(() => Math.random() - 0.5).slice(0, 10);
-  };
-
   const startQuiz = () => {
-    setQuestions(generateQuestions());
+    setQuestions(buildMapGame(trees));
+    setCorrectCount(0);
     setCurrentQuestion(0);
     setScore(0);
     setStreak(0);
@@ -236,17 +78,18 @@ export default function MapGameClient({ trees }: MapGameClientProps) {
     setGameMode("quiz");
   };
 
-  const handleAnswer = (regionId: string) => {
+  const handleAnswer = (province: Province) => {
     if (showFeedback) return;
 
-    setSelectedAnswer(regionId);
+    setSelectedAnswer(province);
     setShowFeedback(true);
 
-    const isCorrect = regionId === questions[currentQuestion].correctRegion.id;
+    const isCorrect = province === questions[currentQuestion].answer;
     if (isCorrect) {
       const points = 10 * (streak + 1);
       setScore((prev) => prev + points);
       setStreak((prev) => prev + 1);
+      setCorrectCount((prev) => prev + 1);
     } else {
       setStreak(0);
     }
@@ -260,6 +103,7 @@ export default function MapGameClient({ trees }: MapGameClientProps) {
     } else {
       // Quiz complete
       const finalScore = score;
+      setIsNewHighScore(finalScore > highScore);
       if (finalScore > highScore) {
         setHighScore(finalScore);
       }
@@ -340,77 +184,50 @@ export default function MapGameClient({ trees }: MapGameClientProps) {
               {t("selectRegion")}
             </p>
             <svg
-              viewBox="0 0 420 400"
+              viewBox={MAP_VIEWBOX}
               className="w-full max-w-lg mx-auto drop-shadow-md"
+              aria-hidden="true"
             >
-              {/* Costa Rica outline shape (simplified) */}
               <path
-                d="M 40 80 Q 80 40 180 50 Q 280 30 380 80 Q 400 150 380 200 Q 350 280 280 340 Q 200 380 140 340 Q 80 300 50 230 Q 30 160 40 80 Z"
+                d={COUNTRY_OUTLINE}
                 fill="#e5e7eb"
                 stroke="#9ca3af"
                 strokeWidth="2"
               />
-
-              {/* Regions */}
-              {REGIONS.map((region) => (
+              {PROVINCE_LIST.map(({ id, path }) => (
                 <path
-                  key={region.id}
-                  d={region.path}
-                  fill={
-                    selectedRegion?.id === region.id
-                      ? region.color
-                      : `${region.color}66`
-                  }
-                  stroke={region.color}
+                  key={id}
+                  d={path}
+                  fill={COLORS[id]}
+                  fillOpacity={selectedRegion === id ? 1 : 0.4}
+                  stroke={COLORS[id]}
                   strokeWidth="2"
                   className="cursor-pointer transition-all hover:opacity-80"
                   onClick={() => {
-                    setSelectedRegion(region);
+                    setSelectedRegion(id);
                   }}
                 />
               ))}
-
-              {/* Region Labels */}
-              {REGIONS.map((region) => {
-                // Calculate center of path (simplified)
-                const coords = region.path.match(/\d+/g)?.map(Number) || [];
-                const xs = coords.filter((_, i) => i % 2 === 0);
-                const ys = coords.filter((_, i) => i % 2 === 1);
-                const cx = xs.reduce((a, b) => a + b, 0) / xs.length;
-                const cy = ys.reduce((a, b) => a + b, 0) / ys.length;
-
-                return (
-                  <text
-                    key={`label-${region.id}`}
-                    x={cx}
-                    y={cy}
-                    textAnchor="middle"
-                    className="pointer-events-none text-xs font-medium fill-white [text-shadow:1px_1px_2px_rgba(0,0,0,0.5)]"
-                  >
-                    {region.icon}
-                  </text>
-                );
-              })}
             </svg>
 
             {/* Legend */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2 mt-6">
-              {REGIONS.map((region) => (
+              {PROVINCE_LIST.map(({ id, name }) => (
                 <button
-                  key={region.id}
-                  onClick={() => setSelectedRegion(region)}
+                  key={id}
+                  onClick={() => setSelectedRegion(id)}
+                  aria-pressed={selectedRegion === id}
                   className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
-                    selectedRegion?.id === region.id
+                    selectedRegion === id
                       ? "bg-primary/10 border-2 border-primary"
                       : "hover:bg-muted"
                   }`}
                 >
                   <div
                     className="w-4 h-4 rounded-full"
-                    style={{ backgroundColor: region.color }}
+                    style={{ backgroundColor: COLORS[id] }}
                   />
-                  <span className="text-sm">{region.name[locale]}</span>
-                  <span>{region.icon}</span>
+                  <span className="text-sm">{name[locale]}</span>
                 </button>
               ))}
             </div>
@@ -421,17 +238,13 @@ export default function MapGameClient({ trees }: MapGameClientProps) {
             <div className="bg-card rounded-2xl border border-border p-6 animate-in slide-in-from-bottom-4">
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <h2 className="text-2xl font-bold flex items-center gap-2">
-                    <span>{selectedRegion.icon}</span>
-                    {selectedRegion.name[locale]}
+                  <h2 className="text-2xl font-bold">
+                    {PROVINCES[selectedRegion].name[locale]}
                   </h2>
-                  <p className="text-muted-foreground">
-                    {selectedRegion.description[locale]}
-                  </p>
                 </div>
                 <div
                   className="w-8 h-8 rounded-full"
-                  style={{ backgroundColor: selectedRegion.color }}
+                  style={{ backgroundColor: COLORS[selectedRegion] }}
                 />
               </div>
 
@@ -440,14 +253,14 @@ export default function MapGameClient({ trees }: MapGameClientProps) {
                   {t("climate")}
                 </div>
                 <div className="font-medium">
-                  {selectedRegion.climate[locale]}
+                  {PROVINCES[selectedRegion].climate[locale]}
                 </div>
               </div>
 
               <div>
                 <h3 className="font-semibold mb-3">{t("commonTrees")}:</h3>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                  {getTreesForRegion(selectedRegion.id)
+                  {getTreesOfProvince(trees, selectedRegion)
                     .slice(0, 6)
                     .map((tree) => (
                       <Link
@@ -470,11 +283,6 @@ export default function MapGameClient({ trees }: MapGameClientProps) {
                       </Link>
                     ))}
                 </div>
-                {getTreesForRegion(selectedRegion.id).length === 0 && (
-                  <p className="text-muted-foreground text-sm">
-                    {t("exploreAtlas")}
-                  </p>
-                )}
               </div>
             </div>
           )}
@@ -486,7 +294,7 @@ export default function MapGameClient({ trees }: MapGameClientProps) {
   // Quiz Mode
   if (gameMode === "quiz" && questions.length > 0) {
     const currentQ = questions[currentQuestion];
-    const isCorrect = selectedAnswer === currentQ.correctRegion.id;
+    const isCorrect = selectedAnswer === currentQ.answer;
 
     return (
       <div className="py-8 px-4 min-h-screen bg-gradient-to-b from-green-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
@@ -546,15 +354,15 @@ export default function MapGameClient({ trees }: MapGameClientProps) {
 
             {/* Options */}
             <div className="grid grid-cols-2 gap-3">
-              {currentQ.options.map((region) => {
-                const isSelected = selectedAnswer === region.id;
-                const isCorrectAnswer = region.id === currentQ.correctRegion.id;
+              {currentQ.options.map((province) => {
+                const isSelected = selectedAnswer === province;
+                const isCorrectAnswer = province === currentQ.answer;
 
                 return (
                   <button
-                    key={region.id}
+                    key={province}
                     onClick={() => {
-                      handleAnswer(region.id);
+                      handleAnswer(province);
                     }}
                     disabled={showFeedback}
                     className={`p-4 rounded-xl border-2 transition-all text-left ${
@@ -570,11 +378,12 @@ export default function MapGameClient({ trees }: MapGameClientProps) {
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <span className="text-2xl">{region.icon}</span>
                       <div>
-                        <div className="font-medium">{region.name[locale]}</div>
+                        <div className="font-medium">
+                          {PROVINCES[province].name[locale]}
+                        </div>
                         <div className="text-xs text-muted-foreground">
-                          {region.climate[locale]}
+                          {PROVINCES[province].climate[locale]}
                         </div>
                       </div>
                       {showFeedback && isCorrectAnswer && (
@@ -586,7 +395,7 @@ export default function MapGameClient({ trees }: MapGameClientProps) {
               })}
             </div>
 
-            {/* Feedback */}
+            {/* Feedback: one province of several is asked for */}
             {showFeedback && (
               <div
                 className={`mt-6 p-4 rounded-xl ${
@@ -601,9 +410,15 @@ export default function MapGameClient({ trees }: MapGameClientProps) {
                 {!isCorrect && (
                   <p className="text-sm">
                     {t("theCorrectAnswer")}:{" "}
-                    <strong>{currentQ.correctRegion.name[locale]}</strong>
+                    <strong>{PROVINCES[currentQ.answer].name[locale]}</strong>
                   </p>
                 )}
+                <p className="text-sm">
+                  {t("allProvinces")}{" "}
+                  {currentQ.tree.provinces
+                    .map((province) => PROVINCES[province].name[locale])
+                    .join(", ")}
+                </p>
               </div>
             )}
           </div>
@@ -626,8 +441,6 @@ export default function MapGameClient({ trees }: MapGameClientProps) {
 
   // Results
   if (gameMode === "results") {
-    const isNewHighScore = score > highScore - score; // Compare to previous high score
-
     return (
       <div className="py-12 px-4 min-h-screen bg-gradient-to-b from-yellow-50 to-green-50 dark:from-gray-900 dark:to-gray-800">
         <div className="container mx-auto max-w-md text-center">
@@ -649,14 +462,7 @@ export default function MapGameClient({ trees }: MapGameClientProps) {
             <div className="grid grid-cols-2 gap-4 mt-6">
               <div className="bg-muted/50 rounded-xl p-4">
                 <div className="text-2xl font-bold">
-                  {
-                    questions.filter(
-                      (q, i) =>
-                        i < currentQuestion + 1 &&
-                        selectedAnswer === q.correctRegion.id
-                    ).length
-                  }
-                  /{questions.length}
+                  {correctCount}/{questions.length}
                 </div>
                 <div className="text-xs text-muted-foreground">
                   {t("correctCount")}

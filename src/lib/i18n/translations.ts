@@ -473,7 +473,8 @@ function getMonthFromDictionary(
   }
 }
 
-function getTagDefinition(tag: TreeTag): TagDefinition {
+/** Undefined for the many tags in the MDX files that TreeTag does not list. */
+function getTagDefinition(tag: TreeTag): TagDefinition | undefined {
   switch (tag) {
     case "native":
       return TAG_DEFINITIONS.native;
@@ -511,6 +512,8 @@ function getTagDefinition(tag: TreeTag): TagDefinition {
       return TAG_DEFINITIONS.medicinal;
     case "ornamental":
       return TAG_DEFINITIONS.ornamental;
+    default:
+      return undefined;
   }
 }
 
@@ -643,7 +646,10 @@ export function seasonIncludesMonth(
 }
 
 export function getTagLabel(tag: TreeTag, locale: Locale): string {
-  return getLocalizedText(getTagDefinition(tag).label, locale);
+  const definition = getTagDefinition(tag);
+  return definition
+    ? getLocalizedText(definition.label, locale)
+    : String(tag).replaceAll("-", " ");
 }
 
 export function getConservationLabel(
