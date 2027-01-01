@@ -4,6 +4,7 @@ import { allTrees } from "contentlayer/generated";
 import { SafetyPageClient } from "./SafetyPageClient";
 import { SafeJsonLd } from "@/components/SafeJsonLd";
 import { SITE_BASE_URL } from "@/lib/citation";
+import { toSafetyListTree } from "@/lib/safety/list";
 import { buildSafetyFaqJsonLd } from "@/lib/seo/safety-faq";
 import type { Locale } from "@/types";
 
@@ -36,7 +37,9 @@ export default async function SafetyPage({ params }: SafetyPageProps) {
   const t = await getTranslations({ locale, namespace: "safety.page" });
 
   // Get trees for current locale
-  const trees = allTrees.filter((tree) => tree.locale === locale);
+  const trees = allTrees
+    .filter((tree) => tree.locale === locale)
+    .map(toSafetyListTree);
 
   const structuredData = {
     "@context": "https://schema.org",

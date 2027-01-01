@@ -392,6 +392,12 @@ lhci autorun
 
 ## Changelog
 
+### 2027-01-01 - Safety Page Without the Full Tree Texts ✅
+
+- **Problem:** `/safety` passed whole Contentlayer trees, article text included, to its client component. The page was 8.3 MB (en) and 8.9 MB (es).
+- **Fix:** the page sends only the eight fields it shows (`src/lib/safety/list.ts`).
+- **Guard:** `tests/safety-page.test.tsx` limits the size of what is sent
+
 ### 2027-01-01 - Browsers No Longer Keep Old Pages ✅
 
 - **Problem:** the `stale-while-revalidate=604800` header meant for the CDN was also sent to browsers. After a release, a returning visitor could get the previous version of a page once, with its old JavaScript and its old bugs.
