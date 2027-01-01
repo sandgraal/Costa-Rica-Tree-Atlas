@@ -4,25 +4,52 @@
 const STATIC_CACHE = "cr-tree-atlas-static-v4";
 const DYNAMIC_CACHE = "cr-tree-atlas-dynamic-v4";
 
-// Static assets to cache on install.
+const LOCALES = ["en", "es"];
+
+// Pages to save on install, for each language the visitor has open.
 // Note: Don't cache "/" as it redirects to locale paths.
 //
-// The 808 KB /images/cr-tree-atlas-logo.png was deliberately removed from this
-// list: pre-caching it on install cost every first-time visitor most of a
-// megabyte before they had asked for anything. It still caches on demand via
-// the fetch handler below.
-const STATIC_ASSETS = [
-  "/en",
-  "/es",
-  "/en/trees",
-  "/es/trees",
-  "/en/identify",
-  "/es/identify",
-  "/en/compare",
-  "/es/compare",
-  "/en/manifest.webmanifest",
-  "/es/manifest.webmanifest",
+// Only the open language is saved: both together are about 800 KB, and a
+// visitor on mobile data should not pay for pages in a language they do not
+// read. Pages in the other language are saved when they are visited. The
+// 808 KB /images/cr-tree-atlas-logo.png was left out for the same reason.
+const INSTALL_PATHS = [
+  "",
+  "/trees",
+  "/identify",
+  "/compare",
+  "/manifest.webmanifest",
 ];
+
+async function getInstallAssets() {
+  const open = await self.clients.matchAll({
+    type: "window",
+    includeUncontrolled: true,
+  });
+  const paths = open.map((client) => new URL(client.url).pathname);
+  const visited = LOCALES.filter((locale) =>
+    paths.some((path) => path === `/${locale}` || path.startsWith(`/${locale}/`))
+  );
+  const assets = (visited.length > 0 ? visited : LOCALES).flatMap((locale) =>
+    INSTALL_PATHS.map((path) => `/${locale}${path}`)
+  );
+  // The page that started this worker loaded before it, so it has to be saved
+  // here too. Otherwise the first page a visitor opens would be the one page
+  // missing without a connection.
+  const openPages = paths.filter(
+    (path) => /^\/(en|es)(\/|$)/.test(path) && !isPrivate(path)
+  );
+  return [...new Set([...assets, ...openPages])];
+}
+
+// Admin pages and personal API answers must never be kept on the device. Only
+// the public tree and species data is useful without a connection.
+function isPrivate(pathname) {
+  if (/^\/(en|es)\/admin(\/|$)/.test(pathname)) return true;
+  return (
+    pathname.startsWith("/api/") && !/^\/api\/(trees|species)(\/|$)/.test(pathname)
+  );
+}
 
 // Tree covers whose file was replaced under the same name because the old photo
 // showed the wrong thing or had no known photographer. Images are served cache
@@ -45,8 +72,9 @@ const REPLACED_PHOTOS = new Set([
 ]);
 
 // Removes the saved copies of those photos, both the file itself and the resized
-// copies from /_next/image, and leaves everything else available offline.
-async function dropReplacedPhotos() {
+// copies from /_next/image, and anything private that an earlier version of this
+// worker kept. Everything else stays available offline.
+async function dropUnwantedCopies() {
   const cache = await caches.open(DYNAMIC_CACHE);
   const requests = await cache.keys();
   await Promise.all(
@@ -57,7 +85,7 @@ async function dropReplacedPhotos() {
           url.pathname === "/_next/image"
             ? url.searchParams.get("url")
             : url.pathname;
-        return REPLACED_PHOTOS.has(source);
+        return REPLACED_PHOTOS.has(source) || isPrivate(url.pathname);
       })
       .map((request) => cache.delete(request))
   );
@@ -73,14 +101,15 @@ self.addEventListener("install", (event) => {
   console.log("[SW] Installing service worker...");
   event.waitUntil(
     caches.open(STATIC_CACHE).then(async (cache) => {
+      const assets = await getInstallAssets();
       const results = await Promise.allSettled(
-        STATIC_ASSETS.map((asset) => cache.add(asset))
+        assets.map((asset) => cache.add(asset))
       );
 
       results.forEach((result, index) => {
         if (result.status === "rejected") {
           console.warn(
-            `[SW] Skipped pre-caching ${STATIC_ASSETS[index]}:`,
+            `[SW] Skipped pre-caching ${assets[index]}:`,
             result.reason
           );
         }
@@ -106,14 +135,61 @@ self.addEventListener("activate", (event) => {
             })
         );
       }),
-      dropReplacedPhotos(),
+      dropUnwantedCopies(),
     ])
   );
   // Claim all clients immediately
   self.clients.claim();
 });
 
-// Fetch event - network first, cache fallback strategy
+async function saveCopy(request, response) {
+  // Only cache successful responses
+  if (!response.ok) return;
+  const cache = await caches.open(DYNAMIC_CACHE);
+  await cache.put(request, response);
+}
+
+// The newest saved copy. DYNAMIC_CACHE is refreshed on every visit, while
+// STATIC_CACHE holds the copy from the day the worker was installed. A plain
+// `caches.match()` looks in STATIC_CACHE first, because it was created first,
+// and so brought back the old page.
+async function findSaved(request) {
+  for (const name of [DYNAMIC_CACHE, STATIC_CACHE]) {
+    const cache = await caches.open(name);
+    const saved = await cache.match(request);
+    if (saved) return saved;
+  }
+  return undefined;
+}
+
+const OFFLINE_TEXT = {
+  en: {
+    title: "You're offline",
+    body: "This page is not saved on this device. Pages you have already opened still work.",
+    retry: "Try again",
+    trees: "Tree directory",
+    home: "Home",
+  },
+  es: {
+    title: "Sin conexión",
+    body: "Esta página no está guardada en este dispositivo. Las páginas que ya abriste siguen funcionando.",
+    retry: "Intentar de nuevo",
+    trees: "Directorio de árboles",
+    home: "Inicio",
+  },
+};
+
+function offlinePage(pathname) {
+  const locale = pathname.match(/^\/(en|es)(\/|$)/)?.[1] ?? "en";
+  const text = locale === "es" ? OFFLINE_TEXT.es : OFFLINE_TEXT.en;
+  return new Response(
+    `<!DOCTYPE html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${text.title}</title><style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f5f5f5;color:#1a1a1a;text-align:center;padding:1rem;box-sizing:border-box}h1{color:#2d5a27}a{color:#2d5a27;display:inline-block;padding:.75rem}</style></head><body><main><span style="font-size:4rem" aria-hidden="true">🌲</span><h1>${text.title}</h1><p>${text.body}</p><p><a href="">${text.retry}</a><a href="/${locale}/trees">${text.trees}</a><a href="/${locale}">${text.home}</a></p></main></body></html>`,
+    { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
+  );
+}
+
+// Fetch event. Anything that can change goes to the network first, and the
+// saved copy is used only when there is no connection.
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
@@ -128,42 +204,26 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Let the browser handle private pages and data, and save nothing
+  if (isPrivate(url.pathname)) {
+    return;
+  }
+
   // For HTML pages - network first, cache fallback
   if (request.headers.get("accept")?.includes("text/html")) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          // Only cache successful responses
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(DYNAMIC_CACHE).then((cache) => {
-              cache.put(request, clone);
-            });
-          }
+          event.waitUntil(saveCopy(request, response.clone()));
           return response;
         })
-        .catch(() => {
-          // Return cached version on network failure
-          return caches.match(request).then((cached) => {
-            if (cached) return cached;
-            // Try locale-specific fallbacks instead of "/"
-            const { pathname } = url;
-            const localeMatch = pathname.match(/^\/(en|es)/);
-            const locale = localeMatch ? localeMatch[1] : "en";
-            return caches.match(`/${locale}`).then(
-              (localeCached) =>
-                localeCached ||
-                new Response(
-                  locale === "es"
-                    ? `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sin conexión</title><style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f5f5f5;color:#1a1a1a;text-align:center;padding:1rem}h1{color:#2d5a27}</style></head><body><div><span style="font-size:4rem">🌲</span><h1>Sin conexión</h1><p>Por favor, verifica tu conexión a internet.</p><p><a href="javascript:location.reload()" style="color:#2d5a27">Intentar de nuevo</a></p></div></body></html>`
-                    : `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline</title><style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f5f5f5;color:#1a1a1a;text-align:center;padding:1rem}h1{color:#2d5a27}</style></head><body><div><span style="font-size:4rem">🌲</span><h1>You're Offline</h1><p>Please check your internet connection.</p><p><a href="javascript:location.reload()" style="color:#2d5a27">Try again</a></p></div></body></html>`,
-                  {
-                    headers: { "Content-Type": "text/html; charset=utf-8" },
-                  }
-                )
-            );
-          });
-        })
+        .catch(
+          async () =>
+            (await findSaved(request)) ||
+            // The same page without its filters or search words
+            (await findSaved(url.origin + url.pathname)) ||
+            offlinePage(url.pathname)
+        )
     );
     return;
   }
@@ -174,18 +234,13 @@ self.addEventListener("fetch", (event) => {
     url.pathname.startsWith("/images/")
   ) {
     event.respondWith(
-      caches.match(request).then((cached) => {
+      findSaved(request).then((cached) => {
         if (cached) {
           return cached;
         }
         return fetch(request)
           .then((response) => {
-            if (response.ok) {
-              const clone = response.clone();
-              caches.open(DYNAMIC_CACHE).then((cache) => {
-                cache.put(request, clone);
-              });
-            }
+            event.waitUntil(saveCopy(request, response.clone()));
             return response;
           })
           .catch(() => {
@@ -197,25 +252,37 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // For other assets (JS, CSS) - stale while revalidate
+  // For build files - cache first. Their names change whenever their content
+  // does, so a saved copy is never out of date.
+  if (url.pathname.startsWith("/_next/static/")) {
+    event.respondWith(
+      findSaved(request).then((saved) => {
+        if (saved) {
+          return saved;
+        }
+        return fetch(request)
+          .then((response) => {
+            event.waitUntil(saveCopy(request, response.clone()));
+            return response;
+          })
+          .catch(() => new Response("", { status: 404 }));
+      })
+    );
+    return;
+  }
+
+  // For everything else (page data for link clicks, public API answers, the
+  // manifest) - network first, cache fallback
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const fetchPromise = fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(DYNAMIC_CACHE).then((cache) => {
-              cache.put(request, clone);
-            });
-          }
-          return response;
-        })
-        .catch(() => {
-          // Return empty response for failed asset loads
-          return new Response("", { status: 404 });
-        });
-      return cached || fetchPromise;
-    })
+    fetch(request)
+      .then((response) => {
+        event.waitUntil(saveCopy(request, response.clone()));
+        return response;
+      })
+      .catch(
+        async () =>
+          (await findSaved(request)) || new Response("", { status: 404 })
+      )
   );
 });
 

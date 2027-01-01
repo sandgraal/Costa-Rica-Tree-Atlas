@@ -238,6 +238,23 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 | Images (Hero)     | <200KB | ~300KB  | ⚠️ Over |
 | Total Page Weight | <2MB   | ~2.5MB  | ⚠️ Over |
 
+## Offline Support
+
+`public/sw.js` keeps copies for use without a connection. Rules to keep:
+
+- **Network first for anything that can change**: pages, page data for link
+  clicks (`?_rsc=`), public API answers and the manifest. Only
+  `/_next/static/` files and images are served from the saved copy first.
+- **Newest copy first**: look in the dynamic cache before the install-time
+  cache. A plain `caches.match()` does the opposite and shows old pages.
+- **Nothing private**: admin pages and personal API answers are never saved.
+- **Say when a page is not saved**: do not show another page in its place.
+- **Registration must not wait for a `load` event that has already fired.**
+  Until January 2027 it did, and offline support rarely started.
+
+Known limits: search and lazy-loaded parts work offline only after they were
+used once with a connection, and galleries are not saved.
+
 ## Implementation Checklist
 
 ### Phase 1: Critical Fixes (2026-01-18)

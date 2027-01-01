@@ -212,10 +212,18 @@ describe("Metadata: locale alternates", () => {
 
   it("should use a locale-aware manifest route from the locale layout", () => {
     const layoutFile = path.join(ROOT, "src/app/[locale]/layout.tsx");
-    const manifestFile = path.join(ROOT, "src/app/[locale]/manifest.ts");
+    const manifestFile = path.join(
+      ROOT,
+      "src/app/[locale]/manifest.webmanifest/route.ts"
+    );
     const layoutContent = fs.readFileSync(layoutFile, "utf-8");
 
     expect(fs.existsSync(manifestFile)).toBe(true);
+    // Next.js ignores this special file below the root of `app`: the address
+    // then answers 404.
+    expect(fs.existsSync(path.join(ROOT, "src/app/[locale]/manifest.ts"))).toBe(
+      false
+    );
     // Assert that there is a manifest <link> using the locale-aware manifest route,
     // but allow flexible whitespace/attribute formatting.
     expect(layoutContent).toMatch(

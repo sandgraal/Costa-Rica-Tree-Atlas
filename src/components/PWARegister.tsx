@@ -5,8 +5,7 @@ import { useEffect } from "react";
 export function PWARegister() {
   useEffect(() => {
     if (typeof window !== "undefined" && "serviceWorker" in navigator) {
-      // Delay registration to not block initial page load
-      window.addEventListener("load", () => {
+      const register = () => {
         navigator.serviceWorker
           .register("/sw.js")
           .then((registration) => {
@@ -36,7 +35,17 @@ export function PWARegister() {
               );
             }
           });
-      });
+      };
+
+      // Wait for the page to finish loading so registration does not slow it
+      // down. This component loads late, so "load" has usually fired already;
+      // waiting for it then would mean never registering at all.
+      if (document.readyState === "complete") {
+        register();
+      } else {
+        window.addEventListener("load", register, { once: true });
+        return () => window.removeEventListener("load", register);
+      }
     }
   }, []);
 
