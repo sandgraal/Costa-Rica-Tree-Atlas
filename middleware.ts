@@ -151,29 +151,8 @@ export default async function middleware(request: NextRequest) {
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("X-Frame-Options", "SAMEORIGIN");
 
-  // Edge caching for public pages
-  //
-  // Previously, MDX pages used `no-cache, no-store` to keep CSP nonces fresh.
-  // That is unnecessary because:
-  //   1. Middleware runs on EVERY request (even for edge-cached pages) and
-  //      sets fresh CSP headers each time — nonces are never stale.
-  //   2. `buildMDXCSP()` no longer requires `unsafe-eval` in production
-  //      (server-side MDX rendering eliminated client-side eval).
-  //   3. Tree and glossary pages are statically generated via
-  //      `generateStaticParams` and contain no inline scripts with nonce
-  //      attributes — the HTML body is nonce-agnostic.
-  //
-  // Using `s-maxage` lets Vercel's CDN serve cached HTML at the edge while
-  // middleware still applies per-request CSP headers on top.
-  // `stale-while-revalidate` serves stale content instantly while
-  // revalidating in the background, providing a smooth user experience.
-  if (isMDXPage) {
-    response.headers.set(
-      "Cache-Control",
-      "public, s-maxage=86400, stale-while-revalidate=604800"
-    );
-    response.headers.set("Vary", "Accept-Encoding");
-  }
+  // No Cache-Control here: this header reaches the visitor's browser too. Vercel
+  // caches the prerendered pages by itself and clears them on every deploy.
 
   return response;
 }
