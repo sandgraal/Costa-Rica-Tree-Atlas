@@ -65,6 +65,10 @@ Prominent alert banners for moderate, high, and severe toxicity levels. Displays
 
 Visual safety indicator on tree cards in the directory listings, allowing users to quickly identify potentially dangerous trees.
 
+#### Safety page list (`/safety`)
+
+Lists every tree. A tree without a `toxicityLevel` is shown as "Not known", with a note that this does not mean safe, and has its own button. Warnings on file (`childSafe: false`, `petSafe: false`, a skin contact risk, toxic parts) are shown on the card with or without a level, and unrated trees with more than a low skin risk come first with a ⚠️. Buttons for empty levels are hidden. Rules in `src/lib/safety/list.ts`, checked by `tests/safety-page.test.tsx`.
+
 #### SafetyDisclaimer
 
 Legal disclaimer displayed on all tree pages with safety information, clarifying that:

@@ -4,7 +4,12 @@
 import { useMemo, useState } from "react";
 import { Link } from "@i18n/navigation";
 import { SafetyIcon, SafetyBadge } from "@/components/safety";
-import type { SafetyListTree } from "@/lib/safety/list";
+import {
+  getListWarnings,
+  needsAttention,
+  type SafetyListTree,
+  type SafetyListWarning,
+} from "@/lib/safety/list";
 import type { ToxicityLevel } from "@/types";
 import { useTranslations } from "next-intl";
 
@@ -12,12 +17,14 @@ interface SafetyPageClientProps {
   trees: SafetyListTree[];
 }
 
-type SafetyCategory = "all" | "severe" | "high" | "moderate" | "low" | "none";
+type SafetyCategory =
+  "all" | "severe" | "high" | "moderate" | "low" | "none" | "unknown";
 
 export function SafetyPageClient({ trees }: SafetyPageClientProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<SafetyCategory>("all");
   const t = useTranslations("safety.page");
+  const tSafety = useTranslations("safety");
 
   // Group trees by toxicity level
   const treesByToxicity = useMemo(() => {
@@ -43,6 +50,11 @@ export function SafetyPageClient({ trees }: SafetyPageClientProps) {
     Object.keys(groups).forEach((key) => {
       groups[key].sort((a, b) => a.title.localeCompare(b.title));
     });
+
+    // Among the trees without a level, those with a hazard on file come first.
+    groups.unknown.sort(
+      (a, b) => Number(needsAttention(b)) - Number(needsAttention(a))
+    );
 
     return groups;
   }, [trees]);
@@ -88,7 +100,21 @@ export function SafetyPageClient({ trees }: SafetyPageClientProps) {
     { value: "moderate", label: t("moderateToxicity"), color: "bg-orange-500" },
     { value: "low", label: t("lowToxicity"), color: "bg-yellow-500" },
     { value: "none", label: t("nonToxic"), color: "bg-green-600" },
+    { value: "unknown", label: tSafety("notKnown"), color: "bg-gray-600" },
   ];
+
+  const warningLabel = (tree: SafetyListTree, warning: SafetyListWarning) => {
+    switch (warning) {
+      case "child":
+        return t("notChildSafe");
+      case "pet":
+        return t("notPetSafe");
+      case "skin":
+        return `${tSafety("skinContactRisk")}: ${tSafety(`levels.${tree.skinContactRisk}` as "levels.low")}`;
+      case "parts":
+        return tSafety("toxicParts");
+    }
+  };
 
   return (
     <div className="py-12 px-4">
@@ -215,6 +241,8 @@ export function SafetyPageClient({ trees }: SafetyPageClientProps) {
                 cat.value === "all"
                   ? trees.length
                   : treesByToxicity[cat.value].length || 0;
+              // An empty "Non-toxic" button would look like a finding.
+              if (count === 0) return null;
               return (
                 <button
                   key={cat.value}
@@ -241,6 +269,11 @@ export function SafetyPageClient({ trees }: SafetyPageClientProps) {
               ? t("treeCount", { count: displayTrees.length })
               : `${categories.find((c) => c.value === selectedCategory)?.label} - ${t("treeCount", { count: displayTrees.length })}`}
           </h2>
+          {(selectedCategory === "all" || selectedCategory === "unknown") && (
+            <p className="mb-4 p-4 rounded-lg bg-muted text-sm text-foreground">
+              {t("notKnownExplained")}
+            </p>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {displayTrees.map((tree) => (
               <Link
@@ -249,14 +282,18 @@ export function SafetyPageClient({ trees }: SafetyPageClientProps) {
                 className="block p-4 bg-card rounded-lg border border-border hover:border-primary/50 transition-all hover:shadow-md print:break-inside-avoid"
               >
                 <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0">
-                    <SafetyIcon
-                      toxicityLevel={tree.toxicityLevel as ToxicityLevel}
-                      skinContactRisk={tree.skinContactRisk}
-                      childSafe={tree.childSafe}
-                      petSafe={tree.petSafe}
-                      className="text-3xl"
-                    />
+                  {/* Decorative: the badge and the warnings say it in words */}
+                  <div className="flex-shrink-0 text-3xl" aria-hidden="true">
+                    {tree.toxicityLevel ? (
+                      <SafetyIcon
+                        toxicityLevel={tree.toxicityLevel as ToxicityLevel}
+                        skinContactRisk={tree.skinContactRisk}
+                      />
+                    ) : needsAttention(tree) ? (
+                      "⚠️"
+                    ) : (
+                      "❔"
+                    )}
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-semibold text-foreground">
@@ -265,11 +302,27 @@ export function SafetyPageClient({ trees }: SafetyPageClientProps) {
                     <p className="text-sm text-muted-foreground italic">
                       {tree.scientificName}
                     </p>
-                    {tree.toxicityLevel && (
+                    {tree.toxicityLevel ? (
                       <SafetyBadge
                         level={tree.toxicityLevel as ToxicityLevel}
                         className="mt-2"
                       />
+                    ) : (
+                      <p className="mt-2 text-sm text-foreground">
+                        {tSafety("toxicityLevel")}: {tSafety("notKnown")}
+                      </p>
+                    )}
+                    {getListWarnings(tree).length > 0 && (
+                      <ul className="mt-2 flex flex-wrap gap-1">
+                        {getListWarnings(tree).map((warning) => (
+                          <li
+                            key={warning}
+                            className="text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200"
+                          >
+                            {warningLabel(tree, warning)}
+                          </li>
+                        ))}
+                      </ul>
                     )}
                     {tree.toxicityDetails && (
                       <p className="text-xs text-muted-foreground mt-2 line-clamp-2">

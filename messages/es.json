@@ -1090,7 +1090,10 @@
       "faqSkinContactQuestion": "¿Qué hacer si la savia o el material vegetal entra en contacto con la piel?",
       "faqEyeContactQuestion": "¿Qué hacer si la savia o el material vegetal entra en los ojos?",
       "faqEmergencyQuestion": "¿A quién llamar en Costa Rica ante una emergencia por envenenamiento con plantas?",
-      "faqEmergencyAnswer": "Llame al Centro Nacional de Control de Intoxicaciones al 2223-1028 (disponible 24/7) para orientación ante envenenamiento por plantas. Para policía, bomberos o ambulancia, marque 911. Asistencia médica del Instituto Nacional de Seguros (INS): 800-8000-911. Tenga la planta o la parte de la planta lista para su identificación."
+      "faqEmergencyAnswer": "Llame al Centro Nacional de Control de Intoxicaciones al 2223-1028 (disponible 24/7) para orientación ante envenenamiento por plantas. Para policía, bomberos o ambulancia, marque 911. Asistencia médica del Instituto Nacional de Seguros (INS): 800-8000-911. Tenga la planta o la parte de la planta lista para su identificación.",
+      "notChildSafe": "No es seguro para niños",
+      "notPetSafe": "No es seguro para mascotas",
+      "notKnownExplained": "«No se sabe» significa que el atlas no tiene un nivel de toxicidad verificado para ese árbol. No significa que el árbol sea seguro. Lea la página del árbol y vigile a los niños y a las mascotas."
     }
   },
   "conservation": {

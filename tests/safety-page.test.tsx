@@ -74,4 +74,72 @@ describe.each(["en", "es"] as const)("safety page in %s", (locale) => {
         .sort()
     ).toEqual(expected.sort());
   });
+
+  const open = async () => {
+    render(
+      <NextIntlClientProvider locale={locale} messages={messages[locale]}>
+        <SafetyPageClient trees={await sentTrees(locale)} />
+      </NextIntlClientProvider>
+    );
+    return messages[locale].safety;
+  };
+  const card = (slug: string) =>
+    document.querySelector(`a[href="/trees/${slug}"]`)?.textContent ?? "";
+
+  it("says so when a tree has no toxicity level", async () => {
+    const text = await open();
+    const unrated = all.filter((tree) => !tree.toxicityLevel);
+    expect(screen.getByText(text.page.notKnownExplained)).toBeTruthy();
+    for (const tree of all) {
+      expect(card(tree.slug).includes(text.notKnown)).toBe(!tree.toxicityLevel);
+    }
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: `${text.notKnown} (${unrated.length})`,
+      })
+    );
+    expect(screen.getAllByRole("link")).toHaveLength(unrated.length);
+  });
+
+  it("shows the warnings on file, and no others", async () => {
+    const text = await open();
+    for (const tree of all) {
+      const shown = card(tree.slug);
+      expect(shown.includes(text.page.notChildSafe)).toBe(
+        tree.childSafe === false
+      );
+      expect(shown.includes(text.page.notPetSafe)).toBe(tree.petSafe === false);
+      expect(shown.includes(`${text.skinContactRisk}: `)).toBe(
+        tree.skinContactRisk !== undefined && tree.skinContactRisk !== "none"
+      );
+      expect(shown.includes(text.toxicParts)).toBe(
+        Boolean(tree.toxicParts?.length)
+      );
+    }
+  });
+
+  it("puts unrated trees with a hazard first", async () => {
+    const text = await open();
+    fireEvent.click(
+      screen.getByRole("button", { name: new RegExp(`^${text.notKnown} `) })
+    );
+    const order = screen
+      .getAllByRole("link")
+      .map((link) => link.textContent?.includes("⚠️") ?? false);
+    const hazards = all.filter(
+      (tree) =>
+        !tree.toxicityLevel &&
+        (tree.childSafe === false ||
+          tree.petSafe === false ||
+          Boolean(tree.toxicParts?.length) ||
+          ["moderate", "high", "severe"].includes(tree.skinContactRisk ?? ""))
+    );
+    expect(order.lastIndexOf(true) + 1).toBe(hazards.length);
+    expect(order.filter(Boolean)).toHaveLength(hazards.length);
+  });
+
+  it("has no empty button", async () => {
+    await open();
+    expect(screen.queryByRole("button", { name: /\(0\)/ })).toBeNull();
+  });
 });
