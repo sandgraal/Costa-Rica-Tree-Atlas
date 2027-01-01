@@ -301,8 +301,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 - [x] Implement edge caching (2026-02-21)
   - Removed `headers()` call from layout that forced all pages dynamic
   - External theme script replaces inline nonce-dependent script
-  - Middleware cache headers: `public, s-maxage=86400, stale-while-revalidate=604800`
-  - Added cache headers to next.config.ts for 9 public routes
+  - Page cache headers in middleware and next.config.ts were removed on 2027-01-01 (see changelog); Vercel caches prerendered pages without them
   - 1465 static pages now eligible for Vercel CDN edge caching
 - [x] Code-split MDX client components (2026-02-21)
   - Split 958-line monolithic `client-components.tsx` into 8 individual files under `mdx/client/`
@@ -392,6 +391,13 @@ lhci autorun
 - [Chrome DevTools](https://developer.chrome.com/docs/devtools/)
 
 ## Changelog
+
+### 2027-01-01 - Browsers No Longer Keep Old Pages ✅
+
+- **Problem:** the `stale-while-revalidate=604800` header meant for the CDN was also sent to browsers. After a release, a returning visitor could get the previous version of a page once, with its old JavaScript and its old bugs.
+- **Fix:** removed the page `Cache-Control` rules from `middleware.ts` and `next.config.ts`. Prerendered pages without a rule (`/use-cases`, `/wizard`) were already served from Vercel's edge with `public, max-age=0, must-revalidate`, so edge caching stays.
+- **Unchanged:** API routes keep their own headers. `/glossary` and `/seasonal` are rendered per request and never used the rule.
+- **Guard:** `tests/page-freshness.test.ts`
 
 ### 2026-02-21 - Edge Caching Architecture Fix ✅
 
