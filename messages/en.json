@@ -1090,7 +1090,10 @@
       "faqSkinContactQuestion": "What should I do if tree sap or plant material contacts the skin?",
       "faqEyeContactQuestion": "What should I do if tree sap or plant material enters the eyes?",
       "faqEmergencyQuestion": "Who do I call in Costa Rica for a plant-poisoning emergency?",
-      "faqEmergencyAnswer": "Call the National Poison Control Center at 2223-1028 (available 24/7) for plant-poisoning guidance. For police, fire, or ambulance, dial 911. National Insurance Institute (INS) medical assistance: 800-8000-911. Have the plant or plant part ready for identification."
+      "faqEmergencyAnswer": "Call the National Poison Control Center at 2223-1028 (available 24/7) for plant-poisoning guidance. For police, fire, or ambulance, dial 911. National Insurance Institute (INS) medical assistance: 800-8000-911. Have the plant or plant part ready for identification.",
+      "notChildSafe": "Not safe for children",
+      "notPetSafe": "Not safe for pets",
+      "notKnownExplained": "“Not known” means the atlas has no verified toxicity level for that tree. It does not mean the tree is safe. Read the tree’s page, and watch children and pets."
     }
   },
   "conservation": {
