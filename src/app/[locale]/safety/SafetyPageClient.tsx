@@ -4,12 +4,12 @@
 import { useMemo, useState } from "react";
 import { Link } from "@i18n/navigation";
 import { SafetyIcon, SafetyBadge } from "@/components/safety";
-import type { Tree as ContentlayerTree } from "contentlayer/generated";
+import type { SafetyListTree } from "@/lib/safety/list";
 import type { ToxicityLevel } from "@/types";
 import { useTranslations } from "next-intl";
 
 interface SafetyPageClientProps {
-  trees: ContentlayerTree[];
+  trees: SafetyListTree[];
 }
 
 type SafetyCategory = "all" | "severe" | "high" | "moderate" | "low" | "none";
@@ -21,7 +21,7 @@ export function SafetyPageClient({ trees }: SafetyPageClientProps) {
 
   // Group trees by toxicity level
   const treesByToxicity = useMemo(() => {
-    const groups: Record<string, ContentlayerTree[]> = {
+    const groups: Record<string, SafetyListTree[]> = {
       severe: [],
       high: [],
       moderate: [],
