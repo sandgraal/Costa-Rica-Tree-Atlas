@@ -1,7 +1,8 @@
 "use client";
 /* eslint-disable security/detect-object-injection -- team arrays are indexed by the position of a team on the screen */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { useScrollToTopOnChange } from "@/hooks/useScrollToTopOnChange";
 import { injectEducationStyles, triggerConfetti } from "@/lib/education";
 import {
   STORAGE_KEY,
@@ -75,12 +76,7 @@ export default function ScavengerHuntClient({
     }
   }, [missions]);
 
-  // A new screen starts at the top, not where the last one was scrolled to.
-  const lastView = useRef(view);
-  useEffect(() => {
-    if (lastView.current !== view) window.scrollTo(0, 0);
-    lastView.current = view;
-  }, [view]);
+  useScrollToTopOnChange(view);
 
   const update = (next: HuntSession | null) => {
     setSession(next);

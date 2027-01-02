@@ -14,6 +14,9 @@ export interface ConservationState {
     answers: Record<number, number>;
     feedback: Record<number, boolean>;
   };
+  /** The points for three threats or actions are given once. */
+  threatBonus: boolean;
+  actionBonus: boolean;
   totalPoints: number;
   showResults: boolean;
   adoptedTree: LessonTreeData | null;
@@ -38,7 +41,6 @@ export type ConservationAction =
       };
     }
   | { type: "ADOPT_TREE"; payload: LessonTreeData }
-  | { type: "ADD_POINTS"; payload: number }
   | { type: "FINISH_LESSON" }
   | { type: "RESET" };
 
@@ -55,6 +57,8 @@ const initialState: ConservationState = {
     answers: {},
     feedback: {},
   },
+  threatBonus: false,
+  actionBonus: false,
   totalPoints: 0,
   showResults: false,
   adoptedTree: null,
@@ -82,13 +86,12 @@ function conservationReducer(
           ? [...state.selectedThreats, action.payload]
           : state.selectedThreats;
 
-      // Award points when selecting 3rd threat
-      const addedPoints =
-        threats.length === 3 && state.selectedThreats.length === 2 ? 15 : 0;
+      const addedPoints = threats.length === 3 && !state.threatBonus ? 15 : 0;
 
       return {
         ...state,
         selectedThreats: threats,
+        threatBonus: state.threatBonus || threats.length === 3,
         totalPoints: state.totalPoints + addedPoints,
       };
     }
@@ -100,13 +103,12 @@ function conservationReducer(
           ? [...state.selectedActions, action.payload]
           : state.selectedActions;
 
-      // Award points when selecting 3rd action
-      const addedPoints =
-        actions.length === 3 && state.selectedActions.length === 2 ? 20 : 0;
+      const addedPoints = actions.length === 3 && !state.actionBonus ? 20 : 0;
 
       return {
         ...state,
         selectedActions: actions,
+        actionBonus: state.actionBonus || actions.length === 3,
         totalPoints: state.totalPoints + addedPoints,
       };
     }
@@ -153,9 +155,6 @@ function conservationReducer(
         adoptedTree: action.payload,
         totalPoints: state.totalPoints + 25,
       };
-
-    case "ADD_POINTS":
-      return { ...state, totalPoints: state.totalPoints + action.payload };
 
     case "FINISH_LESSON":
       return { ...state, showResults: true };

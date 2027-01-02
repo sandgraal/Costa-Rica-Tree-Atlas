@@ -32,8 +32,9 @@ export default async function BiodiversityLessonPage({ params }: Props) {
   setRequestLocale(locale);
 
   // Sort deterministically by title hash to get varied but consistent selection
+  // The lesson asks for native trees, so offer only those.
   const trees = allTrees
-    .filter((t) => t.locale === locale)
+    .filter((t) => t.locale === locale && t.tags?.includes("native"))
     .sort((a, b) => {
       // Simple hash-based sorting for variety without randomness
       const hashA = a.title

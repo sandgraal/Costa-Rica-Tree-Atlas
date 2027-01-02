@@ -48,6 +48,7 @@ export interface ConservationLabels {
   excellentChoices: string;
   thankYouPledge: string;
   stepProgressLabel: string;
+  answerAll: string;
 }
 
 export interface ConservationReason {
@@ -152,7 +153,7 @@ export function getConservationLessonData(
     actionsPledged: t("Actions Pledged", "Acciones Prometidas"),
     forestDefender: t("Forest Defender", "Defensor del Bosque"),
     viewInAtlas: t("View in Atlas →", "Ver en el Atlas →"),
-    gradeLevel: t("Grades 4-7", "Grados 4-7"),
+    gradeLevel: t("Grades 6-12", "Grados 6-12"),
     forestsIntro: t(
       "Forests are essential for life on Earth. Discover why we must protect them.",
       "Los bosques son esenciales para la vida en la Tierra. Descubre por qué debemos protegerlos."
@@ -163,13 +164,17 @@ export function getConservationLessonData(
     ),
     iucnCategories: t("IUCN Categories", "Categorías UICN"),
     treesLabel: t("trees", "árboles"),
-    endangeredTrees: t("Endangered Trees", "Árboles en Peligro"),
+    endangeredTrees: t("Threatened Trees", "Árboles Amenazados"),
     excellentChoices: t("Excellent choices!", "¡Excelente elección!"),
     thankYouPledge: t(
       "Thank you for your commitment!",
       "¡Gracias por tu compromiso!"
     ),
     stepProgressLabel: t("Step progress", "Progreso de pasos"),
+    answerAll: t(
+      "Answer all the questions to continue.",
+      "Responde todas las preguntas para continuar."
+    ),
   };
 
   const conservationReasons: ConservationReason[] = [
@@ -334,8 +339,8 @@ export function getConservationLessonData(
       icon: "💧",
       title: t("Save Water", "Ahorrar Agua"),
       desc: t(
-        "Water conservation protects forests",
-        "El agua protege los bosques"
+        "Using less water leaves more for rivers and forests",
+        "Gastar menos agua deja más para los ríos y bosques"
       ),
     },
     {

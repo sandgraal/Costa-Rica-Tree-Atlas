@@ -2,6 +2,9 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { Link } from "@i18n/navigation";
 import { allTrees } from "contentlayer/generated";
+import { getBiodiversityLessonData } from "../lessons/biodiversity-intro/biodiversity-data";
+import { getConservationLessonData } from "../lessons/conservation/conservation-data";
+import { getEcosystemServicesLessonData } from "../lessons/ecosystem-services/ecosystem-services-data";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -69,27 +72,20 @@ export default async function TeacherDashboardPage({ params }: Props) {
     },
   ];
 
+  // Read from the lessons, so the key always answers the questions they ask.
   const answerKeys = [
     {
       lesson: t("biodiversityQuiz"),
-      answers: [
-        t("biodiversityA1"),
-        t("biodiversityA2"),
-        t("biodiversityA3"),
-        t("biodiversityA4"),
-      ],
-    },
-    {
-      lesson: t("identificationQuiz"),
-      answers: [
-        t("identificationA1"),
-        t("identificationA2"),
-        t("identificationA3"),
-      ],
+      questions: getBiodiversityLessonData(locale, treeCount, familyCount)
+        .quizQuestions,
     },
     {
       lesson: t("conservationQuiz"),
-      answers: [t("conservationA1"), t("conservationA2"), t("conservationA3")],
+      questions: getConservationLessonData(locale).quizQuestions,
+    },
+    {
+      lesson: t("ecosystemQuiz"),
+      questions: getEcosystemServicesLessonData(locale).quizQuestions,
     },
   ];
 
@@ -348,12 +344,17 @@ export default async function TeacherDashboardPage({ params }: Props) {
               >
                 <h3 className="font-semibold mb-4">{key.lesson}</h3>
                 <ol className="space-y-2 text-sm">
-                  {key.answers.map((answer, j) => (
+                  {key.questions.map(({ question, options, correct }, j) => (
                     <li key={j} className="flex items-start gap-2">
                       <span className="w-6 h-6 bg-green-500/20 text-green-700 rounded-full flex items-center justify-center text-xs shrink-0">
                         {j + 1}
                       </span>
-                      <span className="text-muted-foreground">{answer}</span>
+                      <span>
+                        <span className="block text-sm text-muted-foreground">
+                          {question}
+                        </span>
+                        <strong>{options.at(correct)}</strong>
+                      </span>
                     </li>
                   ))}
                 </ol>

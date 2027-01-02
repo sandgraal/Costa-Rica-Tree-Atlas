@@ -193,8 +193,9 @@ export function EducationProgressProvider({
         ...prev[lessonId],
         lessonId,
         completed: true,
-        score,
-        totalPoints: points,
+        // Trying a lesson again never lowers an earlier result.
+        score: Math.max(score, prev[lessonId]?.score ?? 0),
+        totalPoints: Math.max(points, prev[lessonId]?.totalPoints ?? 0),
         completedAt: new Date().toISOString(),
       },
     }));
