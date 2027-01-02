@@ -175,8 +175,8 @@ export function getBiodiversityLessonData(
       "🎯 Misión: Explora los Árboles"
     ),
     step3Content: t(
-      "Select 5 trees to complete your collection!",
-      "¡Selecciona 5 árboles para completar tu colección!"
+      "Select 5 native trees to complete your collection!",
+      "¡Selecciona 5 árboles nativos para completar tu colección!"
     ),
     step4Title: t("🧠 Knowledge Challenge", "🧠 Desafío de Conocimiento"),
     step5Title: t("🎨 Creative Activity", "🎨 Actividad Creativa"),
@@ -224,13 +224,13 @@ export function getBiodiversityLessonData(
 
   const localizedFunFacts: Record<"en" | "es", string[]> = {
     es: [
-      "Costa Rica tiene más especies de aves que toda Europa junta",
+      "En Costa Rica se han visto más de 900 especies de aves",
       "El 25% del territorio de Costa Rica está protegido",
       "Los bosques de Costa Rica capturan millones de toneladas de carbono cada año",
       "La palabra 'biodiversidad' se usó por primera vez en 1986",
     ],
     en: [
-      "Costa Rica has more bird species than all of Europe combined",
+      "More than 900 species of birds have been seen in Costa Rica",
       "25% of Costa Rica's territory is protected",
       "Costa Rica's forests capture millions of tons of carbon each year",
       "The word 'biodiversity' was first used in 1986",

@@ -9,15 +9,19 @@ import {
   useEducationProgress,
 } from "@/components/EducationProgress";
 import { ProgressBar } from "@/components/ProgressBar";
+import { useScrollToTopOnChange } from "@/hooks/useScrollToTopOnChange";
 import {
   triggerConfetti,
   injectEducationStyles,
   type LessonTreeData,
 } from "@/lib/education";
+import type { Purpose } from "@/lib/trees/traits";
 import type { EcosystemServicesLessonData } from "./ecosystem-services-data";
 
+type EcosystemTree = LessonTreeData & { purposes: Purpose[] };
+
 interface EcosystemServicesClientProps {
-  trees: LessonTreeData[];
+  trees: EcosystemTree[];
   lessonData: EcosystemServicesLessonData;
 }
 
@@ -41,13 +45,16 @@ function EcosystemServicesContent({
     new Set()
   );
   const [matchedPairs, setMatchedPairs] = useState<Set<string>>(new Set());
-  const [draggedItem, setDraggedItem] = useState<string | null>(null);
+  const [pickedItem, setPickedItem] = useState<string | null>(null);
+  const [matchNews, setMatchNews] = useState("");
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
   const [quizFeedback, setQuizFeedback] = useState<Record<number, boolean>>({});
   const [totalPoints, setTotalPoints] = useState(0);
   const [showResults, setShowResults] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [createdPoster, setCreatedPoster] = useState<string[]>([]);
+
+  useScrollToTopOnChange(`${currentStep} ${showResults}`);
 
   useEffect(() => {
     injectEducationStyles();
@@ -69,15 +76,20 @@ function EcosystemServicesContent({
     }
   };
 
-  const handleDrop = (categoryId: string, itemId: string) => {
-    const item = matchingItems.find((i) => i.id === itemId);
-    if (item && item.category === categoryId) {
-      setMatchedPairs((prev) => new Set([...prev, itemId]));
-      setTotalPoints((prev) => prev + 10);
-      if (matchedPairs.size === matchingItems.length - 1) {
-        triggerConfetti();
-      }
+  const handleMatch = (categoryId: string) => {
+    const item = matchingItems.find((i) => i.id === pickedItem);
+    const category = serviceCategories.find((c) => c.id === categoryId);
+    if (!item || !category || matchedPairs.has(item.id)) return;
+
+    setPickedItem(null);
+    if (item.category !== categoryId) {
+      setMatchNews(`✗ ${item.service}: ${t.notIn} ${category.title}.`);
+      return;
     }
+    setMatchNews(`✓ ${item.service}: ${category.title}.`);
+    setMatchedPairs((prev) => new Set([...prev, item.id]));
+    setTotalPoints((prev) => prev + 10);
+    if (matchedPairs.size === matchingItems.length - 1) triggerConfetti();
   };
 
   const handleQuizAnswer = (qIndex: number, aIndex: number) => {
@@ -100,6 +112,8 @@ function EcosystemServicesContent({
   const canProceed = () => {
     if (currentStep === 1) return discoveredServices.size >= 4;
     if (currentStep === 2) return matchedPairs.size >= 6;
+    if (currentStep === 3)
+      return Object.keys(quizFeedback).length === quizQuestions.length;
     if (currentStep === 4) return createdPoster.length >= 3;
     return true;
   };
@@ -108,12 +122,9 @@ function EcosystemServicesContent({
     const correctQuizAnswers = Object.entries(quizFeedback).filter(
       ([, correct]) => correct
     ).length;
-    const percentage =
-      quizFeedback && Object.keys(quizFeedback).length > 0
-        ? Math.round(
-            (correctQuizAnswers / Object.keys(quizFeedback).length) * 100
-          )
-        : 100; // Give full credit if no quiz
+    const percentage = Math.round(
+      (correctQuizAnswers / quizQuestions.length) * 100
+    );
     markLessonComplete("ecosystem-services", percentage, totalPoints);
     setShowResults(true);
     triggerConfetti();
@@ -123,6 +134,8 @@ function EcosystemServicesContent({
     setCurrentStep(0);
     setDiscoveredServices(new Set());
     setMatchedPairs(new Set());
+    setPickedItem(null);
+    setMatchNews("");
     setQuizAnswers({});
     setQuizFeedback({});
     setTotalPoints(0);
@@ -130,32 +143,12 @@ function EcosystemServicesContent({
     setCreatedPoster([]);
   };
 
-  // Filter trees by use category
-  const filteredTrees =
+  // The uses are written in the page's language, the purposes are not.
+  const filteredTrees = trees.filter(({ uses, purposes }) =>
     selectedCategory === "all"
-      ? trees.filter((t) => t.uses && t.uses.length > 0)
-      : trees.filter((t) => {
-          const uses = (t.uses || []).map((u) => u.toLowerCase());
-          const category = selectedCategory.toLowerCase();
-          return uses.some(
-            (use) =>
-              use.includes(category) ||
-              (category === "food" &&
-                (use.includes("fruit") ||
-                  use.includes("frut") ||
-                  use.includes("edible") ||
-                  use.includes("comest"))) ||
-              (category === "medicine" &&
-                (use.includes("medicin") ||
-                  use.includes("healing") ||
-                  use.includes("curat"))) ||
-              (category === "construction" &&
-                (use.includes("wood") ||
-                  use.includes("madera") ||
-                  use.includes("timber") ||
-                  use.includes("constru")))
-          );
-        });
+      ? uses && uses.length > 0
+      : purposes.some((purpose) => purpose === selectedCategory)
+  );
 
   if (showResults) {
     return (
@@ -244,12 +237,12 @@ function EcosystemServicesContent({
           <div>
             <h1 className="text-3xl font-bold text-primary mb-2">{t.title}</h1>
             <p className="text-muted-foreground">{t.subtitle}</p>
-            <div className="flex items-center gap-4 mt-2 text-sm">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4 mt-2 text-sm">
               <span className="px-3 py-1 bg-primary/10 text-primary rounded-full">
                 {t.gradeLevel}
               </span>
               <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full">
-                ⏱️ 45 min
+                ⏱️ 60 min
               </span>
               {totalPoints > 0 && (
                 <span className="px-3 py-1 bg-yellow-500/20 text-yellow-700 dark:text-yellow-400 rounded-full font-medium">
@@ -269,6 +262,8 @@ function EcosystemServicesContent({
               key={i}
               onClick={() => i <= currentStep && setCurrentStep(i)}
               disabled={i > currentStep}
+              aria-label={`${i + 1}. ${step.title}`}
+              aria-current={i === currentStep ? "step" : undefined}
               className={`relative flex flex-col items-center gap-1 transition-all ${i <= currentStep ? "cursor-pointer" : "cursor-not-allowed"}`}
             >
               <div
@@ -293,7 +288,7 @@ function EcosystemServicesContent({
       </div>
 
       {/* Content */}
-      <div className="bg-card border border-border rounded-2xl p-8 mb-8 min-h-[400px]">
+      <div className="bg-card border border-border rounded-2xl p-4 sm:p-8 mb-8 min-h-[400px]">
         {/* Step 0: Introduction */}
         {currentStep === 0 && (
           <div className="animate-slide-up">
@@ -305,7 +300,7 @@ function EcosystemServicesContent({
               <p className="text-lg leading-relaxed">{t.introText}</p>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid sm:grid-cols-2 gap-4">
               {[
                 { icon: "🫁", text: t.fact1 },
                 { icon: "💧", text: t.fact2 },
@@ -322,6 +317,30 @@ function EcosystemServicesContent({
                 </div>
               ))}
             </div>
+            <p className="mt-4 text-xs text-muted-foreground">
+              {t.sources}:{" "}
+              {[
+                [
+                  "FAO",
+                  "https://www.fao.org/in-action/forest-and-water-programme/en/",
+                ],
+                [
+                  "EPA",
+                  "https://epa.gov/heatislands/benefits-trees-and-vegetation",
+                ],
+                [
+                  "Klein et al. 2007",
+                  "https://pmc.ncbi.nlm.nih.gov/articles/PMC1702377/",
+                ],
+              ].map(([name, href], i) => (
+                <span key={name}>
+                  {i > 0 && ", "}
+                  <a href={href} className="underline">
+                    {name}
+                  </a>
+                </span>
+              ))}
+            </p>
           </div>
         )}
 
@@ -399,42 +418,42 @@ function EcosystemServicesContent({
             </h2>
             <p className="text-muted-foreground mb-6">{t.dragInstruction}</p>
 
-            <div className="grid md:grid-cols-4 gap-4 mb-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
               {serviceCategories.map((cat) => (
-                <div
+                <button
                   key={cat.id}
-                  className={`p-4 rounded-xl border-2 border-dashed transition-all ${
-                    draggedItem &&
-                    matchingItems.find((i) => i.id === draggedItem)
-                      ?.category === cat.id
-                      ? "border-green-500 bg-green-500/10"
-                      : "border-border"
+                  onClick={() => handleMatch(cat.id)}
+                  aria-disabled={!pickedItem}
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={() => handleMatch(cat.id)}
+                  className={`px-1 py-4 sm:px-4 rounded-xl border-2 border-dashed transition-all ${
+                    pickedItem
+                      ? "border-primary bg-primary/5"
+                      : "border-border cursor-default"
                   }`}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                  }}
-                  onDrop={() => draggedItem && handleDrop(cat.id, draggedItem)}
                 >
-                  <div className="text-center mb-2">
-                    <span className="text-2xl">{cat.icon}</span>
-                    <div className="text-sm font-medium">{cat.title}</div>
-                  </div>
-                  <div className="min-h-[80px] space-y-1">
+                  <span className="block text-2xl" aria-hidden="true">
+                    {cat.icon}
+                  </span>
+                  <span className="block text-sm font-medium mb-2">
+                    {cat.title}
+                  </span>
+                  <span className="block md:min-h-[80px] space-y-1">
                     {matchingItems
                       .filter(
                         (item) =>
                           item.category === cat.id && matchedPairs.has(item.id)
                       )
                       .map((item) => (
-                        <div
+                        <span
                           key={item.id}
-                          className="px-2 py-1 bg-green-500/20 rounded text-xs text-center animate-grow"
+                          className="block px-2 py-1 bg-green-500/20 rounded text-xs text-center animate-grow"
                         >
                           {item.icon} {item.service}
-                        </div>
+                        </span>
                       ))}
-                  </div>
-                </div>
+                  </span>
+                </button>
               ))}
             </div>
 
@@ -442,22 +461,29 @@ function EcosystemServicesContent({
               {matchingItems
                 .filter((item) => !matchedPairs.has(item.id))
                 .map((item) => (
-                  <div
+                  <button
                     key={item.id}
                     draggable
-                    onDragStart={() => {
-                      setDraggedItem(item.id);
-                    }}
-                    onDragEnd={() => {
-                      setDraggedItem(null);
-                    }}
-                    className="px-4 py-2 bg-muted rounded-lg cursor-move hover:bg-muted/80 transition-colors flex items-center gap-2"
+                    onDragStart={() => setPickedItem(item.id)}
+                    onClick={() =>
+                      setPickedItem(pickedItem === item.id ? null : item.id)
+                    }
+                    aria-pressed={pickedItem === item.id}
+                    className={`px-4 py-3 rounded-lg border-2 transition-colors flex items-center gap-2 ${
+                      pickedItem === item.id
+                        ? "border-primary bg-primary/10"
+                        : "border-transparent bg-muted hover:bg-muted/80"
+                    }`}
                   >
-                    <span>{item.icon}</span>
+                    <span aria-hidden="true">{item.icon}</span>
                     <span className="text-sm">{item.service}</span>
-                  </div>
+                  </button>
                 ))}
             </div>
+
+            <p role="status" className="mt-4 min-h-6 font-medium">
+              {matchNews}
+            </p>
 
             <div className="mt-6 bg-muted rounded-xl p-4">
               <div className="flex items-center justify-between">
@@ -483,9 +509,8 @@ function EcosystemServicesContent({
               {treeUseCategories.map((cat) => (
                 <button
                   key={cat.id}
-                  onClick={() => {
-                    setSelectedCategory(cat.id);
-                  }}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  aria-pressed={selectedCategory === cat.id}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
                     selectedCategory === cat.id
                       ? "bg-primary text-white"
@@ -534,6 +559,12 @@ function EcosystemServicesContent({
                 );
               })}
             </div>
+
+            {Object.keys(quizFeedback).length < quizQuestions.length && (
+              <p className="mb-6 text-sm text-muted-foreground">
+                {t.answerAll}
+              </p>
+            )}
 
             {/* Trees Grid */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-h-[300px] overflow-y-auto">

@@ -66,6 +66,9 @@ export interface TreeIdentificationLabels {
   exit: string;
   treesLearnedProgressLabel: string;
   mysteryTreeAlt: string;
+  thisIs: string;
+  seeResults: string;
+  hiddenCard: string;
 }
 
 export interface TreeIdentificationLessonData {
@@ -111,7 +114,7 @@ export function getTreeIdentificationLessonData(
     ),
     whichTree: t("Which tree is this?", "¿Qué árbol es este?"),
     correct: t("Correct!", "¡Correcto!"),
-    wrong: t("Try again!", "¡Inténtalo de nuevo!"),
+    wrong: t("Not this time.", "Esta vez no."),
     score: t("Score", "Puntuación"),
     streak: t("🔥 Streak", "🔥 Racha"),
     round: t("Round", "Ronda"),
@@ -142,7 +145,7 @@ export function getTreeIdentificationLessonData(
     clickToLearn: t("Click to learn", "Clic para aprender"),
     nextLesson: t("Next Lesson →", "Siguiente Lección →"),
     filterByFamily: t("Filter by family", "Filtrar por familia"),
-    grades: t("Grades 4-6", "Grados 4-6"),
+    grades: t("Grades 4-8", "Grados 4-8"),
     pairs: t("Pairs", "Pares"),
     exit: t("Exit", "Salir"),
     treesLearnedProgressLabel: t(
@@ -150,6 +153,9 @@ export function getTreeIdentificationLessonData(
       "Progreso de árboles aprendidos"
     ),
     mysteryTreeAlt: t("Mystery tree", "Árbol misterioso"),
+    thisIs: t("This is", "Este es"),
+    seeResults: t("See results", "Ver resultados"),
+    hiddenCard: t("Hidden card", "Carta escondida"),
   };
 
   const features: FeatureDef[] = [

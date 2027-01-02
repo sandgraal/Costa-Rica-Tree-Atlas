@@ -1,7 +1,8 @@
 "use client";
 
 import { topHeightMeters } from "@/lib/trees/traits";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useLocale } from "next-intl";
 import { Link } from "@i18n/navigation";
 import Image from "next/image";
 import {
@@ -9,11 +10,19 @@ import {
   useEducationProgress,
 } from "@/components/EducationProgress";
 import { ProgressBar } from "@/components/ProgressBar";
+import { useScrollToTopOnChange } from "@/hooks/useScrollToTopOnChange";
 import {
   triggerConfetti,
   injectEducationStyles,
   type LessonTreeData,
 } from "@/lib/education";
+import {
+  getMonthLabel,
+  getTagDefinition,
+  getTagLabel,
+  normalizeSeasonMonthValue,
+} from "@/lib/i18n/translations";
+import type { Locale, TreeTag } from "@/types/tree";
 import type { TreeIdentificationLessonData } from "./tree-identification-data";
 
 interface TreeIdentificationClientProps {
@@ -22,6 +31,19 @@ interface TreeIdentificationClientProps {
   totalSpecies: number;
   totalFamilies: number;
   lessonData: TreeIdentificationLessonData;
+}
+
+const ROUNDS = 10;
+const PAIRS = 6;
+
+/** Trees with a photo, in random order. Two trees share the name Alcornoque. */
+function drawTrees(trees: LessonTreeData[], count: number): LessonTreeData[] {
+  const byName = new Map(
+    trees
+      .filter(({ featuredImage }) => featuredImage)
+      .map((tree) => [tree.title, tree])
+  );
+  return [...byName.values()].sort(() => Math.random() - 0.5).slice(0, count);
 }
 
 export default function TreeIdentificationClient(
@@ -39,6 +61,7 @@ function TreeIdentificationContent({
   lessonData,
 }: TreeIdentificationClientProps) {
   const { labels: t, features } = lessonData;
+  const locale = useLocale() as Locale;
   const { markLessonComplete } = useEducationProgress();
   const [gameMode, setGameMode] = useState<"learn" | "quiz" | "match">("learn");
   const [currentQuizTree, setCurrentQuizTree] = useState<LessonTreeData | null>(
@@ -62,16 +85,46 @@ function TreeIdentificationContent({
       flipped: boolean;
     }[]
   >([]);
-  const [matchFirst, setMatchFirst] = useState<string | null>(null);
   const [matchMoves, setMatchMoves] = useState(0);
   const [learnedTrees, setLearnedTrees] = useState<Set<string>>(new Set());
   const [showResults, setShowResults] = useState(false);
   const [selectedLearnTree, setSelectedLearnTree] =
     useState<LessonTreeData | null>(null);
 
+  // Cards turn over after a moment; a new game must not inherit that.
+  const cardTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  );
+
+  useScrollToTopOnChange(`${gameMode} ${showResults}`);
+
   useEffect(() => {
     injectEducationStyles();
+    return () => clearTimeout(cardTimer.current);
   }, []);
+
+  useEffect(() => {
+    if (!selectedLearnTree) return;
+    const close = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedLearnTree(null);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [selectedLearnTree]);
+
+  const monthNames = (season: string[]) =>
+    season
+      .map((value) => {
+        const month = normalizeSeasonMonthValue(value);
+        return month ? getMonthLabel(month, locale, "full") : value;
+      })
+      .join(", ");
+
+  const markLearned = (slug: string) => {
+    if (learnedTrees.has(slug)) return;
+    setLearnedTrees((prev) => new Set([...prev, slug]));
+    setTotalPoints((prev) => prev + 5);
+  };
 
   const filteredTrees = trees.filter((tree) => {
     if (selectedFeature === "all") return true;
@@ -85,135 +138,77 @@ function TreeIdentificationContent({
     return true;
   });
 
-  const generateQuizQuestion = useCallback(() => {
-    const treesWithImages = trees.filter((t) => t.featuredImage);
-    if (treesWithImages.length < 4) return;
-
-    const shuffled = [...treesWithImages].sort(() => Math.random() - 0.5);
-    const correctTree = shuffled[0];
-    const options = shuffled.slice(0, 4).sort(() => Math.random() - 0.5);
-
-    setCurrentQuizTree(correctTree);
-    setQuizOptions(options);
+  const generateQuizQuestion = () => {
+    const options = drawTrees(trees, 4);
+    if (options.length < 4) return;
+    setCurrentQuizTree(options[0]);
+    setQuizOptions([...options].sort(() => Math.random() - 0.5));
     setShowFeedback(null);
-  }, [trees]);
+  };
 
   const handleQuizAnswer = (tree: LessonTreeData) => {
     if (showFeedback) return;
 
-    const isCorrect = tree.slug === currentQuizTree?.slug;
-    setShowFeedback(isCorrect ? "correct" : "wrong");
-
-    if (isCorrect) {
-      const points = 10 * (quizStreak + 1);
-      setQuizScore((prev) => prev + 1);
-      setQuizStreak((prev) => prev + 1);
-      setTotalPoints((prev) => prev + points);
-      setLearnedTrees((prev) => new Set([...prev, tree.slug]));
-      if (quizStreak >= 2) triggerConfetti();
-    } else {
+    if (tree.slug !== currentQuizTree?.slug) {
+      setShowFeedback("wrong");
       setQuizStreak(0);
+      return;
     }
-
-    setTimeout(() => {
-      if (quizRound < 9) {
-        setQuizRound((prev) => prev + 1);
-        generateQuizQuestion();
-      } else {
-        const finalScore = isCorrect ? quizScore + 1 : quizScore;
-        const percentage = Math.round((finalScore / 10) * 100);
-        // Note: totalPoints is already updated by now through setTotalPoints
-        markLessonComplete(
-          "tree-identification",
-          percentage,
-          totalPoints + (isCorrect ? 10 * (quizStreak + 1) : 0)
-        );
-        setShowResults(true);
-        if (finalScore >= 7) triggerConfetti();
-      }
-    }, 1500);
+    setShowFeedback("correct");
+    setQuizScore((prev) => prev + 1);
+    setQuizStreak((prev) => prev + 1);
+    setTotalPoints((prev) => prev + 10 * (quizStreak + 1));
+    setLearnedTrees((prev) => new Set([...prev, tree.slug]));
+    if (quizStreak >= 2) triggerConfetti();
   };
 
-  const initializeMatchGame = useCallback(() => {
-    const treesWithImages = trees.filter((t) => t.featuredImage);
-    const selectedTrees = [...treesWithImages]
-      .sort(() => Math.random() - 0.5)
-      .slice(0, 6);
-
-    const cards: typeof matchCards = [];
-    selectedTrees.forEach((tree, i) => {
-      cards.push({
-        id: `img-${i}`,
-        tree,
-        type: "image",
-        matched: false,
-        flipped: false,
-      });
-      cards.push({
-        id: `name-${i}`,
-        tree,
-        type: "name",
-        matched: false,
-        flipped: false,
-      });
-    });
-
-    setMatchCards(cards.sort(() => Math.random() - 0.5));
-    setMatchFirst(null);
-    setMatchMoves(0);
-  }, [trees]);
+  const nextRound = () => {
+    if (quizRound < ROUNDS - 1) {
+      setQuizRound((prev) => prev + 1);
+      generateQuizQuestion();
+      return;
+    }
+    markLessonComplete(
+      "tree-identification",
+      Math.round((quizScore / ROUNDS) * 100),
+      totalPoints
+    );
+    setShowResults(true);
+    if (quizScore >= 7) triggerConfetti();
+  };
 
   const handleCardClick = (cardId: string) => {
     const card = matchCards.find((c) => c.id === cardId);
-    if (!card || card.matched || card.flipped) return;
+    const open = matchCards.filter((c) => c.flipped && !c.matched);
+    if (!card || card.matched || card.flipped || open.length >= 2) return;
 
-    const newCards = matchCards.map((c) =>
-      c.id === cardId ? { ...c, flipped: true } : c
+    setMatchCards((prev) =>
+      prev.map((c) => (c.id === cardId ? { ...c, flipped: true } : c))
     );
-    setMatchCards(newCards);
+    const first = open.at(0);
+    if (!first) return;
 
-    if (!matchFirst) {
-      setMatchFirst(cardId);
-    } else {
-      setMatchMoves((prev) => prev + 1);
-      const firstCard = matchCards.find((c) => c.id === matchFirst);
-
-      if (
-        firstCard &&
-        firstCard.tree.slug === card.tree.slug &&
-        firstCard.type !== card.type
-      ) {
-        // Match found!
-        setTimeout(() => {
-          setMatchCards((prev) =>
-            prev.map((c) =>
-              c.tree.slug === card.tree.slug ? { ...c, matched: true } : c
-            )
-          );
-          setLearnedTrees((prev) => new Set([...prev, card.tree.slug]));
-          setTotalPoints((prev) => prev + 15);
-
-          const unmatchedCount = newCards.filter(
-            (c) => !c.matched && c.tree.slug !== card.tree.slug
-          ).length;
-          if (unmatchedCount === 0) {
-            triggerConfetti();
-          }
-        }, 500);
-      } else {
-        // No match - flip back
-        setTimeout(() => {
-          setMatchCards((prev) =>
-            prev.map((c) =>
-              (c.id === cardId || c.id === matchFirst) && !c.matched
-                ? { ...c, flipped: false }
-                : c
-            )
-          );
-        }, 1000);
-      }
-      setMatchFirst(null);
-    }
+    setMatchMoves((prev) => prev + 1);
+    const pair = first.tree.slug === card.tree.slug;
+    cardTimer.current = setTimeout(
+      () => {
+        setMatchCards((prev) =>
+          prev.map((c) =>
+            c.id === cardId || c.id === first.id
+              ? { ...c, matched: pair, flipped: pair }
+              : c
+          )
+        );
+        if (!pair) return;
+        setLearnedTrees((prev) => new Set([...prev, card.tree.slug]));
+        setTotalPoints((prev) => prev + 15);
+        if (matchCards.filter((c) => c.matched).length === (PAIRS - 1) * 2) {
+          triggerConfetti();
+          setShowResults(true);
+        }
+      },
+      pair ? 500 : 1200
+    );
   };
 
   const startQuiz = () => {
@@ -226,18 +221,26 @@ function TreeIdentificationContent({
   };
 
   const startMatchGame = () => {
-    initializeMatchGame();
+    clearTimeout(cardTimer.current);
+    const cards = drawTrees(trees, PAIRS).flatMap((tree) =>
+      (["image", "name"] as const).map((type) => ({
+        id: `${type}-${tree.slug}`,
+        tree,
+        type,
+        matched: false,
+        flipped: false,
+      }))
+    );
+    setMatchCards(cards.sort(() => Math.random() - 0.5));
+    setMatchMoves(0);
     setShowResults(false);
     setGameMode("match");
   };
 
   const resetAll = () => {
+    clearTimeout(cardTimer.current);
     setGameMode("learn");
     setShowResults(false);
-    setQuizScore(0);
-    setQuizStreak(0);
-    setQuizRound(0);
-    setMatchMoves(0);
   };
 
   // Group trees by family for learning
@@ -252,13 +255,14 @@ function TreeIdentificationContent({
 
   if (showResults) {
     const isQuiz = gameMode === "quiz";
-    const percentage = isQuiz
-      ? Math.round((quizScore / 10) * 100)
-      : Math.round(((6 - matchMoves / 3) / 6) * 100);
+    // The memory game cannot be done in fewer moves than pairs.
+    const percentage = Math.round(
+      (isQuiz ? quizScore / ROUNDS : PAIRS / matchMoves) * 100
+    );
     const message =
-      percentage >= 90
+      percentage === 100
         ? t.perfectScore
-        : percentage >= 70
+        : percentage >= (isQuiz ? 70 : 40)
           ? t.greatJob
           : t.keepPracticing;
 
@@ -282,7 +286,7 @@ function TreeIdentificationContent({
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             <div className="bg-gradient-to-br from-green-500/10 to-emerald-500/10 rounded-2xl p-6 border border-green-500/20">
               <div className="text-5xl font-bold text-green-600 mb-2">
-                {isQuiz ? `${quizScore}/10` : matchMoves}
+                {isQuiz ? `${quizScore}/${ROUNDS}` : matchMoves}
               </div>
               <div className="text-muted-foreground">
                 {isQuiz ? t.score : t.moves}
@@ -336,12 +340,12 @@ function TreeIdentificationContent({
           <div className="flex-1">
             <h1 className="text-3xl font-bold text-primary mb-2">{t.title}</h1>
             <p className="text-muted-foreground">{t.subtitle}</p>
-            <div className="flex items-center gap-4 mt-2 text-sm">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4 mt-2 text-sm">
               <span className="px-3 py-1 bg-primary/10 text-primary rounded-full">
                 {t.grades}
               </span>
               <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full">
-                ⏱️ 30-45 min
+                ⏱️ 60 min
               </span>
               {totalPoints > 0 && (
                 <span className="px-3 py-1 bg-yellow-500/20 text-yellow-700 dark:text-yellow-400 rounded-full font-medium">
@@ -354,12 +358,12 @@ function TreeIdentificationContent({
       </div>
 
       {/* Game Mode Selector */}
-      <div className="flex justify-center gap-4 mb-8">
+      <div className="flex flex-wrap justify-center gap-3 mb-8">
         {[
-          { mode: "learn" as const, label: t.learn, icon: "📚" },
-          { mode: "quiz" as const, label: t.quiz, icon: "🎯" },
-          { mode: "match" as const, label: t.match, icon: "🃏" },
-        ].map(({ mode, label, icon }) => (
+          { mode: "learn" as const, label: t.learn },
+          { mode: "quiz" as const, label: t.quiz },
+          { mode: "match" as const, label: t.match },
+        ].map(({ mode, label }) => (
           <button
             key={mode}
             onClick={() =>
@@ -367,15 +371,15 @@ function TreeIdentificationContent({
                 ? startQuiz()
                 : mode === "match"
                   ? startMatchGame()
-                  : setGameMode(mode)
+                  : resetAll()
             }
-            className={`px-6 py-3 rounded-xl font-medium transition-all flex items-center gap-2 ${
+            aria-pressed={gameMode === mode}
+            className={`px-4 sm:px-6 py-3 rounded-xl font-medium transition-all flex items-center gap-2 ${
               gameMode === mode
                 ? "bg-primary text-white shadow-lg scale-105"
                 : "bg-muted text-muted-foreground hover:bg-muted/80"
             }`}
           >
-            <span>{icon}</span>
             {label}
           </button>
         ))}
@@ -384,7 +388,7 @@ function TreeIdentificationContent({
       {/* Game Stats Bar */}
       {(gameMode === "quiz" || gameMode === "match") && (
         <div className="bg-card border border-border rounded-xl p-4 mb-6 flex items-center justify-between">
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {gameMode === "quiz" && (
               <>
                 <div>
@@ -392,7 +396,7 @@ function TreeIdentificationContent({
                     {t.round}
                   </span>
                   <span className="ml-2 text-xl font-bold text-foreground">
-                    {quizRound + 1}/10
+                    {quizRound + 1}/{ROUNDS}
                   </span>
                 </div>
                 <div>
@@ -404,7 +408,7 @@ function TreeIdentificationContent({
                   </span>
                 </div>
                 {quizStreak > 0 && (
-                  <div className="px-3 py-1 bg-orange-500/20 text-orange-600 rounded-full font-medium animate-bounce-in">
+                  <div className="px-3 py-1 whitespace-nowrap bg-orange-500/20 text-orange-700 dark:text-orange-400 rounded-full font-medium animate-bounce-in">
                     {t.streak} {quizStreak}
                   </div>
                 )}
@@ -425,7 +429,7 @@ function TreeIdentificationContent({
                     {t.pairs}
                   </span>
                   <span className="ml-2 text-xl font-bold text-green-600">
-                    {matchCards.filter((c) => c.matched).length / 2}/6
+                    {matchCards.filter((c) => c.matched).length / 2}/{PAIRS}
                   </span>
                 </div>
               </>
@@ -454,9 +458,8 @@ function TreeIdentificationContent({
               {features.map(({ key, label, icon }) => (
                 <button
                   key={key}
-                  onClick={() => {
-                    setSelectedFeature(key);
-                  }}
+                  onClick={() => setSelectedFeature(key)}
+                  aria-pressed={selectedFeature === key}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
                     selectedFeature === key
                       ? "bg-primary text-white"
@@ -558,31 +561,9 @@ function TreeIdentificationContent({
                   src={currentQuizTree.featuredImage}
                   alt={t.mysteryTreeAlt}
                   fill
+                  sizes="(max-width: 768px) 100vw, 672px"
                   className="object-cover"
                 />
-                {showFeedback && (
-                  <div
-                    className={`absolute inset-0 flex items-center justify-center ${
-                      showFeedback === "correct"
-                        ? "bg-green-500/80"
-                        : "bg-red-500/80"
-                    } animate-bounce-in`}
-                  >
-                    <div className="text-white text-center">
-                      <div className="text-6xl mb-2">
-                        {showFeedback === "correct" ? "✓" : "✗"}
-                      </div>
-                      <div className="text-2xl font-bold">
-                        {showFeedback === "correct" ? t.correct : t.wrong}
-                      </div>
-                      {showFeedback === "correct" && (
-                        <div className="mt-2 text-lg">
-                          {currentQuizTree.title}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
               </div>
             )}
 
@@ -614,6 +595,36 @@ function TreeIdentificationContent({
                 );
               })}
             </div>
+
+            <div role="status" className="max-w-2xl mx-auto">
+              {showFeedback && (
+                <div
+                  className={`mt-6 p-4 rounded-xl border ${
+                    showFeedback === "correct"
+                      ? "border-green-500 bg-green-500/10"
+                      : "border-red-500 bg-red-500/10"
+                  }`}
+                >
+                  <p className="font-bold">
+                    {showFeedback === "correct" ? `✓ ${t.correct}` : t.wrong}
+                  </p>
+                  <p>
+                    {t.thisIs} <strong>{currentQuizTree.title}</strong> (
+                    <em>{currentQuizTree.scientificName}</em>).
+                  </p>
+                </div>
+              )}
+            </div>
+            {showFeedback && (
+              <div className="max-w-2xl mx-auto mt-4">
+                <button
+                  onClick={nextRound}
+                  className="w-full py-3 bg-primary text-white rounded-xl font-medium hover:bg-primary/90 transition-colors"
+                >
+                  {quizRound < ROUNDS - 1 ? t.nextQuestion : t.seeResults}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -629,6 +640,9 @@ function TreeIdentificationContent({
                   handleCardClick(card.id);
                 }}
                 disabled={card.matched || card.flipped}
+                aria-label={
+                  card.matched || card.flipped ? undefined : t.hiddenCard
+                }
                 className={`aspect-square rounded-xl border-2 transition-all transform ${
                   card.matched
                     ? "border-green-500 bg-green-500/10 scale-95"
@@ -643,7 +657,9 @@ function TreeIdentificationContent({
                       <div className="relative w-full h-full rounded-lg overflow-hidden">
                         <Image
                           src={card.tree.featuredImage}
-                          alt={card.tree.title}
+                          alt={
+                            card.matched ? card.tree.title : t.mysteryTreeAlt
+                          }
                           fill
                           sizes="150px"
                           className="object-cover"
@@ -680,6 +696,9 @@ function TreeIdentificationContent({
           }}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lesson-tree-name"
             className="bg-card rounded-2xl p-6 max-w-lg w-full max-h-[80vh] overflow-y-auto animate-bounce-in"
             onClick={(e) => {
               e.stopPropagation();
@@ -695,7 +714,10 @@ function TreeIdentificationContent({
                 />
               </div>
             )}
-            <h3 className="text-2xl font-bold text-foreground mb-1">
+            <h3
+              id="lesson-tree-name"
+              className="text-2xl font-bold text-foreground mb-1"
+            >
               {selectedLearnTree.title}
             </h3>
             <p className="text-muted-foreground italic mb-3">
@@ -724,8 +746,8 @@ function TreeIdentificationContent({
                     <span className="text-muted-foreground">
                       {t.flowering}:
                     </span>
-                    <span className="font-medium capitalize">
-                      {selectedLearnTree.floweringSeason.join(", ")}
+                    <span className="font-medium">
+                      {monthNames(selectedLearnTree.floweringSeason)}
                     </span>
                   </div>
                 )}
@@ -734,21 +756,23 @@ function TreeIdentificationContent({
                   <div className="flex items-center gap-2">
                     <span className="text-lg">🍎</span>
                     <span className="text-muted-foreground">{t.fruiting}:</span>
-                    <span className="font-medium capitalize">
-                      {selectedLearnTree.fruitingSeason.join(", ")}
+                    <span className="font-medium">
+                      {monthNames(selectedLearnTree.fruitingSeason)}
                     </span>
                   </div>
                 )}
               {selectedLearnTree.tags && selectedLearnTree.tags.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-2">
-                  {selectedLearnTree.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-1 bg-muted rounded-full text-xs"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  {selectedLearnTree.tags
+                    .filter((tag) => getTagDefinition(tag as TreeTag))
+                    .map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-1 bg-muted rounded-full text-xs"
+                      >
+                        {getTagLabel(tag as TreeTag, locale)}
+                      </span>
+                    ))}
                 </div>
               )}
             </div>
@@ -761,21 +785,14 @@ function TreeIdentificationContent({
               <Link
                 href={`/trees/${selectedLearnTree.slug}`}
                 className="flex-1 py-2 bg-primary text-white rounded-lg text-center hover:bg-primary/90 transition-colors"
-                onClick={() => {
-                  setLearnedTrees(
-                    (prev) => new Set([...prev, selectedLearnTree.slug])
-                  );
-                  setTotalPoints((prev) => prev + 5);
-                }}
+                onClick={() => markLearned(selectedLearnTree.slug)}
               >
                 {t.viewDetails}
               </Link>
               <button
+                autoFocus
                 onClick={() => {
-                  setLearnedTrees(
-                    (prev) => new Set([...prev, selectedLearnTree.slug])
-                  );
-                  setTotalPoints((prev) => prev + 5);
+                  markLearned(selectedLearnTree.slug);
                   setSelectedLearnTree(null);
                 }}
                 className="px-4 py-2 bg-muted text-foreground rounded-lg hover:bg-muted/80 transition-colors"

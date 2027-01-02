@@ -9,6 +9,7 @@ import {
   useEducationProgress,
 } from "@/components/EducationProgress";
 import { ProgressBar } from "@/components/ProgressBar";
+import { useScrollToTopOnChange } from "@/hooks/useScrollToTopOnChange";
 import {
   triggerConfetti,
   injectEducationStyles,
@@ -42,6 +43,8 @@ function ConservationLessonContent({
   const { markLessonComplete } = useEducationProgress();
   const [state, dispatch] = useConservationReducer();
 
+  useScrollToTopOnChange(`${state.currentStep} ${state.showResults}`);
+
   useEffect(() => {
     injectEducationStyles();
   }, []);
@@ -62,8 +65,8 @@ function ConservationLessonContent({
 
   const handleActionSelect = (actionId: string) => {
     dispatch({ type: "TOGGLE_ACTION", payload: actionId });
-    // Trigger confetti when selecting 3rd action
     if (
+      !state.actionBonus &&
       !state.selectedActions.includes(actionId) &&
       state.selectedActions.length === 2
     ) {
@@ -96,12 +99,9 @@ function ConservationLessonContent({
     const correctQuizAnswers = Object.entries(state.quiz.feedback).filter(
       ([, correct]) => correct
     ).length;
-    const percentage =
-      state.quiz.feedback && Object.keys(state.quiz.feedback).length > 0
-        ? Math.round(
-            (correctQuizAnswers / Object.keys(state.quiz.feedback).length) * 100
-          )
-        : 100; // Give full credit if no quiz
+    const percentage = Math.round(
+      (correctQuizAnswers / quizQuestions.length) * 100
+    );
     markLessonComplete("conservation", percentage, state.totalPoints);
     dispatch({ type: "FINISH_LESSON" });
     if (state.totalPoints >= 100) triggerConfetti();
@@ -109,6 +109,8 @@ function ConservationLessonContent({
 
   const canProceed = () => {
     if (state.currentStep === 1) return state.selectedThreats.length >= 3;
+    if (state.currentStep === 2)
+      return Object.keys(state.quiz.feedback).length === quizQuestions.length;
     if (state.currentStep === 3) return state.selectedActions.length >= 3;
     if (state.currentStep === 4) return state.pledge.signed;
     return true;
@@ -223,12 +225,12 @@ function ConservationLessonContent({
           <div>
             <h1 className="text-3xl font-bold text-primary mb-2">{t.title}</h1>
             <p className="text-muted-foreground">{t.subtitle}</p>
-            <div className="flex items-center gap-4 mt-2 text-sm">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4 mt-2 text-sm">
               <span className="px-3 py-1 bg-primary/10 text-primary rounded-full">
                 {t.gradeLevel}
               </span>
               <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full">
-                ⏱️ 40 min
+                ⏱️ 90 min
               </span>
               {state.totalPoints > 0 && (
                 <span className="px-3 py-1 bg-yellow-500/20 text-yellow-700 dark:text-yellow-400 rounded-full font-medium">
@@ -251,6 +253,8 @@ function ConservationLessonContent({
                 dispatch({ type: "SET_STEP", payload: i })
               }
               disabled={i > state.currentStep}
+              aria-label={`${i + 1}. ${step.title}`}
+              aria-current={i === state.currentStep ? "step" : undefined}
               className={`relative flex flex-col items-center gap-1 transition-all ${i <= state.currentStep ? "cursor-pointer" : "cursor-not-allowed"}`}
             >
               <div
@@ -280,7 +284,7 @@ function ConservationLessonContent({
       </div>
 
       {/* Content */}
-      <div className="bg-card border border-border rounded-2xl p-8 mb-8 min-h-[400px]">
+      <div className="bg-card border border-border rounded-2xl p-4 sm:p-8 mb-8 min-h-[400px]">
         {/* Step 0: Why Conserve */}
         {state.currentStep === 0 && (
           <div className="animate-slide-up">
@@ -337,7 +341,8 @@ function ConservationLessonContent({
                       handleThreatSelect(threat.id);
                     }}
                     disabled={!isSelected && state.selectedThreats.length >= 3}
-                    className={`p-4 rounded-xl border-2 text-left transition-all ${
+                    aria-pressed={isSelected}
+                    className={`relative p-4 rounded-xl border-2 text-left transition-all ${
                       isSelected
                         ? "border-red-500 bg-red-500/10 scale-105"
                         : state.selectedThreats.length >= 3
@@ -436,6 +441,12 @@ function ConservationLessonContent({
               })}
             </div>
 
+            {Object.keys(state.quiz.feedback).length < quizQuestions.length && (
+              <p className="mt-4 text-sm text-muted-foreground">
+                {t.answerAll}
+              </p>
+            )}
+
             {/* Endangered Trees */}
             {endangeredTrees.length > 0 && (
               <div className="mt-6">
@@ -463,7 +474,11 @@ function ConservationLessonContent({
                         {tree.title}
                       </div>
                       <div className="text-xs text-red-600">
-                        {tree.conservationStatus}
+                        {
+                          statusInfo.find(
+                            ({ key }) => key === tree.conservationStatus
+                          )?.label
+                        }
                       </div>
                     </div>
                   ))}
@@ -505,6 +520,7 @@ function ConservationLessonContent({
                       handleActionSelect(action.id);
                     }}
                     disabled={!isSelected && state.selectedActions.length >= 3}
+                    aria-pressed={isSelected}
                     className={`relative p-4 rounded-xl border-2 text-center transition-all ${
                       isSelected
                         ? "border-green-500 bg-green-500/10 scale-105"
@@ -554,6 +570,8 @@ function ConservationLessonContent({
                         })
                       }
                       placeholder={t.yourName}
+                      aria-label={t.yourName}
+                      maxLength={60}
                       className="w-full px-4 py-3 rounded-xl border border-border bg-background text-center text-lg font-medium focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                     <button
@@ -591,7 +609,6 @@ function ConservationLessonContent({
                           key={tree.slug}
                           onClick={() => {
                             dispatch({ type: "ADOPT_TREE", payload: tree });
-                            dispatch({ type: "ADD_POINTS", payload: 25 });
                           }}
                           className="p-2 rounded-lg border border-border hover:border-primary/50 hover:bg-muted/50 transition-all"
                         >

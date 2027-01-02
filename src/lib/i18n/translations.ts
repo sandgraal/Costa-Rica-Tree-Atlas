@@ -474,7 +474,7 @@ function getMonthFromDictionary(
 }
 
 /** Undefined for the many tags in the MDX files that TreeTag does not list. */
-function getTagDefinition(tag: TreeTag): TagDefinition | undefined {
+export function getTagDefinition(tag: TreeTag): TagDefinition | undefined {
   switch (tag) {
     case "native":
       return TAG_DEFINITIONS.native;

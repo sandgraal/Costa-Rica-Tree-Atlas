@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { allTrees } from "contentlayer/generated";
+import { getPurposesBySlug } from "@/lib/trees/traits";
 import EcosystemServicesClient from "./EcosystemServicesClient";
 import { getEcosystemServicesLessonData } from "./ecosystem-services-data";
 
@@ -30,6 +31,7 @@ export default async function EcosystemServicesPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const purposes = getPurposesBySlug(allTrees);
   const trees = allTrees
     .filter((tree) => tree.locale === locale)
     .map((tree) => ({
@@ -41,6 +43,7 @@ export default async function EcosystemServicesPage({ params }: PageProps) {
       featuredImage: tree.featuredImage,
       uses: tree.uses || [],
       tags: tree.tags || [],
+      purposes: purposes.get(tree.slug) ?? [],
     }));
 
   // Build locale-specific lesson data on the server so it ships as RSC

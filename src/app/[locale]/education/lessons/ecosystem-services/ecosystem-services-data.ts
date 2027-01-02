@@ -63,7 +63,9 @@ export interface EcosystemServicesLabels {
   lessonComplete: string;
   tryAgain: string;
   backToEducation: string;
-  dragHere: string;
+  notIn: string;
+  answerAll: string;
+  sources: string;
   matched: string;
   discoveredServices: string;
   printPoster: string;
@@ -135,7 +137,12 @@ export function getEcosystemServicesLessonData(
     ),
     tryAgain: t("🔄 Try Again", "🔄 Intentar de nuevo"),
     backToEducation: t("← Back to Education", "← Volver a Educación"),
-    dragHere: t("Drag here", "Arrastra aquí"),
+    notIn: t("it does not belong in", "no va en"),
+    answerAll: t(
+      "Answer all the questions to continue.",
+      "Responde todas las preguntas para continuar."
+    ),
+    sources: t("Sources", "Fuentes"),
     matched: t("matched", "pareados"),
     discoveredServices: t("Services Discovered", "Servicios Descubiertos"),
     printPoster: t("🖨️ Print Poster", "🖨️ Imprimir Póster"),
@@ -144,34 +151,34 @@ export function getEcosystemServicesLessonData(
       "Your Ecosystem Services Poster",
       "Tu Póster de Servicios Ecosistémicos"
     ),
-    gradeLevel: t("Grades 5-8", "Grados 5-8"),
+    gradeLevel: t("Grades 7-12", "Grados 7-12"),
     introText: t(
       "Ecosystem services are all the benefits that humans get from nature. Trees and forests are experts at providing these essential services for life.",
       "Los servicios ecosistémicos son todos los beneficios que los humanos obtenemos de la naturaleza. Los árboles y bosques son expertos en brindarnos estos servicios esenciales para la vida."
     ),
     fact1: t(
-      "A large tree produces oxygen for 4 people",
-      "Un árbol grande produce oxígeno para 4 personas"
+      "With sunlight, leaves turn water and CO2 into sugar and oxygen",
+      "Con la luz del sol, las hojas convierten agua y CO2 en azúcar y oxígeno"
     ),
     fact2: t(
-      "Forests filter 75% of fresh water",
-      "Los bosques filtran el 75% del agua dulce"
+      "About 75% of the fresh water people can use comes from river basins with forest and from wetlands",
+      "Cerca del 75% del agua dulce que podemos usar viene de cuencas con bosque y de humedales"
     ),
     fact3: t(
-      "One tree can cool like 10 air conditioners",
-      "Un árbol puede enfriar como 10 aires acondicionados"
+      "Urban forests are on average 1.6 °C cooler than parts of the city without green",
+      "Los bosques urbanos son en promedio 1,6 °C más frescos que las zonas de la ciudad sin verde"
     ),
     fact4: t(
-      "80% of our food depends on pollinators",
-      "80% de nuestros alimentos depende de polinizadores"
+      "About 35% of the world's food comes from crops that animals such as bees help to pollinate",
+      "Cerca del 35% de los alimentos del mundo viene de cultivos que animales como las abejas ayudan a polinizar"
     ),
     clickToDiscover: t(
       "Click each category to discover it:",
       "Haz clic en cada categoría para descubrirla:"
     ),
     dragInstruction: t(
-      "Drag each service to its correct category:",
-      "Arrastra cada servicio a su categoría correcta:"
+      "Tap a service, then tap the category it belongs to:",
+      "Toca un servicio y luego toca la categoría a la que pertenece:"
     ),
     posterInstruction: t(
       "Select at least 3 elements for your ecosystem services poster:",
@@ -354,11 +361,11 @@ export function getEcosystemServicesLessonData(
 
   const treeUseCategories: TreeUseCategory[] = [
     { id: "all", label: t("All", "Todos"), icon: "🌳" },
-    { id: "food", label: t("Food", "Alimento"), icon: "🍎" },
-    { id: "medicine", label: t("Medicine", "Medicina"), icon: "💊" },
+    { id: "fruit", label: t("Food", "Alimento"), icon: "🍎" },
+    { id: "medicinal", label: t("Medicine", "Medicina"), icon: "💊" },
     {
-      id: "construction",
-      label: t("Construction", "Construcción"),
+      id: "timber",
+      label: t("Timber", "Madera"),
       icon: "🏗️",
     },
     { id: "shade", label: t("Shade", "Sombra"), icon: "☀️" },

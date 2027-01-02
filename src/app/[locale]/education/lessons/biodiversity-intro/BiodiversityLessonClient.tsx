@@ -8,6 +8,7 @@ import {
   useEducationProgress,
 } from "@/components/EducationProgress";
 import { ProgressBar } from "@/components/ProgressBar";
+import { useScrollToTopOnChange } from "@/hooks/useScrollToTopOnChange";
 import {
   triggerConfetti,
   injectEducationStyles,
@@ -58,6 +59,10 @@ function BiodiversityLessonContent({
     new Set()
   );
   const [quizFeedback, setQuizFeedback] = useState<Record<number, boolean>>({});
+  const [quizPoints, setQuizPoints] = useState<Record<number, number>>({});
+  const [collectionBonus, setCollectionBonus] = useState(false);
+
+  useScrollToTopOnChange(`${currentStep} ${showResults}`);
 
   useEffect(() => {
     injectEducationStyles();
@@ -115,7 +120,8 @@ function BiodiversityLessonContent({
       setSelectedTrees((prev) => prev.filter((s) => s !== tree.slug));
     } else if (selectedTrees.length < 5) {
       setSelectedTrees((prev) => [...prev, tree.slug]);
-      if (selectedTrees.length === 4) {
+      if (selectedTrees.length === 4 && !collectionBonus) {
+        setCollectionBonus(true);
         setTotalPoints((prev) => prev + 25);
         triggerConfetti();
       }
@@ -134,7 +140,9 @@ function BiodiversityLessonContent({
     const isCorrect = answerIndex === question.correct;
     setQuizFeedback((prev) => ({ ...prev, [questionIndex]: isCorrect }));
     if (isCorrect) {
-      setTotalPoints((prev) => prev + question.points * (streakCount + 1));
+      const earned = question.points * (streakCount + 1);
+      setQuizPoints((prev) => ({ ...prev, [questionIndex]: earned }));
+      setTotalPoints((prev) => prev + earned);
       setStreakCount((prev) => prev + 1);
     } else {
       setStreakCount(0);
@@ -162,6 +170,9 @@ function BiodiversityLessonContent({
     setSelectedTrees([]);
     setQuizAnswers({});
     setQuizFeedback({});
+    setQuizPoints({});
+    setCollectionBonus(false);
+    setCompletedObjectives(new Set());
     setShowResults(false);
     setStreakCount(0);
     setTotalPoints(0);
@@ -321,7 +332,7 @@ function BiodiversityLessonContent({
           <div>
             <h1 className="text-3xl font-bold text-primary mb-2">{t.title}</h1>
             <p className="text-muted-foreground">{t.subtitle}</p>
-            <div className="flex items-center gap-4 mt-2 text-sm">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4 mt-2 text-sm">
               <span className="px-3 py-1 bg-primary/10 text-primary rounded-full">
                 {t.gradeLevel}
               </span>
@@ -346,6 +357,8 @@ function BiodiversityLessonContent({
               key={i}
               onClick={() => i <= currentStep && setCurrentStep(i)}
               disabled={i > currentStep}
+              aria-label={`${i + 1}. ${step.title}`}
+              aria-current={i === currentStep ? "step" : undefined}
               className={`relative flex flex-col items-center gap-1 transition-all ${
                 i <= currentStep ? "cursor-pointer" : "cursor-not-allowed"
               }`}
@@ -381,7 +394,7 @@ function BiodiversityLessonContent({
       </div>
 
       {/* Content Area */}
-      <div className="bg-card border border-border rounded-2xl p-8 mb-8 min-h-[400px]">
+      <div className="bg-card border border-border rounded-2xl p-4 sm:p-8 mb-8 min-h-[400px]">
         {/* Step 1: What is Biodiversity */}
         {currentStep === 0 && (
           <div className="animate-slide-up">
@@ -451,15 +464,19 @@ function BiodiversityLessonContent({
                     {funFacts.map((_, i) => (
                       <button
                         key={i}
-                        onClick={() => {
-                          setCurrentFact(i);
-                        }}
-                        className={`w-2 h-2 rounded-full transition-colors ${
-                          i === currentFact
-                            ? "bg-yellow-500"
-                            : "bg-yellow-500/30"
-                        }`}
-                      />
+                        onClick={() => setCurrentFact(i)}
+                        aria-label={`${t.didYouKnow} ${i + 1}/${funFacts.length}`}
+                        aria-current={i === currentFact}
+                        className="p-2 -m-1"
+                      >
+                        <span
+                          className={`block w-2 h-2 rounded-full transition-colors ${
+                            i === currentFact
+                              ? "bg-yellow-500"
+                              : "bg-yellow-500/30"
+                          }`}
+                        />
+                      </button>
                     ))}
                   </div>
                 </div>
@@ -667,9 +684,7 @@ function BiodiversityLessonContent({
                   >
                     <div className="flex items-start justify-between mb-3">
                       <p className="font-medium text-lg">
-                        <span className="text-primary mr-2">
-                          Q{qIndex + 1}.
-                        </span>
+                        <span className="text-primary mr-2">{qIndex + 1}.</span>
                         {q.question}
                       </p>
                       <span className="px-2 py-1 bg-primary/10 text-primary rounded-full text-xs whitespace-nowrap">
@@ -758,7 +773,7 @@ function BiodiversityLessonContent({
                         }`}
                       >
                         {isCorrect
-                          ? `${t.correctFeedback} +${q.points * (streakCount > 0 ? streakCount : 1)} ${t.points}`
+                          ? `${t.correctFeedback} +${quizPoints[qIndex]} ${t.points}`
                           : t.incorrectFeedback}
                       </div>
                     )}
