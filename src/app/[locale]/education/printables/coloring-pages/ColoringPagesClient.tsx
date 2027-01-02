@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { foldForSearch } from "@/lib/search-text";
 
 interface Tree {
   title: string;
@@ -19,7 +20,13 @@ interface ColoringPagesClientProps {
 export function ColoringPagesClient({ trees }: ColoringPagesClientProps) {
   const t = useTranslations("coloringPages");
   const [selectedTrees, setSelectedTrees] = useState<Set<string>>(new Set());
-  const printRef = useRef<HTMLDivElement>(null);
+  const [search, setSearch] = useState("");
+  const query = foldForSearch(search);
+  const shownTrees = trees.filter(
+    ({ title, scientificName }) =>
+      foldForSearch(title).includes(query) ||
+      foldForSearch(scientificName).includes(query)
+  );
 
   const toggleTree = (slug: string) => {
     setSelectedTrees((prev) => {
@@ -45,10 +52,7 @@ export function ColoringPagesClient({ trees }: ColoringPagesClientProps) {
     window.print();
   };
 
-  const treesToPrint =
-    selectedTrees.size > 0
-      ? trees.filter((tree) => selectedTrees.has(tree.slug))
-      : trees;
+  const treesToPrint = trees.filter((tree) => selectedTrees.has(tree.slug));
 
   return (
     <>
@@ -77,23 +81,34 @@ export function ColoringPagesClient({ trees }: ColoringPagesClientProps) {
               </div>
               <button
                 onClick={handlePrint}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+                disabled={selectedTrees.size === 0}
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {t("printButton")}{" "}
                 {selectedTrees.size > 0 ? `(${selectedTrees.size})` : ""}
               </button>
             </div>
-            <p className="text-sm text-muted-foreground mt-3">{t("tip")}</p>
+            <p className="text-sm text-muted-foreground mt-3">
+              {t("chooseFirst")} {t("tip")}
+            </p>
           </div>
+
+          <input
+            type="search"
+            aria-label={t("search")}
+            placeholder={t("search")}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full mb-6 px-4 py-2 rounded-lg border border-border bg-background"
+          />
 
           {/* Tree selection grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-            {trees.map((tree) => (
+            {shownTrees.map((tree) => (
               <button
                 key={tree.slug}
-                onClick={() => {
-                  toggleTree(tree.slug);
-                }}
+                onClick={() => toggleTree(tree.slug)}
+                aria-pressed={selectedTrees.has(tree.slug)}
                 className={`relative rounded-xl border-2 p-3 transition-all text-left ${
                   selectedTrees.has(tree.slug)
                     ? "border-primary bg-primary/5 ring-2 ring-primary/20"
@@ -109,7 +124,7 @@ export function ColoringPagesClient({ trees }: ColoringPagesClientProps) {
                   {tree.featuredImage ? (
                     <Image
                       src={tree.featuredImage}
-                      alt={tree.title}
+                      alt=""
                       fill
                       className="object-cover grayscale hover:grayscale-0 transition-all"
                       sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 16vw"
@@ -131,7 +146,7 @@ export function ColoringPagesClient({ trees }: ColoringPagesClientProps) {
       </div>
 
       {/* Printable content */}
-      <div ref={printRef} className="print-coloring hidden print:block">
+      <div className="print-coloring hidden print:block">
         {treesToPrint.map((tree, index) => (
           <div
             key={tree.slug}

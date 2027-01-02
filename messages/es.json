@@ -661,19 +661,76 @@
     "metaDescription": "Guía dicotómica para identificar árboles de Costa Rica por características observables.",
     "title": "Clave de Identificación",
     "subtitle": "Atlas de Árboles de Costa Rica",
-    "intro": "Usa esta clave dicotómica simplificada para identificar árboles. Comienza en el paso 1 y sigue las opciones hasta llegar a un grupo de especies.",
+    "intro": "Empieza en el paso 1 y sigue las opciones hasta llegar a un grupo de árboles. Luego compara con las fotos de cada página.",
     "printButton": "🖨️ Imprimir",
     "backLink": "← Volver",
     "step": "Paso",
     "goTo": "Ir a",
     "species": "especies",
-    "examples": "Ejemplos",
+    "examples": "Grupos de árboles",
     "tips": "Consejos de Campo",
     "tip1": "Observa la forma general del árbol primero",
-    "tip2": "Examina las hojas - simples o compuestas, alternas u opuestas",
+    "tip2": "Busca la yema donde la hoja se une a la rama: ahí termina la hoja. Lo que no tiene yema es un folíolo",
     "tip3": "Busca flores, frutos o semillas si están disponibles",
-    "tip4": "Nota la corteza - textura, color, y si tiene látex",
-    "tip5": "Considera la ubicación y el hábitat"
+    "tip4": "Observa la corteza sin cortarla: textura, color, espinas y savia que ya esté goteando",
+    "tip5": "Considera la ubicación y el hábitat",
+    "safetyTitle": "Antes de empezar",
+    "safetyText": "No cortes el árbol ni pruebes sus partes. No toques la savia blanca: la del Manzanillo, el Javillo y el Yos puede quemar la piel y dañar los ojos. No te refugies de la lluvia debajo de un árbol que no conoces en la playa. Esta clave da una pista, no una identificación segura: nunca comas un fruto por lo que dice aquí.",
+    "poisonous": "tiene partes venenosas.",
+    "basis": "El tipo de hoja viene de la página de cada árbol o, si no lo dice, de su género. Una persona botánica todavía no ha revisado esta clave.",
+    "whiteSapWarning": "No toques la savia ni pruebes los frutos. En este grupo hay árboles muy venenosos junto a árboles frutales.",
+    "unsorted": "Todavía sin grupo",
+    "steps": {
+      "1": {
+        "question": "¿Qué forma tiene la planta?",
+        "palm": "Palma: un tronco sin ramas y una corona de hojas grandes",
+        "conifer": "Conífera o pariente: hojas en aguja o escama, o angostas y duras, y sin flores vistosas",
+        "mangrove": "Crece en el agua salada o el barro del manglar",
+        "other": "Cactus, bambú, caña, o tallo con hojas largas en forma de espada o cinta",
+        "broadleaf": "Otro árbol o arbusto, de hoja ancha"
+      },
+      "2": {
+        "question": "¿Cada hoja es una sola lámina o está dividida?",
+        "leaflets": "Está dividida en folíolos separados (hoja compuesta)",
+        "blade": "Es una sola lámina, aunque tenga lóbulos (hoja simple)"
+      },
+      "3": {
+        "question": "¿Cómo están los folíolos?",
+        "fan": "Cinco o más, abiertos como los dedos de una mano (a veces 3 o 4)",
+        "three": "Solo tres",
+        "twice": "Muchos y pequeños, en ramitas a los lados del eje (dividida dos veces)",
+        "feather": "A los lados de un solo eje, como una pluma (a veces solo un par)"
+      },
+      "4": {
+        "question": "¿Tiene vainas, como las de los frijoles?",
+        "pod": "Sí, o las flores parecen de frijol",
+        "noPod": "No, tiene otro tipo de fruto. Si no hay frutos, mira los dos grupos"
+      },
+      "5": {
+        "question": "¿Cuál de estas señales ves primero?",
+        "whiteSap": "Sale savia blanca de una rama u hoja ya rota (no la cortes ni la toques)",
+        "lobed": "Hojas muy grandes con lóbulos, como una mano o un paraguas",
+        "smell": "Una hoja caída y seca huele fuerte, a especia, aguacate o eucalipto",
+        "pairs": "Las hojas salen en pares o en anillos, una frente a otra",
+        "single": "Nada de lo anterior: las hojas salen de una en una"
+      }
+    },
+    "groups": {
+      "palms": "Palmas",
+      "conifers": "Coníferas y parientes",
+      "mangroves": "Árboles del manglar",
+      "otherForms": "Cactus, bambú, cañas y hojas de espada",
+      "fan": "Folíolos como dedos",
+      "three": "Tres folíolos",
+      "twice": "Hoja dividida dos veces",
+      "bean": "Hoja en pluma, con vainas",
+      "feather": "Hoja en pluma, sin vainas",
+      "whiteSap": "Hoja simple con savia blanca",
+      "lobed": "Hojas grandes con lóbulos",
+      "smell": "Hojas con olor fuerte",
+      "pairs": "Hojas simples en pares o anillos",
+      "single": "Hojas simples de una en una"
+    }
   },
   "education": {
     "metaTitle": "Recursos Educativos - Atlas de Árboles de Costa Rica",
@@ -2228,7 +2285,7 @@
     "species": "especies",
     "families": "familias",
     "representativeSpecies": "Especies representativas",
-    "andMore": "y más..."
+    "andMore": "más"
   },
   "useCases": {
     "metaTitle": "Casos de Uso",
@@ -2327,7 +2384,9 @@
     "deselectAll": "Deseleccionar Todo",
     "selected": "seleccionadas",
     "tip": "💡 Consejo: Usa colores realistas o tu imaginación. ¡Ambos están bien!",
-    "writePrompt": "Escribe algo sobre este árbol:"
+    "writePrompt": "Escribe algo sobre este árbol:",
+    "chooseFirst": "Elige los árboles que quieres imprimir. Sale una hoja por árbol.",
+    "search": "Buscar árboles..."
   },
   "biodiversityIntro": {
     "metaTitle": "Introducción a la Biodiversidad - Atlas de Árboles de Costa Rica",
@@ -2352,7 +2411,7 @@
     "identificationKey": "Clave de Identificación",
     "identificationKeyDesc": "Guía paso a paso para identificar árboles por sus características.",
     "coloringPages": "Páginas para Colorear",
-    "coloringPagesDesc": "Páginas para colorear de árboles nativos. Perfectas para actividades creativas.",
+    "coloringPagesDesc": "Páginas para colorear de árboles del atlas. Perfectas para actividades creativas.",
     "viewPrint": "Ver e Imprimir",
     "species": "especies",
     "families": "familias",

@@ -29,11 +29,17 @@ export default async function ColoringPagesPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("coloringPages");
 
-  // Get trees with featured images for coloring pages
   const trees = allTrees
     .filter((tr) => tr.locale === locale && tr.featuredImage)
     .sort((a, b) => a.title.localeCompare(b.title, locale))
-    .slice(0, 24); // Limit to 24 trees for coloring pages
+    // Only these fields: a whole tree carries its page text to the browser.
+    .map(({ title, scientificName, family, slug, featuredImage }) => ({
+      title,
+      scientificName,
+      family,
+      slug,
+      featuredImage,
+    }));
 
   return (
     <>
