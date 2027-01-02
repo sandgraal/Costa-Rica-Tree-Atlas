@@ -86,35 +86,6 @@ export const huntSessionSchema = z.object({
 
 export type HuntSession = z.infer<typeof huntSessionSchema>;
 
-// Classroom Schema
-export const studentSchema = z.object({
-  id: z.string(),
-  name: z.string(),
-  points: z.number(),
-  lessonsCompleted: z.number(),
-  badges: z.array(z.string()),
-  lastActive: z.string(),
-});
-
-export const classroomSchema = z.object({
-  id: z.string(),
-  code: z.string(),
-  name: z.string(),
-  teacherName: z.string(),
-  students: z.array(studentSchema),
-  createdAt: z.string(),
-});
-
-export type Classroom = z.infer<typeof classroomSchema>;
-
-// Student Info Schema (for ClassroomClient)
-export const studentInfoSchema = z.object({
-  name: z.string(),
-  classroomCode: z.string(),
-});
-
-export type StudentInfo = z.infer<typeof studentInfoSchema>;
-
 // Education Progress Schema
 export const lessonProgressSchema = z.object({
   lessonId: z.string(),

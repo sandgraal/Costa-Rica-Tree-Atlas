@@ -28,6 +28,8 @@ const RAW_SQL_MODELS = [
   "TreeRating",
   "ContributorProfile",
   "SearchQuery",
+  "Classroom",
+  "ClassroomStudent",
 ];
 
 function modelBlock(name: string): string {

@@ -12,6 +12,7 @@ import {
 import { createStorage, educationProgressSchema } from "@/lib/storage";
 import { selectLocalizedValue } from "@/lib/i18n";
 import { useTranslations } from "next-intl";
+import { sendClassroomProgress } from "@/lib/classroom/client";
 
 interface LessonProgress {
   lessonId: string;
@@ -238,6 +239,25 @@ export function EducationProgressProvider({
       return { ...badge, earned };
     });
   };
+
+  // A student in a virtual classroom shares progress from every lesson page, so
+  // the teacher sees it without the student going back to the classroom.
+  const lessonKey = Object.values(progress)
+    .filter((p) => p.completed)
+    .map((p) => p.lessonId)
+    .join(" ");
+  const badgeKey = getBadges()
+    .filter((b) => b.earned)
+    .map((b) => b.id)
+    .join(" ");
+  useEffect(() => {
+    if (!isLoaded) return;
+    void sendClassroomProgress({
+      lessons: lessonKey.split(" "),
+      badges: badgeKey.split(" "),
+      points: totalPoints,
+    });
+  }, [isLoaded, lessonKey, badgeKey, totalPoints]);
 
   return (
     <EducationProgressContext.Provider
