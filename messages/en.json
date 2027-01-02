@@ -2541,6 +2541,7 @@
     "generateCertificate": "Generate Certificate",
     "downloadCertificate": "Download Certificate",
     "printCertificate": "Print Certificate",
+    "downloadError": "The image could not be created. Use “Print Certificate” and save it as a PDF.",
     "newCertificate": "New Certificate",
     "programName": "Costa Rica Tree Atlas",
     "certificateTitle": "Certificate of Achievement",

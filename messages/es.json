@@ -2541,6 +2541,7 @@
     "generateCertificate": "Generar Certificado",
     "downloadCertificate": "Descargar Certificado",
     "printCertificate": "Imprimir Certificado",
+    "downloadError": "No se pudo crear la imagen. Usa «Imprimir Certificado» y guárdalo como PDF.",
     "newCertificate": "Nuevo Certificado",
     "programName": "Atlas de Árboles de Costa Rica",
     "certificateTitle": "Certificado de Logro",
