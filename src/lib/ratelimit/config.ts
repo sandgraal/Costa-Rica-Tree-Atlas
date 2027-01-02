@@ -49,6 +49,23 @@ export const RATE_LIMITS = {
     description: "Search analytics recording",
   },
   /**
+   * Virtual classroom reads, joins and progress updates
+   * High on purpose: a whole school usually shares one IP address
+   */
+  classroom: {
+    requests: 600,
+    window: "1 m",
+    description: "Virtual classroom reads and progress updates",
+  },
+  /**
+   * New virtual classrooms
+   */
+  classroomCreate: {
+    requests: 20,
+    window: "1 h",
+    description: "New virtual classrooms",
+  },
+  /**
    * Default rate limit for general API endpoints
    * Applied to endpoints without specific rate limits
    */

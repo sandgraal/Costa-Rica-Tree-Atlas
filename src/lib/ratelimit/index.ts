@@ -269,6 +269,10 @@ function getRateLimitConfig(type: ApiRateLimitType) {
       return RATE_LIMITS.search;
     case "admin":
       return RATE_LIMITS.admin;
+    case "classroom":
+      return RATE_LIMITS.classroom;
+    case "classroomCreate":
+      return RATE_LIMITS.classroomCreate;
     case "default":
     default:
       return RATE_LIMITS.default;
@@ -327,7 +331,9 @@ export async function rateLimit(
     return { headers: {} }; // Allow request with no headers
   }
 
-  const identifier = getTrustedClientIP(request);
+  // Count each type on its own. With one shared counter per IP, a class using
+  // the classroom pages would also use up the 10 identifications an hour.
+  const identifier = `${type}:${getTrustedClientIP(request)}`;
   const config = getRateLimitConfig(type);
   const windowSeconds = parseWindow(config.window);
 
