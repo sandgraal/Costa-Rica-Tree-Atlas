@@ -209,9 +209,6 @@ function EducationContent({ treeCount }: { treeCount: number }) {
             {t("intro.description")}
           </p>
           <div className="flex flex-wrap gap-3">
-            <span className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">
-              <span>🎯</span> {t("intro.alignedCurriculum")}
-            </span>
             <span className="inline-flex items-center gap-2 px-3 py-1 bg-secondary/10 text-secondary rounded-full text-sm">
               <span>🌐</span> {t("intro.bilingualMaterials")}
             </span>

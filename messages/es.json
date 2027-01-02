@@ -692,7 +692,6 @@
     "intro": {
       "title": "Para Maestros y Educadores",
       "description": "Estos recursos educativos están diseñados para ayudar a los maestros a integrar la rica biodiversidad de Costa Rica en su currículo. Todos los materiales son gratuitos para usar y adaptar con fines educativos, disponibles en inglés y español.",
-      "alignedCurriculum": "Alineado al Currículo",
       "bilingualMaterials": "Materiales Bilingües",
       "digitalReady": "Listo para Digital"
     },
@@ -808,7 +807,7 @@
       },
       "teacher": {
         "title": "Portal del Profesor",
-        "description": "Accede a planes de lección, claves de respuesta, guías de alineación curricular y actividades de extensión."
+        "description": "Accede a planes de lección, claves de respuesta y actividades de extensión."
       },
       "progress": {
         "title": "Mi Progreso",
@@ -2145,13 +2144,12 @@
     "quickStart": "Guía de Inicio Rápido",
     "quickStartDesc": "Comienza a usar el atlas en tu aula en 5 minutos",
     "lessonPlans": "Planes de Lección",
-    "lessonPlansDesc": "4 lecciones completas alineadas con estándares educativos",
+    "lessonPlansDesc": "4 lecciones completas con quizzes y actividades",
     "printables": "Materiales Imprimibles",
     "printablesDesc": "Tarjetas, listas de verificación y hojas de actividades",
     "classroom": "Gestión de Aula",
     "classroomDesc": "Crea un aula virtual y monitorea el progreso",
-    "curriculum": "Alineación Curricular",
-    "curriculumDesc": "Cómo el atlas se alinea con los estándares educativos",
+    "curriculum": "Temas de las Lecciones",
     "fieldTrips": "Excursiones de Campo",
     "fieldTripsDesc": "Herramientas y guías para excursiones de naturaleza",
     "assessments": "Evaluaciones",
@@ -2162,8 +2160,6 @@
     "species": "Especies",
     "families": "Familias",
     "lessons": "Lecciones",
-    "standards": "Estándares",
-    "meaCR": "MEP Costa Rica",
     "ngss": "NGSS (USA)",
     "ngssDescription": "Estándares de Ciencias de Próxima Generación",
     "stepByStep": "Paso a Paso",
@@ -2187,7 +2183,6 @@
     "certificatesDesc": "Genera certificados de logros para estudiantes",
     "lessonColumn": "Lección",
     "actionColumn": "Acción",
-    "mepDescription": "Ministerio de Educación Pública",
     "naturalSciences": "Ciencias Naturales: Biodiversidad",
     "socialStudies": "Estudios Sociales: Geografía",
     "environmentalEd": "Educación Ambiental",
@@ -2213,7 +2208,10 @@
     "plantingDesc": "Germinar y cuidar una plántula de árbol nativo",
     "technologyTitle": "Tecnología",
     "technologyDesc": "Crear una presentación digital sobre un árbol favorito",
-    "ecosystemQuiz": "Quiz de Servicios Ecosistémicos"
+    "ecosystemQuiz": "Quiz de Servicios Ecosistémicos",
+    "curriculumNote": "Todavía no hemos comparado las lecciones con los programas de estudio del MEP. Revise el programa de su grado antes de usarlas. Los códigos NGSS son estándares de Estados Unidos con temas parecidos; tampoco es una alineación oficial.",
+    "topicsCR": "Materias relacionadas",
+    "relatedNgss": "NGSS relacionado"
   },
   "conservationLesson": {
     "metaTitle": "Conservación y Amenazas - Lección Educativa",
@@ -2598,9 +2596,9 @@
   },
   "lessonsHub": {
     "metaTitle": "Planes de Lección - Atlas de Árboles de Costa Rica",
-    "metaDescription": "Planes de lección interactivos para enseñar sobre los árboles de Costa Rica. Alineados con estándares educativos para grados K-12.",
+    "metaDescription": "Planes de lección interactivos para enseñar sobre los árboles de Costa Rica, para escuela y colegio.",
     "title": "Planes de Lección",
-    "subtitle": "Lecciones interactivas alineadas con estándares educativos",
+    "subtitle": "Lecciones interactivas sobre los árboles de Costa Rica",
     "backToEducation": "← Volver a Educación",
     "lessonsStat": "Lecciones",
     "species": "Especies",
