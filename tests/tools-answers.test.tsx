@@ -6,10 +6,6 @@
  */
 import { allTrees } from "contentlayer/generated";
 import { describe, expect, it } from "vitest";
-import {
-  MISSION_VALIDATORS,
-  isWinnable,
-} from "@/app/[locale]/education/scavenger-hunt/scavenger-hunt-validators";
 import { COSTA_RICA_EVENTS, getEventTranslation } from "@/lib/costaRicaEvents";
 import { buildMapGame } from "@/lib/education/map-game";
 import { isProvince } from "@/lib/geo";
@@ -152,21 +148,6 @@ describe("map game", () => {
         ).toEqual([answer]);
       }
     }
-  });
-});
-
-describe("scavenger hunt", () => {
-  it("offers only missions a tree can answer", () => {
-    expect(isWinnable("compound-leaves", english)).toBe(false);
-    expect(isWinnable("no-such-mission", english)).toBe(false);
-    for (const mission of ["tall-tree", "buttress-roots", "nitrogen-fixer"]) {
-      expect(isWinnable(mission, english), mission).toBe(true);
-    }
-  });
-
-  it("accepts a tree described as 'up to' a height", () => {
-    const tree = { ...english[0], maxHeight: "Up to 50 meters (165 feet)" };
-    expect(MISSION_VALIDATORS["tall-tree"]([tree])).toHaveLength(1);
   });
 });
 

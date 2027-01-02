@@ -50,9 +50,12 @@ export default function WizardClient({ trees }: WizardClientProps) {
   const handleMultiSelect = (key: keyof WizardAnswers, value: string) => {
     setAnswers((prev) => {
       const current = (prev[key] as string[]) || [];
+      // "No concerns" and a concern cannot both be chosen.
       const newValue = current.includes(value)
         ? current.filter((v) => v !== value)
-        : [...current, value];
+        : value === "none"
+          ? [value]
+          : [...current.filter((v) => v !== "none"), value];
       return { ...prev, [key]: newValue.length > 0 ? newValue : undefined };
     });
   };
@@ -96,6 +99,7 @@ export default function WizardClient({ trees }: WizardClientProps) {
               handleAnswer("space", option.id);
               setStep(1);
             }}
+            aria-pressed={answers.space === option.id}
             className={`p-6 rounded-xl border-2 transition-all text-left ${
               answers.space === option.id
                 ? "border-primary bg-primary/10"
@@ -142,6 +146,7 @@ export default function WizardClient({ trees }: WizardClientProps) {
               handleAnswer("sunlight", option.id);
               setStep(2);
             }}
+            aria-pressed={answers.sunlight === option.id}
             className={`p-6 rounded-xl border-2 transition-all text-left ${
               answers.sunlight === option.id
                 ? "border-primary bg-primary/10"
@@ -177,6 +182,7 @@ export default function WizardClient({ trees }: WizardClientProps) {
             onClick={() => {
               handleMultiSelect("purpose", option.id);
             }}
+            aria-pressed={(answers.purpose || []).includes(option.id)}
             className={`p-4 rounded-lg border-2 transition-all text-center ${
               (answers.purpose || []).includes(option.id)
                 ? "border-primary bg-primary/10"
@@ -217,6 +223,7 @@ export default function WizardClient({ trees }: WizardClientProps) {
             onClick={() => {
               handleMultiSelect("safety", option.id);
             }}
+            aria-pressed={(answers.safety || []).includes(option.id)}
             className={`p-4 rounded-lg border-2 transition-all text-left ${
               (answers.safety || []).includes(option.id)
                 ? "border-primary bg-primary/10"
@@ -270,6 +277,7 @@ export default function WizardClient({ trees }: WizardClientProps) {
               handleAnswer("growthSpeed", option.id);
               setStep(STEPS);
             }}
+            aria-pressed={answers.growthSpeed === option.id}
             className={`p-6 rounded-xl border-2 transition-all text-left ${
               answers.growthSpeed === option.id
                 ? "border-primary bg-primary/10"
@@ -305,11 +313,17 @@ export default function WizardClient({ trees }: WizardClientProps) {
                 {t("resultsNone")}
               </p>
               <button
+                onClick={() => setStep(STEPS - 1)}
+                className="m-2 px-6 py-3 border-2 border-border rounded-lg hover:border-primary transition-colors"
+              >
+                {t("changeAnswers")}
+              </button>
+              <button
                 onClick={() => {
                   setStep(0);
                   setAnswers({});
                 }}
-                className="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors"
+                className="m-2 px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors"
               >
                 {t("restart")}
               </button>
@@ -377,11 +391,17 @@ export default function WizardClient({ trees }: WizardClientProps) {
 
               <div className="text-center">
                 <button
+                  onClick={() => setStep(STEPS - 1)}
+                  className="m-2 px-6 py-3 border-2 border-border rounded-lg hover:border-primary transition-colors"
+                >
+                  {t("changeAnswers")}
+                </button>
+                <button
                   onClick={() => {
                     setStep(0);
                     setAnswers({});
                   }}
-                  className="px-6 py-3 border-2 border-border rounded-lg hover:border-primary transition-colors"
+                  className="m-2 px-6 py-3 border-2 border-border rounded-lg hover:border-primary transition-colors"
                 >
                   {t("restart")}
                 </button>

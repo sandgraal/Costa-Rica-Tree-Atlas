@@ -32,6 +32,13 @@ interface Question {
   type: "photo" | "safety" | "family";
 }
 
+/** Three different names. Two trees share the name Alcornoque. */
+function pickNames(trees: Tree[]): string[] {
+  return [...new Set(trees.map(({ title }) => title))]
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 3);
+}
+
 export default function QuizClient({ trees }: QuizClientProps) {
   const [mode, setMode] = useState<QuizMode | null>(null);
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -49,11 +56,8 @@ export default function QuizClient({ trees }: QuizClientProps) {
     const selected = shuffled.slice(0, Math.min(10, treesWithImages.length));
 
     return selected.map((tree) => {
-      const otherTrees = treesWithImages.filter((t) => t.slug !== tree.slug);
-      const randomOptions = otherTrees
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 3)
-        .map((t) => t.title);
+      const otherTrees = treesWithImages.filter((t) => t.title !== tree.title);
+      const randomOptions = pickNames(otherTrees);
 
       const options = [tree.title, ...randomOptions].sort(
         () => Math.random() - 0.5
@@ -83,11 +87,11 @@ export default function QuizClient({ trees }: QuizClientProps) {
 
     return selected.map((tree) => {
       const sameFamily = trees.filter((t) => t.family === tree.family);
-      const otherFamilies = trees.filter((t) => t.family !== tree.family);
-      const randomOptions = otherFamilies
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 3)
-        .map((t) => t.title);
+      const familyNames = new Set(sameFamily.map((t) => t.title));
+      const otherFamilies = trees.filter(
+        (t) => t.family !== tree.family && !familyNames.has(t.title)
+      );
+      const randomOptions = pickNames(otherFamilies);
 
       const correctOption =
         sameFamily[Math.floor(Math.random() * sameFamily.length)];
@@ -285,6 +289,14 @@ export default function QuizClient({ trees }: QuizClientProps) {
   }
 
   const question = questions[currentQuestion];
+  // The family question may have another tree of the family as its answer.
+  const answerTree =
+    question.tree.title === question.correctAnswer
+      ? question.tree
+      : trees.find(
+          ({ title, family }) =>
+            title === question.correctAnswer && family === question.tree.family
+        );
 
   return (
     <div className="min-h-screen py-12 px-4">
@@ -303,7 +315,7 @@ export default function QuizClient({ trees }: QuizClientProps) {
             <ProgressBar
               value={((currentQuestion + 1) / questions.length) * 100}
               barClassName="bg-primary"
-              label="Quiz progress"
+              label={t("progressLabel")}
             />
           </div>
         </div>
@@ -315,7 +327,7 @@ export default function QuizClient({ trees }: QuizClientProps) {
             <div className="relative w-full h-64 bg-muted">
               <Image
                 src={question.tree.featuredImage}
-                alt="Tree to identify"
+                alt={t("photoAlt")}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 768px"
@@ -339,6 +351,7 @@ export default function QuizClient({ trees }: QuizClientProps) {
                   key={option}
                   onClick={() => !showResult && setSelectedAnswer(option)}
                   disabled={showResult}
+                  aria-pressed={selectedAnswer === option}
                   className={`w-full p-4 rounded-lg border-2 transition-all text-left ${
                     showResult
                       ? option === question.correctAnswer
@@ -359,6 +372,7 @@ export default function QuizClient({ trees }: QuizClientProps) {
             {/* Result feedback */}
             {showResult && (
               <div
+                role="status"
                 className={`p-4 rounded-lg mb-6 ${
                   selectedAnswer === question.correctAnswer
                     ? "bg-green-50 dark:bg-green-900/20 border border-green-500"
@@ -372,6 +386,15 @@ export default function QuizClient({ trees }: QuizClientProps) {
                 </p>
                 {selectedAnswer !== question.correctAnswer && (
                   <p className="text-sm">{question.correctAnswer}</p>
+                )}
+                {answerTree && (
+                  <Link
+                    href={`/trees/${answerTree.slug}`}
+                    target="_blank"
+                    className="inline-block mt-2 text-sm text-primary underline"
+                  >
+                    {t("readAbout", { tree: answerTree.title })} ↗
+                  </Link>
                 )}
               </div>
             )}
@@ -393,7 +416,7 @@ export default function QuizClient({ trees }: QuizClientProps) {
                 >
                   {currentQuestion + 1 < questions.length
                     ? t("next")
-                    : t("complete")}
+                    : t("seeResults")}
                 </button>
               )}
               <button
