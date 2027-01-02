@@ -661,19 +661,76 @@
     "metaDescription": "Dichotomous guide to identify Costa Rica trees by observable characteristics.",
     "title": "Identification Key",
     "subtitle": "Costa Rica Tree Atlas",
-    "intro": "Use this simplified dichotomous key to identify trees. Start at step 1 and follow the choices until you reach a species group.",
+    "intro": "Start at step 1 and follow the choices until you reach a group of trees. Then compare with the photos on each page.",
     "printButton": "🖨️ Print",
     "backLink": "← Back",
     "step": "Step",
     "goTo": "Go to",
     "species": "species",
-    "examples": "Examples",
+    "examples": "Groups of trees",
     "tips": "Field Tips",
     "tip1": "Observe the overall tree shape first",
-    "tip2": "Examine leaves - simple or compound, alternate or opposite",
+    "tip2": "Look for the bud where the leaf joins the twig: that is where the leaf ends. A part without a bud is a leaflet",
     "tip3": "Look for flowers, fruits, or seeds if available",
-    "tip4": "Note the bark - texture, color, and if it has latex",
-    "tip5": "Consider the location and habitat"
+    "tip4": "Look at the bark without cutting it: texture, color, spines, and sap that is already dripping",
+    "tip5": "Consider the location and habitat",
+    "safetyTitle": "Before you start",
+    "safetyText": "Do not cut the tree or taste any part of it. Do not touch white sap: the sap of Manchineel, Javillo and Yos can burn the skin and harm the eyes. Do not shelter from rain under a tree you do not know on the beach. This key gives a clue, not a certain identification: never eat a fruit because of what it says here.",
+    "poisonous": "has poisonous parts.",
+    "basis": "The leaf type comes from each tree's page or, where the page does not say, from its genus. A botanist has not reviewed this key yet.",
+    "whiteSapWarning": "Do not touch the sap or taste the fruit. This group has very poisonous trees next to fruit trees.",
+    "unsorted": "Not in a group yet",
+    "steps": {
+      "1": {
+        "question": "What shape is the plant?",
+        "palm": "Palm: one trunk without branches and a crown of large leaves",
+        "conifer": "Conifer or relative: needles or scales, or narrow stiff leaves, and no showy flowers",
+        "mangrove": "It grows in the salt water or mud of a mangrove",
+        "other": "Cactus, bamboo, cane, or a stem with long sword or strap leaves",
+        "broadleaf": "Another tree or shrub, with broad leaves"
+      },
+      "2": {
+        "question": "Is each leaf one blade, or is it divided?",
+        "leaflets": "It is divided into separate leaflets (compound leaf)",
+        "blade": "It is one blade, even if it has lobes (simple leaf)"
+      },
+      "3": {
+        "question": "How are the leaflets arranged?",
+        "fan": "Five or more, spread like the fingers of a hand (sometimes 3 or 4)",
+        "three": "Only three",
+        "twice": "Many small ones, on side branches of the leaf stalk (divided twice)",
+        "feather": "Along one stalk, like a feather (sometimes only one pair)"
+      },
+      "4": {
+        "question": "Does it have pods, like beans?",
+        "pod": "Yes, or the flowers look like bean flowers",
+        "noPod": "No, it has another kind of fruit. Without fruit, look at both groups"
+      },
+      "5": {
+        "question": "Which of these signs do you see first?",
+        "whiteSap": "White sap comes from a twig or leaf that is already broken (do not cut or touch it)",
+        "lobed": "Very large leaves with lobes, like a hand or an umbrella",
+        "smell": "A dry fallen leaf smells strong, of spice, avocado or eucalyptus",
+        "pairs": "Leaves grow in pairs or rings, facing each other",
+        "single": "None of these: leaves grow one by one"
+      }
+    },
+    "groups": {
+      "palms": "Palms",
+      "conifers": "Conifers and relatives",
+      "mangroves": "Mangrove trees",
+      "otherForms": "Cactus, bamboo, canes and sword leaves",
+      "fan": "Leaflets like fingers",
+      "three": "Three leaflets",
+      "twice": "Leaf divided twice",
+      "bean": "Feather leaf, with pods",
+      "feather": "Feather leaf, no pods",
+      "whiteSap": "Simple leaf with white sap",
+      "lobed": "Large leaves with lobes",
+      "smell": "Leaves with a strong smell",
+      "pairs": "Simple leaves in pairs or rings",
+      "single": "Simple leaves one by one"
+    }
   },
   "education": {
     "metaTitle": "Educational Resources - Costa Rica Tree Atlas",
@@ -2228,7 +2285,7 @@
     "species": "species",
     "families": "families",
     "representativeSpecies": "Representative species",
-    "andMore": "and more..."
+    "andMore": "more"
   },
   "useCases": {
     "metaTitle": "Use Cases",
@@ -2327,7 +2384,9 @@
     "deselectAll": "Deselect All",
     "selected": "selected",
     "tip": "💡 Tip: Use realistic colors or your imagination. Both are great!",
-    "writePrompt": "Write something about this tree:"
+    "writePrompt": "Write something about this tree:",
+    "chooseFirst": "Choose the trees you want to print. Each tree takes one sheet.",
+    "search": "Search trees..."
   },
   "biodiversityIntro": {
     "metaTitle": "Introduction to Biodiversity - Costa Rica Tree Atlas",
@@ -2352,7 +2411,7 @@
     "identificationKey": "Identification Key",
     "identificationKeyDesc": "Step-by-step guide to identify trees by their characteristics.",
     "coloringPages": "Coloring Pages",
-    "coloringPagesDesc": "Coloring pages of native trees. Perfect for creative activities.",
+    "coloringPagesDesc": "Coloring pages of trees in the atlas. Perfect for creative activities.",
     "viewPrint": "View & Print",
     "species": "species",
     "families": "families",

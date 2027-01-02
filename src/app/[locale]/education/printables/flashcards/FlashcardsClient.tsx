@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { Link } from "@i18n/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
+import { getConservationLabel } from "@/lib/i18n/translations";
+import type { ConservationCategory, Locale } from "@/types/tree";
 
 interface Tree {
   title: string;
@@ -23,6 +25,7 @@ interface FlashcardsClientProps {
 export default function FlashcardsClient({ trees }: FlashcardsClientProps) {
   const [cardsPerPage, setCardsPerPage] = useState(6);
   const t = useTranslations("flashcards");
+  const locale = useLocale() as Locale;
 
   // Split trees into pages based on cardsPerPage
   const pages: Tree[][] = [];
@@ -138,7 +141,10 @@ export default function FlashcardsClient({ trees }: FlashcardsClientProps) {
                       {tree.conservationStatus && (
                         <div>
                           <span className="font-medium">{t("status")}:</span>{" "}
-                          {tree.conservationStatus}
+                          {getConservationLabel(
+                            tree.conservationStatus as ConservationCategory,
+                            locale
+                          )}
                         </div>
                       )}
                     </div>
