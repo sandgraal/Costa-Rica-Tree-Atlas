@@ -62,6 +62,9 @@ function ClassroomContent() {
 
   const badges = getBadges();
   const earnedBadgeIcons = badges.filter((b) => b.earned).map((b) => b.icon);
+  // The list is rebuilt on every render; the effect below needs a stable value
+  // or it updates the classroom, re-renders and runs again without end.
+  const earnedBadgeKey = earnedBadgeIcons.join(" ");
   const t = useTranslations("classroom");
 
   // Create storage instances
@@ -112,7 +115,7 @@ function ClassroomContent() {
               ...s,
               points: totalPoints,
               lessonsCompleted: completedLessons,
-              badges: earnedBadgeIcons,
+              badges: earnedBadgeKey.split(" ").filter(Boolean),
               lastActive: new Date().toISOString(),
             }
           : s
@@ -125,7 +128,7 @@ function ClassroomContent() {
       );
       return updatedClassroom;
     });
-  }, [studentInfo?.name, totalPoints, completedLessons, earnedBadgeIcons]);
+  }, [studentInfo?.name, totalPoints, completedLessons, earnedBadgeKey]);
 
   const generateCode = () => {
     // eslint-disable-next-line no-secrets/no-secrets -- Character set for code generation, not a secret
