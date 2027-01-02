@@ -22,8 +22,14 @@ const MANIFEST_CONTENT: Record<
 };
 
 type ManifestProps = {
-  params: Promise<{ locale: string }> | { locale: string };
+  params: Promise<{ locale: string }>;
 };
+
+export const dynamic = "force-static";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 function resolveLocale(localeParam: string): Locale {
   return routing.locales.includes(localeParam as Locale)
@@ -54,16 +60,17 @@ type ManifestIconPurpose =
       : never
     : never;
 
-export default async function manifest({
-  params,
-}: ManifestProps): Promise<MetadataRoute.Manifest> {
-  const { locale: localeParam } = await Promise.resolve(params);
+// This is a route handler and not a `manifest.ts` file because Next.js only
+// serves that special file from the root of `app`. Under `[locale]` it was
+// ignored and both manifest addresses answered 404.
+export async function GET(_request: Request, { params }: ManifestProps) {
+  const { locale: localeParam } = await params;
   const locale = resolveLocale(localeParam);
   const manifestContent = getManifestContent(locale);
 
   const iconPurpose = "any maskable" as ManifestIconPurpose;
 
-  return {
+  const manifest: MetadataRoute.Manifest = {
     id: `/${locale}`,
     name: manifestContent.name,
     short_name: manifestContent.shortName,
@@ -130,4 +137,8 @@ export default async function manifest({
     related_applications: [],
     prefer_related_applications: false,
   };
+
+  return Response.json(manifest, {
+    headers: { "Content-Type": "application/manifest+json" },
+  });
 }
