@@ -70,6 +70,9 @@ export function TreeComparison({
         .slice(0, maxTrees);
       if (validSlugs.length > 0) {
         setSelectedSlugs(validSlugs);
+        // Links with trees are made to show this table, and the guides above it
+        // are many screens long on a phone.
+        document.getElementById("interactive-tool")?.scrollIntoView();
       }
     }
   }, [searchParams, trees]);

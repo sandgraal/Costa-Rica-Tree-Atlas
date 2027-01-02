@@ -75,10 +75,6 @@ The generated CSP includes the following directives:
 - Simple Analytics (`scripts.simpleanalyticscdn.com`, `queue.simpleanalyticscdn.com`)
 - Google Analytics (`www.googletagmanager.com`, `www.google-analytics.com`)
 
-**Maps**:
-
-- Google Maps API (`maps.googleapis.com`)
-
 **Biodiversity Data**:
 
 - GBIF API (`api.gbif.org`)

@@ -3,6 +3,7 @@
 
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useStore } from "@/lib/store";
+import { followRetiredSlugs } from "@/lib/trees/retired-slugs";
 import { TreeCard } from "@/components/tree";
 import { ExportFavoritesButton } from "@/components/ExportFavoritesButton";
 import type { ExportableTree } from "@/components/ExportFavoritesButton";
@@ -41,15 +42,14 @@ export function FavoritesContent({ locale, trees }: FavoritesContentProps) {
     if (sharedTrees && !hasProcessedSharedList.current) {
       hasProcessedSharedList.current = true;
       setIsSharedList(true);
-      const treeSlugs = sharedTrees.split(",");
-      // Add shared trees to favorites if not already there
-      treeSlugs.forEach((slug) => {
-        if (!favorites.includes(slug)) {
-          addFavorite(slug);
-        }
-      });
+      // Links are typed and edited by people: only keep trees that exist.
+      followRetiredSlugs(sharedTrees.split(","))
+        .filter((slug) => trees.some((tree) => tree.slug === slug))
+        .forEach(addFavorite);
+      // Without this, a reload would add trees the visitor has since removed.
+      window.history.replaceState(null, "", window.location.pathname);
     }
-  }, [searchParams, addFavorite, favorites, hydrated]);
+  }, [searchParams, addFavorite, trees, hydrated]);
 
   const t = useTranslations("favorites");
 
@@ -88,7 +88,10 @@ export function FavoritesContent({ locale, trees }: FavoritesContentProps) {
 
   const handleShare = async () => {
     const url = new URL(window.location.href);
-    url.searchParams.set("trees", favorites.join(","));
+    url.searchParams.set(
+      "trees",
+      favoriteTrees.map((tree) => tree.slug).join(",")
+    );
 
     try {
       await navigator.clipboard.writeText(url.toString());
@@ -141,14 +144,14 @@ export function FavoritesContent({ locale, trees }: FavoritesContentProps) {
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             {isSharedList ? t("sharedSubtitle") : t("subtitle")}
           </p>
-          {isSharedList && favorites.length > 0 && (
+          {isSharedList && favoriteTrees.length > 0 && (
             <p className="text-sm text-green-600 dark:text-green-400 mt-2">
               {t("addedToFavorites")}
             </p>
           )}
         </div>
 
-        {favorites.length === 0 ? (
+        {favoriteTrees.length === 0 ? (
           /* Empty State */
           <div className="text-center py-16 bg-muted/30 rounded-2xl">
             <EmptyHeartIcon className="w-16 h-16 mx-auto text-muted-foreground/50 mb-4" />
@@ -171,7 +174,7 @@ export function FavoritesContent({ locale, trees }: FavoritesContentProps) {
             {/* Actions Bar */}
             <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
               <span className="text-sm text-muted-foreground">
-                {t("treesCount", { count: hydrated ? favorites.length : 0 })}
+                {t("treesCount", { count: favoriteTrees.length })}
               </span>
               <div className="flex flex-wrap items-center gap-3">
                 {/* Export Button */}
@@ -230,7 +233,12 @@ export function FavoritesContent({ locale, trees }: FavoritesContentProps) {
 
                 {/* Clear Button */}
                 <button
-                  onClick={clearFavorites}
+                  onClick={() => {
+                    if (window.confirm(t("confirmClearAll"))) {
+                      clearFavorites();
+                      setSelectedForCompare([]);
+                    }
+                  }}
                   className="text-sm text-muted-foreground hover:text-destructive transition-colors"
                 >
                   {t("clearAll")}
@@ -250,11 +258,14 @@ export function FavoritesContent({ locale, trees }: FavoritesContentProps) {
               {favoriteTrees.map((tree) => (
                 <div key={tree.slug} className="relative">
                   {/* Selection Checkbox Overlay */}
-                  {selectedForCompare.length > 0 || favorites.length >= 2 ? (
+                  {selectedForCompare.length > 0 ||
+                  favoriteTrees.length >= 2 ? (
                     <button
                       onClick={() => {
                         toggleSelectForCompare(tree.slug);
                       }}
+                      aria-pressed={selectedForCompare.includes(tree.slug)}
+                      aria-label={t("selectTree", { tree: tree.title })}
                       className={`absolute top-3 left-3 z-10 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all ${
                         selectedForCompare.includes(tree.slug)
                           ? "bg-primary border-primary text-primary-foreground"

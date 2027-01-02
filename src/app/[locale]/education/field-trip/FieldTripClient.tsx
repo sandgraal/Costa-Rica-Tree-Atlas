@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@i18n/navigation";
 import Image from "next/image";
-import { FieldTripMap } from "@/components/maps";
-import type { Locale } from "@/types/tree";
+import { getDateLocale } from "@/lib/i18n";
+import { foldForSearch } from "@/lib/search-text";
+import { TripMap } from "./TripMap";
+import { readLocation, toCsv } from "./trip-tools";
 import { useFieldTripReducer } from "./useFieldTripReducer";
 import { useTranslations, useLocale } from "next-intl";
 
@@ -23,19 +25,13 @@ interface FieldTripClientProps {
   trees: Tree[];
 }
 
-interface SpottedTree {
-  slug: string;
-  timestamp: string;
-  notes: string;
-  location?: { lat: number; lng: number };
-}
-
 const FIELD_TRIP_STORAGE_KEY = "costa-rica-tree-atlas-field-trip";
 
 export default function FieldTripClient({ trees }: FieldTripClientProps) {
   const [state, dispatch] = useFieldTripReducer();
   const t = useTranslations("fieldTrip");
-  const locale = useLocale() as Locale;
+  const locale = useLocale();
+  const [locationStatus, setLocationStatus] = useState("");
 
   // Extract unique families from trees
   const families = Array.from(
@@ -55,6 +51,7 @@ export default function FieldTripClient({ trees }: FieldTripClientProps) {
           payload: {
             spottedTrees: data.spottedTrees || [],
             currentTrip: data.currentTrip || null,
+            recordLocation: data.recordLocation === true,
           },
         });
       }
@@ -86,12 +83,13 @@ export default function FieldTripClient({ trees }: FieldTripClientProps) {
         JSON.stringify({
           spottedTrees: state.spottedTrees,
           currentTrip: state.currentTrip,
+          recordLocation: state.recordLocation,
         })
       );
     } catch (e) {
       console.error("Failed to save field trip data:", e);
     }
-  }, [state.spottedTrees, state.currentTrip]);
+  }, [state.spottedTrees, state.currentTrip, state.recordLocation]);
 
   const tips = [t("tip1"), t("tip2"), t("tip3"), t("tip4"), t("tip5")];
 
@@ -108,47 +106,60 @@ export default function FieldTripClient({ trees }: FieldTripClientProps) {
     dispatch({ type: "END_TRIP" });
   };
 
+  const openNotes = (slug: string) => {
+    const tree = trees.find((item) => item.slug === slug);
+    const spotted = state.spottedTrees.find((item) => item.slug === slug);
+    if (!tree || !spotted) return;
+    setLocationStatus("");
+    dispatch({
+      type: "OPEN_NOTE_MODAL",
+      payload: { tree, currentNote: spotted.notes },
+    });
+  };
+
+  const saveLocation = async (tree: Pick<Tree, "slug" | "title">) => {
+    setLocationStatus(t("locationSearching", { tree: tree.title }));
+    const result = await readLocation();
+    if (typeof result === "string") {
+      setLocationStatus(
+        result === "denied"
+          ? t("locationDenied")
+          : t("locationUnavailable", { tree: tree.title })
+      );
+      return;
+    }
+    dispatch({
+      type: "SET_LOCATION",
+      payload: { slug: tree.slug, location: result },
+    });
+    setLocationStatus(t("locationSaved", { tree: tree.title }));
+  };
+
+  const handleRecordLocation = async (record: boolean) => {
+    dispatch({ type: "SET_RECORD_LOCATION", payload: record });
+    setLocationStatus("");
+    // Ask for permission now, not when the first tree is ticked.
+    if (record && (await readLocation()) === "denied") {
+      dispatch({ type: "SET_RECORD_LOCATION", payload: false });
+      setLocationStatus(t("locationDenied"));
+    }
+  };
+
   const handleSpotTree = (tree: Tree) => {
-    const existing = state.spottedTrees.find((s) => s.slug === tree.slug);
-    if (existing) {
-      // Open note modal
-      dispatch({
-        type: "OPEN_NOTE_MODAL",
-        payload: {
-          tree: {
-            slug: tree.slug,
-            title: tree.title,
-            scientificName: tree.scientificName,
-          },
-          currentNote: existing.notes,
-        },
-      });
-    } else {
-      // Mark as spotted
-      const newSpotted: SpottedTree = {
+    if (state.spottedTrees.some((s) => s.slug === tree.slug)) {
+      openNotes(tree.slug);
+      return;
+    }
+    // Tick first: finding the position can take a while or fail.
+    dispatch({
+      type: "SPOT_TREE",
+      payload: {
         slug: tree.slug,
         timestamp: new Date().toISOString(),
         notes: "",
-      };
-
-      // Try to get location
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          (position) => {
-            newSpotted.location = {
-              lat: position.coords.latitude,
-              lng: position.coords.longitude,
-            };
-            dispatch({ type: "SPOT_TREE", payload: newSpotted });
-          },
-          () => {
-            dispatch({ type: "SPOT_TREE", payload: newSpotted });
-          }
-        );
-      } else {
-        dispatch({ type: "SPOT_TREE", payload: newSpotted });
-      }
-    }
+      },
+    });
+    if (state.recordLocation) void saveLocation(tree);
   };
 
   const handleSaveNote = () => {
@@ -168,27 +179,34 @@ export default function FieldTripClient({ trees }: FieldTripClientProps) {
   };
 
   const handleExportData = () => {
-    const data = {
-      tripName: state.currentTrip,
-      date: new Date().toISOString(),
-      treesSpotted: state.spottedTrees.map((s) => {
-        const tree = trees.find((t) => t.slug === s.slug);
-        return {
-          ...s,
-          treeName: tree?.title,
-          scientificName: tree?.scientificName,
-          family: tree?.family,
-        };
-      }),
-    };
-
-    const blob = new Blob([JSON.stringify(data, null, 2)], {
-      type: "application/json",
+    const rows = state.spottedTrees.map((spotted) => {
+      const tree = trees.find((item) => item.slug === spotted.slug);
+      return [
+        tree?.title ?? spotted.slug,
+        tree?.scientificName ?? "",
+        tree?.family ?? "",
+        new Date(spotted.timestamp).toLocaleString(getDateLocale(locale)),
+        spotted.notes,
+        spotted.location?.lat ?? "",
+        spotted.location?.lng ?? "",
+      ];
+    });
+    const header = [
+      t("exportTree"),
+      t("exportScientificName"),
+      t("exportFamily"),
+      t("exportDate"),
+      t("notes"),
+      t("exportLatitude"),
+      t("exportLongitude"),
+    ];
+    const blob = new Blob([toCsv([header, ...rows])], {
+      type: "text/csv;charset=utf-8",
     });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `field-trip-${state.currentTrip?.replace(/\s+/g, "-") || "data"}.json`;
+    a.download = `${foldForSearch(state.currentTrip || t("exportFileName")).replace(/[^a-z0-9]+/g, "-")}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -199,13 +217,11 @@ export default function FieldTripClient({ trees }: FieldTripClientProps) {
     }
   };
 
-  // Filter trees using debounced search
+  const query = foldForSearch(state.ui.searchQuery);
   const filteredTrees = trees.filter((tree) => {
     const matchesSearch =
-      tree.title.toLowerCase().includes(state.ui.searchQuery.toLowerCase()) ||
-      tree.scientificName
-        .toLowerCase()
-        .includes(state.ui.searchQuery.toLowerCase());
+      foldForSearch(tree.title).includes(query) ||
+      foldForSearch(tree.scientificName).includes(query);
     const matchesFamily =
       state.ui.selectedFamily === "all" ||
       tree.family === state.ui.selectedFamily;
@@ -263,12 +279,6 @@ export default function FieldTripClient({ trees }: FieldTripClientProps) {
                 </div>
                 <div className="flex items-center gap-3">
                   <button
-                    onClick={handleExportData}
-                    className="px-4 py-2 bg-white/20 rounded-lg hover:bg-white/30 transition-colors text-sm"
-                  >
-                    {t("exportData")}
-                  </button>
-                  <button
                     onClick={handleEndTrip}
                     className="px-4 py-2 bg-red-500/80 rounded-lg hover:bg-red-500 transition-colors text-sm"
                   >
@@ -321,38 +331,14 @@ export default function FieldTripClient({ trees }: FieldTripClientProps) {
       <div className="container mx-auto max-w-4xl px-4 py-6">
         {/* Field Trip Map */}
         {state.spottedTrees.length > 0 && (
-          <div className="mb-6">
-            <FieldTripMap
-              spottedTrees={state.spottedTrees}
-              trees={trees}
-              locale={locale}
-              labels={{
-                title: t("mapTitle"),
-                noLocations: t("noLocations"),
-                enableLocation: t("enableLocation"),
-                treesOnMap: (count: number) => t("treesOnMap", { count }),
-              }}
-              onMarkerClick={(slug) => {
-                const tree = trees.find((tr) => tr.slug === slug);
-                if (tree) {
-                  const spotted = state.spottedTrees.find(
-                    (s) => s.slug === slug
-                  );
-                  dispatch({
-                    type: "OPEN_NOTE_MODAL",
-                    payload: {
-                      tree: {
-                        slug: tree.slug,
-                        title: tree.title,
-                        scientificName: tree.scientificName,
-                      },
-                      currentNote: spotted?.notes || "",
-                    },
-                  });
-                }
-              }}
-            />
-          </div>
+          <TripMap
+            trees={state.spottedTrees.map(({ slug, location }) => ({
+              slug,
+              title: trees.find((tree) => tree.slug === slug)?.title ?? slug,
+              location,
+            }))}
+            onSelect={openNotes}
+          />
         )}
 
         {/* Quick Tips */}
@@ -378,12 +364,14 @@ export default function FieldTripClient({ trees }: FieldTripClientProps) {
               dispatch({ type: "SET_SEARCH_QUERY", payload: e.target.value });
             }}
             placeholder={t("searchPlaceholder")}
+            aria-label={t("searchPlaceholder")}
             className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground"
           />
 
           <div className="flex flex-wrap gap-4">
             <select
               value={state.ui.selectedFamily}
+              aria-label={t("filterByFamily")}
               onChange={(e) =>
                 dispatch({
                   type: "SET_SELECTED_FAMILY",
@@ -413,14 +401,43 @@ export default function FieldTripClient({ trees }: FieldTripClientProps) {
             </label>
 
             {state.spottedTrees.length > 0 && (
-              <button
-                onClick={handleClearAll}
-                className="text-sm text-red-500 hover:text-red-600 ml-auto"
-              >
-                {t("clearAll")}
-              </button>
+              <div className="flex items-center gap-4 ml-auto">
+                <button
+                  onClick={handleExportData}
+                  className="text-sm text-primary hover:underline"
+                >
+                  {t("exportData")}
+                </button>
+                <button
+                  onClick={handleClearAll}
+                  className="text-sm text-red-700 dark:text-red-400 hover:underline"
+                >
+                  {t("clearAll")}
+                </button>
+              </div>
             )}
           </div>
+
+          <label className="flex items-start gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={state.recordLocation}
+              onChange={(e) => void handleRecordLocation(e.target.checked)}
+              className="w-5 h-5 rounded shrink-0"
+            />
+            <span className="text-sm">
+              {t("recordLocation")}
+              <span className="block text-muted-foreground">
+                {t("recordLocationNote")}
+              </span>
+            </span>
+          </label>
+          <p
+            role="status"
+            className="text-sm text-muted-foreground empty:hidden"
+          >
+            {locationStatus}
+          </p>
         </div>
 
         {/* Tree List */}
@@ -440,12 +457,17 @@ export default function FieldTripClient({ trees }: FieldTripClientProps) {
                     : "border-border hover:border-primary/30"
                 }`}
               >
-                <div className="flex items-center gap-4 p-4">
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-3 p-4">
                   {/* Checkbox / Spotted Indicator */}
                   <button
                     onClick={() => {
                       handleSpotTree(tree);
                     }}
+                    aria-label={
+                      isSpotted
+                        ? t("spottedTree", { tree: tree.title })
+                        : t("markTreeAsSpotted", { tree: tree.title })
+                    }
                     className={`w-12 h-12 rounded-full flex items-center justify-center text-2xl shrink-0 transition-all ${
                       isSpotted
                         ? "bg-green-500 text-white"
@@ -470,13 +492,13 @@ export default function FieldTripClient({ trees }: FieldTripClientProps) {
 
                   {/* Tree Info */}
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold text-foreground truncate">
+                    <h3 className="font-semibold text-foreground">
                       {tree.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground italic truncate">
+                    <p className="text-sm text-muted-foreground italic">
                       {tree.scientificName}
                     </p>
-                    <div className="flex items-center gap-2 mt-1 text-xs">
+                    <div className="flex flex-wrap items-center gap-2 mt-1 text-xs">
                       <span className="px-2 py-0.5 bg-primary/10 text-primary rounded">
                         {tree.family}
                       </span>
@@ -494,19 +516,10 @@ export default function FieldTripClient({ trees }: FieldTripClientProps) {
                   </div>
 
                   {/* Actions */}
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center justify-end gap-2 w-full sm:w-auto shrink-0">
                     {isSpotted && (
                       <button
-                        onClick={() => {
-                          dispatch({
-                            type: "OPEN_NOTE_MODAL",
-                            payload: { tree: tree, currentNote: "" },
-                          });
-                          dispatch({
-                            type: "SET_NOTE_INPUT",
-                            payload: spotted.notes || "",
-                          });
-                        }}
+                        onClick={() => openNotes(tree.slug)}
                         className="px-3 py-1.5 text-sm bg-muted rounded-lg hover:bg-muted/80"
                       >
                         {t("addNote")}
@@ -593,14 +606,31 @@ export default function FieldTripClient({ trees }: FieldTripClientProps) {
                 autoFocus
               />
             </label>
-            <div className="flex gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                if (state.modal.selectedTree) {
+                  void saveLocation(state.modal.selectedTree);
+                }
+              }}
+              className="text-sm text-primary hover:underline mb-4"
+            >
+              📍 {t("useCurrentLocation")}
+            </button>
+            <p
+              role="status"
+              className="text-sm text-muted-foreground mb-4 empty:hidden"
+            >
+              {locationStatus}
+            </p>
+            <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => {
                   if (state.modal.selectedTree) {
                     handleRemoveSpotted(state.modal.selectedTree.slug);
                   }
                 }}
-                className="px-4 py-2 bg-red-500/10 text-red-500 rounded-xl hover:bg-red-500/20"
+                className="w-full sm:w-auto px-4 py-2 bg-red-500/10 text-red-700 dark:text-red-400 rounded-xl hover:bg-red-500/20"
               >
                 {t("removeSpotted")}
               </button>
