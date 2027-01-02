@@ -11,6 +11,8 @@ export interface SpottedTree {
 export interface FieldTripState {
   spottedTrees: SpottedTree[];
   currentTrip: string | null;
+  /** Off until the visitor asks for it: many of them are children. */
+  recordLocation: boolean;
 
   // UI state
   ui: {
@@ -42,6 +44,11 @@ export type FieldTripAction =
   | { type: "START_TRIP"; payload: string }
   | { type: "END_TRIP" }
   | { type: "SPOT_TREE"; payload: SpottedTree }
+  | {
+      type: "SET_LOCATION";
+      payload: { slug: string; location: { lat: number; lng: number } };
+    }
+  | { type: "SET_RECORD_LOCATION"; payload: boolean }
   | { type: "REMOVE_SPOTTED"; payload: string }
   | { type: "UPDATE_NOTE"; payload: { slug: string; note: string } }
   | { type: "SET_SEARCH_QUERY"; payload: string }
@@ -61,7 +68,11 @@ export type FieldTripAction =
   | { type: "SET_TRIP_NAME"; payload: string }
   | {
       type: "LOAD_SAVED_DATA";
-      payload: { spottedTrees: SpottedTree[]; currentTrip: string | null };
+      payload: {
+        spottedTrees: SpottedTree[];
+        currentTrip: string | null;
+        recordLocation: boolean;
+      };
     }
   | { type: "CLEAR_ALL" };
 
@@ -69,6 +80,7 @@ export type FieldTripAction =
 const initialState: FieldTripState = {
   spottedTrees: [],
   currentTrip: null,
+  recordLocation: false,
   ui: {
     searchQuery: "",
     selectedFamily: "all",
@@ -106,10 +118,26 @@ function fieldTripReducer(
       };
 
     case "SPOT_TREE":
+      if (state.spottedTrees.some((s) => s.slug === action.payload.slug)) {
+        return state;
+      }
       return {
         ...state,
         spottedTrees: [...state.spottedTrees, action.payload],
       };
+
+    case "SET_LOCATION":
+      return {
+        ...state,
+        spottedTrees: state.spottedTrees.map((s) =>
+          s.slug === action.payload.slug
+            ? { ...s, location: action.payload.location }
+            : s
+        ),
+      };
+
+    case "SET_RECORD_LOCATION":
+      return { ...state, recordLocation: action.payload };
 
     case "REMOVE_SPOTTED":
       return {
@@ -202,11 +230,13 @@ function fieldTripReducer(
         ...state,
         spottedTrees: action.payload.spottedTrees,
         currentTrip: action.payload.currentTrip,
+        recordLocation: action.payload.recordLocation,
       };
 
     case "CLEAR_ALL":
       return {
         ...initialState,
+        recordLocation: state.recordLocation,
         ui: { ...state.ui, isOffline: state.ui.isOffline }, // Preserve offline status
       };
 

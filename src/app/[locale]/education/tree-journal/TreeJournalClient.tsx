@@ -7,6 +7,7 @@ import Image from "next/image";
 import { triggerConfetti, injectEducationStyles } from "@/lib/education";
 import { createStorage, adoptedTreeSchema } from "@/lib/storage";
 import { getDateLocale } from "@/lib/i18n";
+import { foldForSearch } from "@/lib/search-text";
 import { useDebounce } from "@/hooks/useDebounce";
 import type { TreeJournalLessonData } from "./tree-journal-data";
 import { AdoptTreeView } from "./AdoptTreeView";
@@ -136,8 +137,10 @@ export default function TreeJournalClient({
   // Filter trees using debounced search
   const filteredTrees = trees.filter(
     (tree) =>
-      tree.title.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
-      tree.scientificName.toLowerCase().includes(debouncedSearch.toLowerCase())
+      foldForSearch(tree.title).includes(foldForSearch(debouncedSearch)) ||
+      foldForSearch(tree.scientificName).includes(
+        foldForSearch(debouncedSearch)
+      )
   );
 
   const checkBadges = useCallback((tree: AdoptedTree): string[] => {

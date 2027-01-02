@@ -36,7 +36,6 @@ const serverSchema = z.object({
 
   // Google Cloud (optional)
   GOOGLE_VISION_API_KEY: z.string().min(32).optional(),
-  GOOGLE_MAPS_API_KEY: z.string().min(32).optional(),
 
   // Cloudinary (optional — required for community photo uploads)
   CLOUDINARY_CLOUD_NAME: z.string().min(1).optional(),

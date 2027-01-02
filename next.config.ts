@@ -95,7 +95,9 @@ const nextConfig: NextConfig = {
         },
         {
           key: "Permissions-Policy",
-          value: "camera=(), microphone=(), geolocation=()",
+          // Location is for the field trip page. The rule of the first page
+          // opened stays in force, so it cannot be limited to that page.
+          value: "camera=(), microphone=(), geolocation=(self)",
         },
       ],
     },
