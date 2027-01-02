@@ -2436,7 +2436,8 @@
     "heightUpTo": "Crece hasta {meters} m",
     "heightUnknown": "Altura no conocida",
     "growthMatch": "Crece a la velocidad que elegiste",
-    "lightUnknown": "Necesidad de luz sin registrar"
+    "lightUnknown": "Necesidad de luz sin registrar",
+    "changeAnswers": "Cambiar respuestas"
   },
   "quiz": {
     "metaTitle": "Cuestionario de Árboles - Atlas de Árboles de Costa Rica",
@@ -2467,7 +2468,11 @@
     "incorrect": "Incorrecto. La respuesta correcta es:",
     "loading": "Cargando cuestionario...",
     "backToTrees": "Volver a Árboles",
-    "exploreTrees": "Explorar Árboles"
+    "exploreTrees": "Explorar Árboles",
+    "progressLabel": "Progreso del cuestionario",
+    "photoAlt": "Foto del árbol que hay que identificar",
+    "readAbout": "Leer sobre {tree}",
+    "seeResults": "Ver resultados"
   },
   "flashcards": {
     "metaTitle": "Tarjetas de Estudio Imprimibles - Atlas de Árboles de Costa Rica",

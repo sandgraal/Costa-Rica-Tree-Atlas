@@ -5,9 +5,8 @@
  * the data is serialized in the RSC payload rather than shipped as
  * executable JavaScript in the client bundle.
  *
- * NOTE: Mission validator functions are NOT serializable and remain
- * in the client component. Only display data (labels, mission text,
- * configuration) is extracted here.
+ * Which trees answer a mission, and the rules of the game, are in
+ * `src/lib/education/scavenger-hunt.ts`.
  */
 /* eslint-disable security/detect-object-injection -- locale lookups are constrained to known bilingual keys */
 
@@ -26,14 +25,12 @@ export interface MissionDisplayData {
   points: number;
   difficulty: "easy" | "medium" | "hard";
   icon: string;
-  timeLimit?: number;
 }
 
 export interface ScavengerHuntLabels {
   title: string;
   subtitle: string;
   backToEducation: string;
-  setupTeams: string;
   teamCount: string;
   teamName: string;
   teamNamePlaceholder: string;
@@ -50,27 +47,35 @@ export interface ScavengerHuntLabels {
   currentTeam: string;
   selectMission: string;
   points: string;
-  completed: string;
-  hint: string;
   showHint: string;
   searchTrees: string;
-  selectTree: string;
   submitAnswer: string;
   correct: string;
   incorrect: string;
+  retry: string;
+  missed: string;
+  skipped: string;
+  notListed: string;
+  sameFamily: string;
+  nowPlays: string;
+  readPage: string;
+  newTab: string;
+  chosen: string;
+  rules: string;
+  foundBy: string;
+  tie: string;
+  confirmEnd: string;
+  done: string;
   skipMission: string;
-  nextTeam: string;
   leaderboard: string;
   endHunt: string;
   winner: string;
   finalResults: string;
   playAgain: string;
   streak: string;
-  bonus: string;
   missionsCompleted: string;
-  timeLeft: string;
   noResults: string;
-  matchingTrees: string;
+  possibleAnswers: string;
   remove: string;
   members: string;
   teams: string;
@@ -97,7 +102,6 @@ interface BilingualMission {
   points: number;
   difficulty: "easy" | "medium" | "hard";
   icon: string;
-  timeLimit?: number;
 }
 
 const MISSIONS_BILINGUAL: BilingualMission[] = [
@@ -122,12 +126,12 @@ const MISSIONS_BILINGUAL: BilingualMission[] = [
     type: "find",
     title: { en: "Flower Spotter", es: "Cazador de Flores" },
     description: {
-      en: "Find a tree that flowers in the current season",
-      es: "Encuentra un árbol que florezca en esta temporada",
+      en: "Find a tree that flowers this month",
+      es: "Encuentra un árbol que florezca este mes",
     },
     hint: {
-      en: "Check the seasonal calendar for help",
-      es: "Consulta el calendario estacional",
+      en: "The seasonal calendar of the atlas shows what is in flower",
+      es: "El calendario estacional del atlas muestra qué está en flor",
     },
     points: 100,
     difficulty: "easy",
@@ -142,8 +146,8 @@ const MISSIONS_BILINGUAL: BilingualMission[] = [
       es: "Encuentra un árbol con frutos comestibles",
     },
     hint: {
-      en: "Look for trees tagged as having edible fruit",
-      es: "Busca árboles etiquetados con frutos comestibles",
+      en: "Think of fruit from the market. Never taste a wild fruit without an adult who knows it",
+      es: "Piensa en las frutas de la feria. Nunca pruebes un fruto silvestre sin una persona adulta que lo conozca",
     },
     points: 100,
     difficulty: "easy",
@@ -174,8 +178,8 @@ const MISSIONS_BILINGUAL: BilingualMission[] = [
       es: "Encuentra un árbol con usos medicinales",
     },
     hint: {
-      en: "Many traditional trees have healing properties",
-      es: "Muchos árboles tradicionales tienen propiedades curativas",
+      en: "Look for trees that people have used in traditional medicine",
+      es: "Busca árboles que la gente ha usado en la medicina tradicional",
     },
     points: 150,
     difficulty: "medium",
@@ -190,8 +194,8 @@ const MISSIONS_BILINGUAL: BilingualMission[] = [
       es: "Encuentra árboles de 3 familias botánicas diferentes",
     },
     hint: {
-      en: "Each family has unique characteristics",
-      es: "Cada familia tiene características únicas",
+      en: "Ceiba, Mango and Guanacaste belong to three different families",
+      es: "Ceiba, Mango y Guanacaste son de tres familias diferentes",
     },
     points: 200,
     difficulty: "medium",
@@ -205,7 +209,10 @@ const MISSIONS_BILINGUAL: BilingualMission[] = [
       en: "Find a tree native to Costa Rica",
       es: "Encuentra un árbol nativo de Costa Rica",
     },
-    hint: { en: "Look for the 'native' tag", es: "Busca la etiqueta 'nativo'" },
+    hint: {
+      en: "Mango and Coconut were brought from other countries",
+      es: "El Mango y el Coco llegaron de otros países",
+    },
     points: 100,
     difficulty: "easy",
     icon: "🇨🇷",
@@ -259,22 +266,6 @@ const MISSIONS_BILINGUAL: BilingualMission[] = [
     icon: "🦜",
   },
   {
-    id: "compound-leaves",
-    type: "find",
-    title: { en: "Leaf Detective", es: "Detective de Hojas" },
-    description: {
-      en: "Find a tree with compound leaves",
-      es: "Encuentra un árbol con hojas compuestas",
-    },
-    hint: {
-      en: "Compound leaves have multiple leaflets",
-      es: "Las hojas compuestas tienen múltiples folíolos",
-    },
-    points: 150,
-    difficulty: "medium",
-    icon: "🍃",
-  },
-  {
     id: "buttress-roots",
     type: "find",
     title: { en: "Root Explorer", es: "Explorador de Raíces" },
@@ -311,8 +302,8 @@ const MISSIONS_BILINGUAL: BilingualMission[] = [
     type: "find",
     title: { en: "Speed Demon", es: "Demonio de Velocidad" },
     description: {
-      en: "Find a fast-growing pioneer tree",
-      es: "Encuentra un árbol pionero de crecimiento rápido",
+      en: "Find a tree that grows fast",
+      es: "Encuentra un árbol que crezca rápido",
     },
     hint: {
       en: "Pioneer species colonize open areas quickly",
@@ -358,10 +349,9 @@ export function getScavengerHuntLessonData(
       "¡Encuentra árboles con características específicas y gana puntos!"
     ),
     backToEducation: t("← Back to Education", "← Volver a Educación"),
-    setupTeams: t("Setup Teams", "Configurar Equipos"),
     teamCount: t("Number of Teams", "Número de Equipos"),
     teamName: t("Team Name", "Nombre del Equipo"),
-    teamNamePlaceholder: t("E.g. The Jaguars", "Ej: Los Jaguares"),
+    teamNamePlaceholder: t("E.g. The Jaguars", "Ej.: Los Jaguares"),
     addMember: t("Add Member", "Agregar Miembro"),
     memberName: t("Member Name", "Nombre del Miembro"),
     memberPlaceholder: t("Student name", "Nombre del estudiante"),
@@ -375,29 +365,55 @@ export function getScavengerHuntLessonData(
     currentTeam: t("Current Team", "Turno del Equipo"),
     selectMission: t("Select a Mission", "Selecciona una Misión"),
     points: t("points", "puntos"),
-    completed: t("completed", "completada"),
-    hint: t("Hint", "Pista"),
     showHint: t("Show Hint (-20 pts)", "Mostrar Pista (-20 pts)"),
     searchTrees: t("Search trees...", "Buscar árboles..."),
-    selectTree: t("Select this tree", "Seleccionar este árbol"),
     submitAnswer: t("Submit Answer", "Enviar Respuesta"),
     correct: t("Correct! 🎉", "¡Correcto! 🎉"),
-    incorrect: t("Try again!", "¡Inténtalo de nuevo!"),
+    incorrect: t("Not this time.", "Esta vez no."),
+    retry: t("You have one more try.", "Te queda un intento."),
+    missed: t(
+      "The mission stays open for the other teams.",
+      "La misión sigue abierta para los otros equipos."
+    ),
+    skipped: t("skipped the mission.", "saltó la misión."),
+    notListed: t(
+      "The atlas does not list for this mission:",
+      "El atlas no tiene en la lista de esta misión a:"
+    ),
+    sameFamily: t(
+      "At least two of these trees are from the same family:",
+      "Al menos dos de estos árboles son de la misma familia:"
+    ),
+    nowPlays: t("Now it is the turn of", "Ahora le toca a"),
+    readPage: t("Read about", "Leer sobre"),
+    newTab: t("opens in a new tab", "se abre en otra pestaña"),
+    chosen: t("Chosen", "Elegidos"),
+    rules: t(
+      "Teams take turns. Each turn is one mission with two tries. The first team to answer a mission gets its points.",
+      "Los equipos se turnan. Cada turno es una misión con dos intentos. El primer equipo que la resuelve se lleva los puntos."
+    ),
+    foundBy: t("Solved by", "La resolvió"),
+    tie: t("It's a tie!", "¡Empate!"),
+    confirmEnd: t(
+      "End the hunt now and see the results?",
+      "¿Terminar la búsqueda ahora y ver los resultados?"
+    ),
+    done: t("Done adding", "Terminar de agregar"),
     skipMission: t("Skip Mission", "Saltar Misión"),
-    nextTeam: t("Next Team", "Siguiente Equipo"),
     leaderboard: t("Leaderboard", "Tabla de Posiciones"),
     endHunt: t("End Hunt", "Terminar Búsqueda"),
     winner: t("Winner!", "¡Ganador!"),
     finalResults: t("Final Results", "Resultados Finales"),
     playAgain: t("Play Again", "Jugar de Nuevo"),
     streak: t("Streak", "Racha"),
-    bonus: t("Bonus", "Bono"),
-    missionsCompleted: t("Missions Completed", "Misiones Completadas"),
-    timeLeft: t("Time left", "Tiempo restante"),
+    missionsCompleted: t("Missions completed", "Misiones completadas"),
     noResults: t("No trees found", "No se encontraron árboles"),
-    matchingTrees: t("trees match", "árboles coinciden"),
+    possibleAnswers: t(
+      "Trees in the atlas that answer this mission",
+      "Árboles del atlas que cumplen esta misión"
+    ),
     remove: t("Remove", "Quitar"),
-    members: t("members", "miembros"),
+    members: t("Members", "Miembros"),
     teams: t("Teams", "Equipos"),
     defaultTeamName: t("Team", "Equipo"),
     backToMissions: t("Back to Missions", "Volver a Misiones"),
@@ -413,7 +429,6 @@ export function getScavengerHuntLessonData(
     points: m.points,
     difficulty: m.difficulty,
     icon: m.icon,
-    timeLimit: m.timeLimit,
   }));
 
   return { labels, missions };

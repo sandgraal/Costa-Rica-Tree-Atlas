@@ -2436,7 +2436,8 @@
     "heightUpTo": "Grows up to {meters} m",
     "heightUnknown": "Height not known",
     "growthMatch": "Grows at the speed you chose",
-    "lightUnknown": "Light needs not on file"
+    "lightUnknown": "Light needs not on file",
+    "changeAnswers": "Change answers"
   },
   "quiz": {
     "metaTitle": "Tree Quiz - Costa Rica Tree Atlas",
@@ -2467,7 +2468,11 @@
     "incorrect": "Incorrect. The correct answer is:",
     "loading": "Loading quiz...",
     "backToTrees": "Back to Trees",
-    "exploreTrees": "Explore Trees"
+    "exploreTrees": "Explore Trees",
+    "progressLabel": "Quiz progress",
+    "photoAlt": "Photo of the tree to identify",
+    "readAbout": "Read about {tree}",
+    "seeResults": "See results"
   },
   "flashcards": {
     "metaTitle": "Printable Study Flashcards - Costa Rica Tree Atlas",

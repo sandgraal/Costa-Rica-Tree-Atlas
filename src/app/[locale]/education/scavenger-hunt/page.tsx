@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { allTrees } from "contentlayer/generated";
+import { getMissionsOfTree } from "@/lib/education/scavenger-hunt";
+import { getPurposesBySlug } from "@/lib/trees/traits";
 import { SkeletonGrid } from "@/components/skeletons/SkeletonGrid";
 import ScavengerHuntClient from "./ScavengerHuntClient";
 import { getScavengerHuntLessonData } from "./scavenger-hunt-data";
@@ -42,6 +44,7 @@ async function ScavengerHuntContent({
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const purposes = getPurposesBySlug(allTrees);
   const trees = allTrees
     .filter((t) => t.locale === locale)
     .sort((a, b) => a.title.localeCompare(b.title, locale))
@@ -51,13 +54,8 @@ async function ScavengerHuntContent({
       family: t.family,
       slug: t.slug,
       featuredImage: t.featuredImage || undefined,
-      tags: t.tags || undefined,
-      conservationStatus: t.conservationStatus || undefined,
-      nativeRegion: t.nativeRegion || undefined,
-      maxHeight: t.maxHeight || undefined,
       floweringSeason: t.floweringSeason || undefined,
-      fruitingSeason: t.fruitingSeason || undefined,
-      uses: t.uses || undefined,
+      missions: getMissionsOfTree(t, purposes.get(t.slug) ?? []),
     }));
 
   // Build locale-specific lesson data on the server so it ships as RSC
