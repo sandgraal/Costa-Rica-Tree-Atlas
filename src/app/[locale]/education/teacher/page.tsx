@@ -44,7 +44,7 @@ export default async function TeacherDashboardPage({ params }: Props) {
       title: t("biodiversityTitle"),
       grades: "3-5",
       duration: 45,
-      standards: ["MEP-CN-3.1", "NGSS-3-LS4-3"],
+      standards: ["NGSS-3-LS4-3"],
     },
     {
       id: "tree-identification",
@@ -52,7 +52,7 @@ export default async function TeacherDashboardPage({ params }: Props) {
       title: t("treeIdTitle"),
       grades: "4-8",
       duration: 60,
-      standards: ["MEP-CN-4.2", "NGSS-4-LS1-1"],
+      standards: ["NGSS-4-LS1-1"],
     },
     {
       id: "conservation",
@@ -60,7 +60,7 @@ export default async function TeacherDashboardPage({ params }: Props) {
       title: t("conservationTitle"),
       grades: "6-12",
       duration: 90,
-      standards: ["MEP-CN-6.3", "NGSS-MS-LS2-4"],
+      standards: ["NGSS-MS-LS2-4"],
     },
     {
       id: "ecosystem-services",
@@ -68,7 +68,7 @@ export default async function TeacherDashboardPage({ params }: Props) {
       title: t("ecosystemTitle"),
       grades: "7-12",
       duration: 60,
-      standards: ["MEP-CN-7.1", "NGSS-MS-LS2-5"],
+      standards: ["NGSS-MS-LS2-5"],
     },
   ];
 
@@ -124,7 +124,7 @@ export default async function TeacherDashboardPage({ params }: Props) {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+        <div className="grid grid-cols-3 gap-4 mb-12">
           <div className="bg-card rounded-xl border border-border p-6 text-center">
             <div className="text-3xl font-bold text-primary">{treeCount}</div>
             <div className="text-sm text-muted-foreground">{t("species")}</div>
@@ -136,12 +136,6 @@ export default async function TeacherDashboardPage({ params }: Props) {
           <div className="bg-card rounded-xl border border-border p-6 text-center">
             <div className="text-3xl font-bold text-primary">4</div>
             <div className="text-sm text-muted-foreground">{t("lessons")}</div>
-          </div>
-          <div className="bg-card rounded-xl border border-border p-6 text-center">
-            <div className="text-3xl font-bold text-primary">2</div>
-            <div className="text-sm text-muted-foreground">
-              {t("standards")}
-            </div>
           </div>
         </div>
 
@@ -275,7 +269,7 @@ export default async function TeacherDashboardPage({ params }: Props) {
                       {t("duration")}
                     </th>
                     <th className="px-6 py-4 text-center font-medium">
-                      {t("standards")}
+                      {t("relatedNgss")}
                     </th>
                     <th className="px-6 py-4 text-right font-medium">
                       {t("actionColumn")}
@@ -363,34 +357,32 @@ export default async function TeacherDashboardPage({ params }: Props) {
           </div>
         </section>
 
-        {/* Curriculum Alignment */}
+        {/* Curriculum */}
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
             <span>📚</span> {t("curriculum")}
           </h2>
+          <p className="text-muted-foreground mb-6">{t("curriculumNote")}</p>
 
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-card rounded-xl border border-border p-6">
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-3xl">🇨🇷</span>
                 <div>
-                  <h3 className="font-semibold">{t("meaCR")}</h3>
-                  <p className="text-sm text-muted-foreground">
-                    {t("mepDescription")}
-                  </p>
+                  <h3 className="font-semibold">{t("topicsCR")}</h3>
                 </div>
               </div>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-center gap-2">
-                  <span className="text-green-500">✓</span>
+                  <span aria-hidden="true">•</span>
                   {t("naturalSciences")}
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-green-500">✓</span>
+                  <span aria-hidden="true">•</span>
                   {t("socialStudies")}
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-green-500">✓</span>
+                  <span aria-hidden="true">•</span>
                   {t("environmentalEd")}
                 </li>
               </ul>
@@ -408,15 +400,15 @@ export default async function TeacherDashboardPage({ params }: Props) {
               </div>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-center gap-2">
-                  <span className="text-green-500">✓</span>
+                  <span aria-hidden="true">•</span>
                   LS2: Ecosystems - Interactions
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-green-500">✓</span>
+                  <span aria-hidden="true">•</span>
                   LS4: Biological Evolution - Biodiversity
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-green-500">✓</span>
+                  <span aria-hidden="true">•</span>
                   ESS3: Earth and Human Activity
                 </li>
               </ul>

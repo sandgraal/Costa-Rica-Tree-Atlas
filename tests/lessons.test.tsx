@@ -4,6 +4,7 @@
  * drag with, so nobody could finish it on a phone, and two lessons gave 100%
  * when no question was answered.
  */
+import { readFileSync } from "node:fs";
 import { allTrees } from "contentlayer/generated";
 import {
   act,
@@ -22,6 +23,7 @@ import { getEcosystemServicesLessonData } from "@/app/[locale]/education/lessons
 import TreeIdentificationClient from "@/app/[locale]/education/lessons/tree-identification/TreeIdentificationClient";
 import { getTreeIdentificationLessonData } from "@/app/[locale]/education/lessons/tree-identification/tree-identification-data";
 import { getPurposesBySlug } from "@/lib/trees/traits";
+import en from "../messages/en.json";
 import es from "../messages/es.json";
 
 vi.mock("@i18n/navigation", () => ({
@@ -268,5 +270,17 @@ describe("shared", () => {
       score: 100,
       totalPoints: 999,
     });
+  });
+});
+
+describe("school standards", () => {
+  it("are not claimed until somebody has done the comparison", () => {
+    const text = JSON.stringify([es, en]);
+    expect(text).not.toMatch(/alinead[oa]s? (con|al)|aligned with/i);
+    const page = readFileSync(
+      "src/app/[locale]/education/teacher/page.tsx",
+      "utf8"
+    );
+    expect(page).not.toContain("MEP-CN");
   });
 });
